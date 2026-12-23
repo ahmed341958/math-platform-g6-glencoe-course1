@@ -1,0 +1,366 @@
+{
+  "chapterId": "g6-ch06-expressions",
+  "grade": 6,
+  "course": "Glencoe Math Course 1",
+  "title": "Chapter 6: Expressions",
+  "lessons": [
+    {
+      "code": "6-1",
+      "title": "Powers and Exponents",
+      "page": "181"
+    },
+    {
+      "code": "6-2",
+      "title": "Numerical Expressions",
+      "page": "186"
+    },
+    {
+      "code": "6-3",
+      "title": "Variables and Expressions",
+      "page": "191"
+    },
+    {
+      "code": "6-4",
+      "title": "Write Expressions",
+      "page": "196"
+    },
+    {
+      "code": "6-5",
+      "title": "Properties",
+      "page": "201"
+    },
+    {
+      "code": "6-6",
+      "title": "The Distributive Property",
+      "page": "206"
+    },
+    {
+      "code": "6-7",
+      "title": "Equivalent Expressions",
+      "page": "211"
+    }
+  ],
+  "dataFile": "data/questions/g6-glencoe/ch06-expressions.json",
+  "questions": [
+    {
+      "id": "g6-ch06-q01",
+      "prompt": "Evaluate 5x + 9 when x = 4.",
+      "choices": [
+        "65",
+        "11",
+        "29",
+        "34"
+      ],
+      "correctIndex": 2,
+      "hint": "Substitute x, multiply first, then add.",
+      "solutionSteps": [
+        "5(4) + 9 = 29."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch06-q02",
+      "prompt": "Evaluate 6x + 1 when x = 2.",
+      "choices": [
+        "19",
+        "13",
+        "11",
+        "18"
+      ],
+      "correctIndex": 1,
+      "hint": "Substitute x, multiply first, then add.",
+      "solutionSteps": [
+        "6(2) + 1 = 13."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch06-q03",
+      "prompt": "Evaluate 5x + 4 when x = 6.",
+      "choices": [
+        "34",
+        "26",
+        "39",
+        "50"
+      ],
+      "correctIndex": 0,
+      "hint": "Substitute x, multiply first, then add.",
+      "solutionSteps": [
+        "5(6) + 4 = 34."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch06-q04",
+      "prompt": "Evaluate 2x + 7 when x = 6.",
+      "choices": [
+        "5",
+        "21",
+        "19",
+        "26"
+      ],
+      "correctIndex": 2,
+      "hint": "Substitute x, multiply first, then add.",
+      "solutionSteps": [
+        "2(6) + 7 = 19."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch06-q05",
+      "prompt": "Evaluate 4x + 7 when x = 2.",
+      "choices": [
+        "1",
+        "15",
+        "19",
+        "36"
+      ],
+      "correctIndex": 1,
+      "hint": "Substitute x, multiply first, then add.",
+      "solutionSteps": [
+        "4(2) + 7 = 15."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch06-q06",
+      "prompt": "Evaluate 5x + 6 when x = 4.",
+      "choices": [
+        "26",
+        "14",
+        "50",
+        "31"
+      ],
+      "correctIndex": 0,
+      "hint": "Substitute x, multiply first, then add.",
+      "solutionSteps": [
+        "5(4) + 6 = 26."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch06-q07",
+      "prompt": "Evaluate 4x + 8 when x = 4.",
+      "choices": [
+        "8",
+        "48",
+        "24",
+        "28"
+      ],
+      "correctIndex": 2,
+      "hint": "Substitute x, multiply first, then add.",
+      "solutionSteps": [
+        "4(4) + 8 = 24."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch06-q08",
+      "prompt": "Evaluate 3x + 1 when x = 5.",
+      "choices": [
+        "16",
+        "14",
+        "18",
+        "19"
+      ],
+      "correctIndex": 0,
+      "hint": "Substitute x, multiply first, then add.",
+      "solutionSteps": [
+        "3(5) + 1 = 16."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch06-q09",
+      "prompt": "Evaluate 3x + 6 when x = 4.",
+      "choices": [
+        "21",
+        "18",
+        "30",
+        "6"
+      ],
+      "correctIndex": 1,
+      "hint": "Substitute x, multiply first, then add.",
+      "solutionSteps": [
+        "3(4) + 6 = 18."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch06-q10",
+      "prompt": "Evaluate 6x + 1 when x = 5.",
+      "choices": [
+        "29",
+        "36",
+        "37",
+        "31"
+      ],
+      "correctIndex": 3,
+      "hint": "Substitute x, multiply first, then add.",
+      "solutionSteps": [
+        "6(5) + 1 = 31."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch06-q11",
+      "prompt": "Evaluate 5x + 2 when x = 6.",
+      "choices": [
+        "32",
+        "28",
+        "40",
+        "37"
+      ],
+      "correctIndex": 0,
+      "hint": "Substitute x, multiply first, then add.",
+      "solutionSteps": [
+        "5(6) + 2 = 32."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch06-q12",
+      "prompt": "Evaluate 7x + 6 when x = 4.",
+      "choices": [
+        "22",
+        "41",
+        "34",
+        "70"
+      ],
+      "correctIndex": 2,
+      "hint": "Substitute x, multiply first, then add.",
+      "solutionSteps": [
+        "7(4) + 6 = 34."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch06-q13",
+      "prompt": "Evaluate 4x + 9 when x = 6.",
+      "choices": [
+        "60",
+        "33",
+        "37",
+        "15"
+      ],
+      "correctIndex": 1,
+      "hint": "Substitute x, multiply first, then add.",
+      "solutionSteps": [
+        "4(6) + 9 = 33."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch06-q14",
+      "prompt": "Evaluate 6x + 4 when x = 2.",
+      "choices": [
+        "36",
+        "22",
+        "16",
+        "8"
+      ],
+      "correctIndex": 2,
+      "hint": "Substitute x, multiply first, then add.",
+      "solutionSteps": [
+        "6(2) + 4 = 16."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch06-q15",
+      "prompt": "Evaluate 5x + 9 when x = 6.",
+      "choices": [
+        "21",
+        "39",
+        "44",
+        "75"
+      ],
+      "correctIndex": 1,
+      "hint": "Substitute x, multiply first, then add.",
+      "solutionSteps": [
+        "5(6) + 9 = 39."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch06-q16",
+      "prompt": "Evaluate 4x + 8 when x = 3.",
+      "choices": [
+        "20",
+        "4",
+        "44",
+        "24"
+      ],
+      "correctIndex": 0,
+      "hint": "Substitute x, multiply first, then add.",
+      "solutionSteps": [
+        "4(3) + 8 = 20."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch06-q17",
+      "prompt": "Evaluate 6x + 9 when x = 3.",
+      "choices": [
+        "9",
+        "27",
+        "33",
+        "72"
+      ],
+      "correctIndex": 1,
+      "hint": "Substitute x, multiply first, then add.",
+      "solutionSteps": [
+        "6(3) + 9 = 27."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch06-q18",
+      "prompt": "Evaluate 7x + 3 when x = 3.",
+      "choices": [
+        "42",
+        "18",
+        "31",
+        "24"
+      ],
+      "correctIndex": 3,
+      "hint": "Substitute x, multiply first, then add.",
+      "solutionSteps": [
+        "7(3) + 3 = 24."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch06-q19",
+      "prompt": "Evaluate 4x + 5 when x = 3.",
+      "choices": [
+        "17",
+        "21",
+        "7",
+        "32"
+      ],
+      "correctIndex": 0,
+      "hint": "Substitute x, multiply first, then add.",
+      "solutionSteps": [
+        "4(3) + 5 = 17."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch06-q20",
+      "prompt": "Evaluate 3x + 8 when x = 3.",
+      "choices": [
+        "1",
+        "17",
+        "20",
+        "33"
+      ],
+      "correctIndex": 1,
+      "hint": "Substitute x, multiply first, then add.",
+      "solutionSteps": [
+        "3(3) + 8 = 17."
+      ],
+      "difficulty": "hard"
+    }
+  ]
+}

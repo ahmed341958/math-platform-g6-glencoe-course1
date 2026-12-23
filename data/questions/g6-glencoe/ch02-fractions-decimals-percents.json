@@ -1,0 +1,374 @@
+{
+  "chapterId": "g6-ch02-fractions-decimals-percents",
+  "grade": 6,
+  "course": "Glencoe Math Course 1",
+  "title": "Chapter 2: Fractions, Decimals, and Percents",
+  "lessons": [
+    {
+      "code": "2-1",
+      "title": "Decimals and Fractions",
+      "page": "31"
+    },
+    {
+      "code": "2-2",
+      "title": "Percents and Fractions",
+      "page": "36"
+    },
+    {
+      "code": "2-3",
+      "title": "Percents and Decimals",
+      "page": "41"
+    },
+    {
+      "code": "2-4",
+      "title": "Percents Greater than 100% and Percents Less than 1%",
+      "page": "46"
+    },
+    {
+      "code": "2-7",
+      "title": "Percent of a Number",
+      "page": "51"
+    },
+    {
+      "code": "2-8",
+      "title": "Solve Percent Problems",
+      "page": "56"
+    }
+  ],
+  "dataFile": "data/questions/g6-glencoe/ch02-fractions-decimals-percents.json",
+  "questions": [
+    {
+      "id": "g6-ch02-q01",
+      "prompt": "What is 20% of 120?",
+      "choices": [
+        "34",
+        "24",
+        "29",
+        "96"
+      ],
+      "correctIndex": 1,
+      "hint": "Convert percent to decimal and multiply.",
+      "solutionSteps": [
+        "0.2 \u00d7 120 = 24."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch02-q02",
+      "prompt": "What is 10% of 40?",
+      "choices": [
+        "36",
+        "4",
+        "14",
+        "9"
+      ],
+      "correctIndex": 1,
+      "hint": "Convert percent to decimal and multiply.",
+      "solutionSteps": [
+        "0.1 \u00d7 40 = 4."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch02-q03",
+      "prompt": "What is 75% of 60?",
+      "choices": [
+        "50",
+        "55",
+        "45",
+        "15"
+      ],
+      "correctIndex": 2,
+      "hint": "Convert percent to decimal and multiply.",
+      "solutionSteps": [
+        "0.75 \u00d7 60 = 45."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch02-q04",
+      "prompt": "What is 75% of 80?",
+      "choices": [
+        "20",
+        "65",
+        "60",
+        "70"
+      ],
+      "correctIndex": 2,
+      "hint": "Convert percent to decimal and multiply.",
+      "solutionSteps": [
+        "0.75 \u00d7 80 = 60."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch02-q05",
+      "prompt": "What is 25% of 200?",
+      "choices": [
+        "150",
+        "50",
+        "60",
+        "55"
+      ],
+      "correctIndex": 1,
+      "hint": "Convert percent to decimal and multiply.",
+      "solutionSteps": [
+        "0.25 \u00d7 200 = 50."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch02-q06",
+      "prompt": "What is 75% of 60?",
+      "choices": [
+        "15",
+        "45",
+        "55",
+        "50"
+      ],
+      "correctIndex": 1,
+      "hint": "Convert percent to decimal and multiply.",
+      "solutionSteps": [
+        "0.75 \u00d7 60 = 45."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch02-q07",
+      "prompt": "What is 75% of 200?",
+      "choices": [
+        "155",
+        "50",
+        "150",
+        "160"
+      ],
+      "correctIndex": 2,
+      "hint": "Convert percent to decimal and multiply.",
+      "solutionSteps": [
+        "0.75 \u00d7 200 = 150."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch02-q08",
+      "prompt": "A jacket costs $60 and is on sale for 20% off. What is the sale price?",
+      "choices": [
+        "$48",
+        "$12",
+        "$53",
+        "$72"
+      ],
+      "correctIndex": 0,
+      "hint": "Find the discount and subtract from the original price.",
+      "solutionSteps": [
+        "Discount = 20% of $60 = $12.",
+        "Sale price = $60 - $12 = $48."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch02-q09",
+      "prompt": "A jacket costs $60 and is on sale for 30% off. What is the sale price?",
+      "choices": [
+        "$78",
+        "$42",
+        "$47",
+        "$18"
+      ],
+      "correctIndex": 1,
+      "hint": "Find the discount and subtract from the original price.",
+      "solutionSteps": [
+        "Discount = 30% of $60 = $18.",
+        "Sale price = $60 - $18 = $42."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch02-q10",
+      "prompt": "A jacket costs $100 and is on sale for 15% off. What is the sale price?",
+      "choices": [
+        "$115",
+        "$15",
+        "$90",
+        "$85"
+      ],
+      "correctIndex": 3,
+      "hint": "Find the discount and subtract from the original price.",
+      "solutionSteps": [
+        "Discount = 15% of $100 = $15.",
+        "Sale price = $100 - $15 = $85."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch02-q11",
+      "prompt": "A jacket costs $40 and is on sale for 25% off. What is the sale price?",
+      "choices": [
+        "$35",
+        "$10",
+        "$50",
+        "$30"
+      ],
+      "correctIndex": 3,
+      "hint": "Find the discount and subtract from the original price.",
+      "solutionSteps": [
+        "Discount = 25% of $40 = $10.",
+        "Sale price = $40 - $10 = $30."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch02-q12",
+      "prompt": "A jacket costs $80 and is on sale for 25% off. What is the sale price?",
+      "choices": [
+        "$100",
+        "$60",
+        "$20",
+        "$65"
+      ],
+      "correctIndex": 1,
+      "hint": "Find the discount and subtract from the original price.",
+      "solutionSteps": [
+        "Discount = 25% of $80 = $20.",
+        "Sale price = $80 - $20 = $60."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch02-q13",
+      "prompt": "A jacket costs $100 and is on sale for 30% off. What is the sale price?",
+      "choices": [
+        "$75",
+        "$130",
+        "$70",
+        "$30"
+      ],
+      "correctIndex": 2,
+      "hint": "Find the discount and subtract from the original price.",
+      "solutionSteps": [
+        "Discount = 30% of $100 = $30.",
+        "Sale price = $100 - $30 = $70."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch02-q14",
+      "prompt": "A jacket costs $120 and is on sale for 30% off. What is the sale price?",
+      "choices": [
+        "$89",
+        "$84",
+        "$36",
+        "$156"
+      ],
+      "correctIndex": 1,
+      "hint": "Find the discount and subtract from the original price.",
+      "solutionSteps": [
+        "Discount = 30% of $120 = $36.",
+        "Sale price = $120 - $36 = $84."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch02-q15",
+      "prompt": "A jacket costs $120 and is on sale for 15% off. What is the sale price?",
+      "choices": [
+        "$18",
+        "$138",
+        "$102",
+        "$107"
+      ],
+      "correctIndex": 2,
+      "hint": "Find the discount and subtract from the original price.",
+      "solutionSteps": [
+        "Discount = 15% of $120 = $18.",
+        "Sale price = $120 - $18 = $102."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch02-q16",
+      "prompt": "A jacket costs $40 and is on sale for 20% off. What is the sale price?",
+      "choices": [
+        "$48",
+        "$37",
+        "$8",
+        "$32"
+      ],
+      "correctIndex": 3,
+      "hint": "Find the discount and subtract from the original price.",
+      "solutionSteps": [
+        "Discount = 20% of $40 = $8.",
+        "Sale price = $40 - $8 = $32."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch02-q17",
+      "prompt": "A jacket costs $40 and is on sale for 30% off. What is the sale price?",
+      "choices": [
+        "$33",
+        "$28",
+        "$52",
+        "$12"
+      ],
+      "correctIndex": 1,
+      "hint": "Find the discount and subtract from the original price.",
+      "solutionSteps": [
+        "Discount = 30% of $40 = $12.",
+        "Sale price = $40 - $12 = $28."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch02-q18",
+      "prompt": "A jacket costs $60 and is on sale for 20% off. What is the sale price?",
+      "choices": [
+        "$48",
+        "$72",
+        "$53",
+        "$12"
+      ],
+      "correctIndex": 0,
+      "hint": "Find the discount and subtract from the original price.",
+      "solutionSteps": [
+        "Discount = 20% of $60 = $12.",
+        "Sale price = $60 - $12 = $48."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch02-q19",
+      "prompt": "A jacket costs $120 and is on sale for 30% off. What is the sale price?",
+      "choices": [
+        "$156",
+        "$36",
+        "$84",
+        "$89"
+      ],
+      "correctIndex": 2,
+      "hint": "Find the discount and subtract from the original price.",
+      "solutionSteps": [
+        "Discount = 30% of $120 = $36.",
+        "Sale price = $120 - $36 = $84."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch02-q20",
+      "prompt": "A jacket costs $60 and is on sale for 25% off. What is the sale price?",
+      "choices": [
+        "$50",
+        "$15",
+        "$45",
+        "$75"
+      ],
+      "correctIndex": 2,
+      "hint": "Find the discount and subtract from the original price.",
+      "solutionSteps": [
+        "Discount = 25% of $60 = $15.",
+        "Sale price = $60 - $15 = $45."
+      ],
+      "difficulty": "hard"
+    }
+  ]
+}

@@ -1,0 +1,361 @@
+{
+  "chapterId": "g6-ch05-integers-coordinate-plane",
+  "grade": 6,
+  "course": "Glencoe Math Course 1",
+  "title": "Chapter 5: Integers and the Coordinate Plane",
+  "lessons": [
+    {
+      "code": "5-1",
+      "title": "Integers and Graphing",
+      "page": "126"
+    },
+    {
+      "code": "5-2",
+      "title": "Absolute Value",
+      "page": "131"
+    },
+    {
+      "code": "5-3",
+      "title": "Compare and Order Integers",
+      "page": "136"
+    },
+    {
+      "code": "5-4",
+      "title": "Terminating and Repeating Decimals",
+      "page": "141"
+    },
+    {
+      "code": "5-5",
+      "title": "Compare and Order Rational Numbers",
+      "page": "146"
+    },
+    {
+      "code": "5-6",
+      "title": "The Coordinate Plane",
+      "page": "151"
+    }
+  ],
+  "dataFile": "data/questions/g6-glencoe/ch05-integers-coordinate-plane.json",
+  "questions": [
+    {
+      "id": "g6-ch05-q01",
+      "prompt": "A submarine is at -5 meters relative to sea level and rises 5 meters. What is its new position?",
+      "choices": [
+        "0 m",
+        "7",
+        "-10 m",
+        "10 m"
+      ],
+      "correctIndex": 0,
+      "hint": "Add the rise to the starting integer.",
+      "solutionSteps": [
+        "-5 + 5 = 0 meters."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch05-q02",
+      "prompt": "A submarine is at -14 meters relative to sea level and rises 12 meters. What is its new position?",
+      "choices": [
+        "-2 m",
+        "-26 m",
+        "26 m",
+        "2 m"
+      ],
+      "correctIndex": 0,
+      "hint": "Add the rise to the starting integer.",
+      "solutionSteps": [
+        "-14 + 12 = -2 meters."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch05-q03",
+      "prompt": "A submarine is at -6 meters relative to sea level and rises 9 meters. What is its new position?",
+      "choices": [
+        "-3 m",
+        "-15 m",
+        "15 m",
+        "3 m"
+      ],
+      "correctIndex": 3,
+      "hint": "Add the rise to the starting integer.",
+      "solutionSteps": [
+        "-6 + 9 = 3 meters."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch05-q04",
+      "prompt": "A submarine is at -3 meters relative to sea level and rises 11 meters. What is its new position?",
+      "choices": [
+        "14 m",
+        "8 m",
+        "-8 m",
+        "-14 m"
+      ],
+      "correctIndex": 1,
+      "hint": "Add the rise to the starting integer.",
+      "solutionSteps": [
+        "-3 + 11 = 8 meters."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch05-q05",
+      "prompt": "A submarine is at -13 meters relative to sea level and rises 9 meters. What is its new position?",
+      "choices": [
+        "-4 m",
+        "4 m",
+        "-22 m",
+        "22 m"
+      ],
+      "correctIndex": 0,
+      "hint": "Add the rise to the starting integer.",
+      "solutionSteps": [
+        "-13 + 9 = -4 meters."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch05-q06",
+      "prompt": "A submarine is at -10 meters relative to sea level and rises 15 meters. What is its new position?",
+      "choices": [
+        "5 m",
+        "-25 m",
+        "-5 m",
+        "25 m"
+      ],
+      "correctIndex": 0,
+      "hint": "Add the rise to the starting integer.",
+      "solutionSteps": [
+        "-10 + 15 = 5 meters."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch05-q07",
+      "prompt": "A submarine is at -13 meters relative to sea level and rises 7 meters. What is its new position?",
+      "choices": [
+        "-20 m",
+        "6 m",
+        "-6 m",
+        "20 m"
+      ],
+      "correctIndex": 2,
+      "hint": "Add the rise to the starting integer.",
+      "solutionSteps": [
+        "-13 + 7 = -6 meters."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch05-q08",
+      "prompt": "A submarine is at -3 meters relative to sea level and rises 16 meters. What is its new position?",
+      "choices": [
+        "13 m",
+        "19 m",
+        "-13 m",
+        "-19 m"
+      ],
+      "correctIndex": 0,
+      "hint": "Add the rise to the starting integer.",
+      "solutionSteps": [
+        "-3 + 16 = 13 meters."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch05-q09",
+      "prompt": "A submarine is at -12 meters relative to sea level and rises 6 meters. What is its new position?",
+      "choices": [
+        "6 m",
+        "-6 m",
+        "-18 m",
+        "18 m"
+      ],
+      "correctIndex": 1,
+      "hint": "Add the rise to the starting integer.",
+      "solutionSteps": [
+        "-12 + 6 = -6 meters."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch05-q10",
+      "prompt": "A submarine is at -9 meters relative to sea level and rises 8 meters. What is its new position?",
+      "choices": [
+        "17 m",
+        "1 m",
+        "-1 m",
+        "-17 m"
+      ],
+      "correctIndex": 2,
+      "hint": "Add the rise to the starting integer.",
+      "solutionSteps": [
+        "-9 + 8 = -1 meters."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch05-q11",
+      "prompt": "A submarine is at -11 meters relative to sea level and rises 11 meters. What is its new position?",
+      "choices": [
+        "7",
+        "-22 m",
+        "0 m",
+        "22 m"
+      ],
+      "correctIndex": 2,
+      "hint": "Add the rise to the starting integer.",
+      "solutionSteps": [
+        "-11 + 11 = 0 meters."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch05-q12",
+      "prompt": "A submarine is at -12 meters relative to sea level and rises 9 meters. What is its new position?",
+      "choices": [
+        "21 m",
+        "-3 m",
+        "-21 m",
+        "3 m"
+      ],
+      "correctIndex": 1,
+      "hint": "Add the rise to the starting integer.",
+      "solutionSteps": [
+        "-12 + 9 = -3 meters."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch05-q13",
+      "prompt": "A submarine is at -11 meters relative to sea level and rises 8 meters. What is its new position?",
+      "choices": [
+        "-3 m",
+        "3 m",
+        "-19 m",
+        "19 m"
+      ],
+      "correctIndex": 0,
+      "hint": "Add the rise to the starting integer.",
+      "solutionSteps": [
+        "-11 + 8 = -3 meters."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch05-q14",
+      "prompt": "A submarine is at -9 meters relative to sea level and rises 4 meters. What is its new position?",
+      "choices": [
+        "-5 m",
+        "5 m",
+        "13 m",
+        "-13 m"
+      ],
+      "correctIndex": 0,
+      "hint": "Add the rise to the starting integer.",
+      "solutionSteps": [
+        "-9 + 4 = -5 meters."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch05-q15",
+      "prompt": "A submarine is at -10 meters relative to sea level and rises 5 meters. What is its new position?",
+      "choices": [
+        "5 m",
+        "-5 m",
+        "-15 m",
+        "15 m"
+      ],
+      "correctIndex": 1,
+      "hint": "Add the rise to the starting integer.",
+      "solutionSteps": [
+        "-10 + 5 = -5 meters."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch05-q16",
+      "prompt": "A submarine is at -9 meters relative to sea level and rises 9 meters. What is its new position?",
+      "choices": [
+        "7",
+        "-18 m",
+        "0 m",
+        "18 m"
+      ],
+      "correctIndex": 2,
+      "hint": "Add the rise to the starting integer.",
+      "solutionSteps": [
+        "-9 + 9 = 0 meters."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch05-q17",
+      "prompt": "A submarine is at -4 meters relative to sea level and rises 6 meters. What is its new position?",
+      "choices": [
+        "10 m",
+        "-10 m",
+        "-2 m",
+        "2 m"
+      ],
+      "correctIndex": 3,
+      "hint": "Add the rise to the starting integer.",
+      "solutionSteps": [
+        "-4 + 6 = 2 meters."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch05-q18",
+      "prompt": "A submarine is at -13 meters relative to sea level and rises 9 meters. What is its new position?",
+      "choices": [
+        "-4 m",
+        "-22 m",
+        "4 m",
+        "22 m"
+      ],
+      "correctIndex": 0,
+      "hint": "Add the rise to the starting integer.",
+      "solutionSteps": [
+        "-13 + 9 = -4 meters."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch05-q19",
+      "prompt": "A submarine is at -10 meters relative to sea level and rises 4 meters. What is its new position?",
+      "choices": [
+        "6 m",
+        "-14 m",
+        "14 m",
+        "-6 m"
+      ],
+      "correctIndex": 3,
+      "hint": "Add the rise to the starting integer.",
+      "solutionSteps": [
+        "-10 + 4 = -6 meters."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch05-q20",
+      "prompt": "A submarine is at -5 meters relative to sea level and rises 8 meters. What is its new position?",
+      "choices": [
+        "-3 m",
+        "13 m",
+        "3 m",
+        "-13 m"
+      ],
+      "correctIndex": 2,
+      "hint": "Add the rise to the starting integer.",
+      "solutionSteps": [
+        "-5 + 8 = 3 meters."
+      ],
+      "difficulty": "hard"
+    }
+  ]
+}

@@ -1,0 +1,361 @@
+{
+  "chapterId": "g6-ch12-statistics",
+  "grade": 6,
+  "course": "Glencoe Math Course 1",
+  "title": "Chapter 12: Statistics",
+  "lessons": [
+    {
+      "code": "12-1",
+      "title": "Line Plots",
+      "page": "326"
+    },
+    {
+      "code": "12-2",
+      "title": "Histograms",
+      "page": "331"
+    },
+    {
+      "code": "12-3",
+      "title": "Box Plots",
+      "page": "336"
+    },
+    {
+      "code": "12-4",
+      "title": "Shape of Data Distribution",
+      "page": "341"
+    },
+    {
+      "code": "12-5",
+      "title": "Interpret Line Graphs",
+      "page": "346"
+    },
+    {
+      "code": "12-6",
+      "title": "Select an Appropriate Display",
+      "page": "351"
+    }
+  ],
+  "dataFile": "data/questions/g6-glencoe/ch12-statistics.json",
+  "questions": [
+    {
+      "id": "g6-ch12-q01",
+      "prompt": "Find the median of: 4, 8, 13, 18, 19",
+      "choices": [
+        "19",
+        "4",
+        "12",
+        "13"
+      ],
+      "correctIndex": 3,
+      "hint": "Pick the middle value.",
+      "solutionSteps": [
+        "Ordered: [4, 8, 13, 18, 19] \u2192 median is 13."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch12-q02",
+      "prompt": "Find the median of: 8, 10, 12, 18, 20",
+      "choices": [
+        "20",
+        "12",
+        "14",
+        "8"
+      ],
+      "correctIndex": 1,
+      "hint": "Pick the middle value.",
+      "solutionSteps": [
+        "Ordered: [8, 10, 12, 18, 20] \u2192 median is 12."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch12-q03",
+      "prompt": "Find the median of: 4, 7, 10, 13, 18",
+      "choices": [
+        "18",
+        "4",
+        "10",
+        "7"
+      ],
+      "correctIndex": 2,
+      "hint": "Pick the middle value.",
+      "solutionSteps": [
+        "Ordered: [4, 7, 10, 13, 18] \u2192 median is 10."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch12-q04",
+      "prompt": "Find the median of: 4, 6, 15, 16, 22",
+      "choices": [
+        "22",
+        "13",
+        "4",
+        "15"
+      ],
+      "correctIndex": 3,
+      "hint": "Pick the middle value.",
+      "solutionSteps": [
+        "Ordered: [4, 6, 15, 16, 22] \u2192 median is 15."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch12-q05",
+      "prompt": "Find the median of: 6, 10, 12, 13, 14",
+      "choices": [
+        "6",
+        "11",
+        "14",
+        "12"
+      ],
+      "correctIndex": 3,
+      "hint": "Pick the middle value.",
+      "solutionSteps": [
+        "Ordered: [6, 10, 12, 13, 14] \u2192 median is 12."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch12-q06",
+      "prompt": "Find the median of: 8, 11, 15, 18, 21",
+      "choices": [
+        "7",
+        "21",
+        "15",
+        "8"
+      ],
+      "correctIndex": 2,
+      "hint": "Pick the middle value.",
+      "solutionSteps": [
+        "Ordered: [8, 11, 15, 18, 21] \u2192 median is 15."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch12-q07",
+      "prompt": "Find the median of: 7, 12, 12, 16, 21",
+      "choices": [
+        "21",
+        "12",
+        "7",
+        "14"
+      ],
+      "correctIndex": 1,
+      "hint": "Pick the middle value.",
+      "solutionSteps": [
+        "Ordered: [7, 12, 12, 16, 21] \u2192 median is 12."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch12-q08",
+      "prompt": "Find the median of: 6, 9, 10, 15, 19",
+      "choices": [
+        "10",
+        "12",
+        "19",
+        "6"
+      ],
+      "correctIndex": 0,
+      "hint": "Pick the middle value.",
+      "solutionSteps": [
+        "Ordered: [6, 9, 10, 15, 19] \u2192 median is 10."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch12-q09",
+      "prompt": "Find the median of: 5, 11, 15, 21, 21",
+      "choices": [
+        "7",
+        "15",
+        "5",
+        "21"
+      ],
+      "correctIndex": 1,
+      "hint": "Pick the middle value.",
+      "solutionSteps": [
+        "Ordered: [5, 11, 15, 21, 21] \u2192 median is 15."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch12-q10",
+      "prompt": "Find the median of: 8, 12, 13, 16, 18",
+      "choices": [
+        "18",
+        "8",
+        "7",
+        "13"
+      ],
+      "correctIndex": 3,
+      "hint": "Pick the middle value.",
+      "solutionSteps": [
+        "Ordered: [8, 12, 13, 16, 18] \u2192 median is 13."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch12-q11",
+      "prompt": "Find the median of: 6, 7, 12, 17, 19",
+      "choices": [
+        "12",
+        "7",
+        "6",
+        "19"
+      ],
+      "correctIndex": 0,
+      "hint": "Pick the middle value.",
+      "solutionSteps": [
+        "Ordered: [6, 7, 12, 17, 19] \u2192 median is 12."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch12-q12",
+      "prompt": "Find the median of: 5, 6, 8, 13, 17",
+      "choices": [
+        "5",
+        "17",
+        "10",
+        "8"
+      ],
+      "correctIndex": 3,
+      "hint": "Pick the middle value.",
+      "solutionSteps": [
+        "Ordered: [5, 6, 8, 13, 17] \u2192 median is 8."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch12-q13",
+      "prompt": "Find the median of: 4, 4, 10, 14, 21",
+      "choices": [
+        "11",
+        "4",
+        "21",
+        "10"
+      ],
+      "correctIndex": 3,
+      "hint": "Pick the middle value.",
+      "solutionSteps": [
+        "Ordered: [4, 4, 10, 14, 21] \u2192 median is 10."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch12-q14",
+      "prompt": "Find the median of: 7, 12, 17, 19, 20",
+      "choices": [
+        "7",
+        "17",
+        "15",
+        "20"
+      ],
+      "correctIndex": 1,
+      "hint": "Pick the middle value.",
+      "solutionSteps": [
+        "Ordered: [7, 12, 17, 19, 20] \u2192 median is 17."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch12-q15",
+      "prompt": "Find the median of: 5, 15, 19, 19, 22",
+      "choices": [
+        "22",
+        "5",
+        "19",
+        "16"
+      ],
+      "correctIndex": 2,
+      "hint": "Pick the middle value.",
+      "solutionSteps": [
+        "Ordered: [5, 15, 19, 19, 22] \u2192 median is 19."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch12-q16",
+      "prompt": "Find the median of: 10, 12, 15, 21, 21",
+      "choices": [
+        "16",
+        "15",
+        "10",
+        "21"
+      ],
+      "correctIndex": 1,
+      "hint": "Pick the middle value.",
+      "solutionSteps": [
+        "Ordered: [10, 12, 15, 21, 21] \u2192 median is 15."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch12-q17",
+      "prompt": "Find the median of: 4, 5, 5, 17, 18",
+      "choices": [
+        "18",
+        "4",
+        "5",
+        "10"
+      ],
+      "correctIndex": 2,
+      "hint": "Pick the middle value.",
+      "solutionSteps": [
+        "Ordered: [4, 5, 5, 17, 18] \u2192 median is 5."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch12-q18",
+      "prompt": "Find the median of: 7, 7, 12, 15, 16",
+      "choices": [
+        "16",
+        "7",
+        "11",
+        "12"
+      ],
+      "correctIndex": 3,
+      "hint": "Pick the middle value.",
+      "solutionSteps": [
+        "Ordered: [7, 7, 12, 15, 16] \u2192 median is 12."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch12-q19",
+      "prompt": "Find the median of: 10, 10, 11, 12, 18",
+      "choices": [
+        "10",
+        "18",
+        "12",
+        "11"
+      ],
+      "correctIndex": 3,
+      "hint": "Pick the middle value.",
+      "solutionSteps": [
+        "Ordered: [10, 10, 11, 12, 18] \u2192 median is 11."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch12-q20",
+      "prompt": "Find the median of: 9, 15, 16, 19, 20",
+      "choices": [
+        "20",
+        "7",
+        "16",
+        "9"
+      ],
+      "correctIndex": 2,
+      "hint": "Pick the middle value.",
+      "solutionSteps": [
+        "Ordered: [9, 15, 16, 19, 20] \u2192 median is 16."
+      ],
+      "difficulty": "hard"
+    }
+  ]
+}

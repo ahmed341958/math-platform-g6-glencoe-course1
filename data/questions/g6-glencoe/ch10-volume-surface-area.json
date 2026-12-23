@@ -1,0 +1,356 @@
+{
+  "chapterId": "g6-ch10-volume-surface-area",
+  "grade": 6,
+  "course": "Glencoe Math Course 1",
+  "title": "Chapter 10: Volume and Surface Area",
+  "lessons": [
+    {
+      "code": "10-1",
+      "title": "Volume of Rectangular Prisms",
+      "page": "241"
+    },
+    {
+      "code": "10-2",
+      "title": "Volume of Triangular Prisms",
+      "page": "246"
+    },
+    {
+      "code": "10-3",
+      "title": "Surface Area of Rectangular Prisms",
+      "page": "251"
+    },
+    {
+      "code": "10-4",
+      "title": "Surface Area of Triangular Prisms",
+      "page": "256"
+    },
+    {
+      "code": "10-5",
+      "title": "Surface Area of Pyramids",
+      "page": "261"
+    }
+  ],
+  "dataFile": "data/questions/g6-glencoe/ch10-volume-surface-area.json",
+  "questions": [
+    {
+      "id": "g6-ch10-q01",
+      "prompt": "A shipping box measures 4 in \u00d7 3 in \u00d7 4 in. What is its volume?",
+      "choices": [
+        "80 in\u00b3",
+        "12 in\u00b3",
+        "48 in\u00b3",
+        "52 in\u00b3"
+      ],
+      "correctIndex": 2,
+      "hint": "Use V = l \u00d7 w \u00d7 h.",
+      "solutionSteps": [
+        "4 \u00d7 3 \u00d7 4 = 48 in\u00b3."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch10-q02",
+      "prompt": "A shipping box measures 4 in \u00d7 2 in \u00d7 3 in. What is its volume?",
+      "choices": [
+        "52 in\u00b3",
+        "8 in\u00b3",
+        "24 in\u00b3",
+        "28 in\u00b3"
+      ],
+      "correctIndex": 2,
+      "hint": "Use V = l \u00d7 w \u00d7 h.",
+      "solutionSteps": [
+        "4 \u00d7 2 \u00d7 3 = 24 in\u00b3."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch10-q03",
+      "prompt": "A shipping box measures 8 in \u00d7 6 in \u00d7 5 in. What is its volume?",
+      "choices": [
+        "240 in\u00b3",
+        "248 in\u00b3",
+        "236 in\u00b3",
+        "48 in\u00b3"
+      ],
+      "correctIndex": 0,
+      "hint": "Use V = l \u00d7 w \u00d7 h.",
+      "solutionSteps": [
+        "8 \u00d7 6 \u00d7 5 = 240 in\u00b3."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch10-q04",
+      "prompt": "A shipping box measures 7 in \u00d7 6 in \u00d7 5 in. What is its volume?",
+      "choices": [
+        "210 in\u00b3",
+        "217 in\u00b3",
+        "42 in\u00b3",
+        "214 in\u00b3"
+      ],
+      "correctIndex": 0,
+      "hint": "Use V = l \u00d7 w \u00d7 h.",
+      "solutionSteps": [
+        "7 \u00d7 6 \u00d7 5 = 210 in\u00b3."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch10-q05",
+      "prompt": "A shipping box measures 4 in \u00d7 3 in \u00d7 6 in. What is its volume?",
+      "choices": [
+        "12 in\u00b3",
+        "76 in\u00b3",
+        "72 in\u00b3",
+        "108 in\u00b3"
+      ],
+      "correctIndex": 2,
+      "hint": "Use V = l \u00d7 w \u00d7 h.",
+      "solutionSteps": [
+        "4 \u00d7 3 \u00d7 6 = 72 in\u00b3."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch10-q06",
+      "prompt": "A shipping box measures 5 in \u00d7 3 in \u00d7 5 in. What is its volume?",
+      "choices": [
+        "75 in\u00b3",
+        "110 in\u00b3",
+        "80 in\u00b3",
+        "15 in\u00b3"
+      ],
+      "correctIndex": 0,
+      "hint": "Use V = l \u00d7 w \u00d7 h.",
+      "solutionSteps": [
+        "5 \u00d7 3 \u00d7 5 = 75 in\u00b3."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch10-q07",
+      "prompt": "A shipping box measures 8 in \u00d7 5 in \u00d7 2 in. What is its volume?",
+      "choices": [
+        "40 in\u00b3",
+        "80 in\u00b3",
+        "88 in\u00b3",
+        "132 in\u00b3"
+      ],
+      "correctIndex": 1,
+      "hint": "Use V = l \u00d7 w \u00d7 h.",
+      "solutionSteps": [
+        "8 \u00d7 5 \u00d7 2 = 80 in\u00b3."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch10-q08",
+      "prompt": "A shipping box measures 9 in \u00d7 6 in \u00d7 6 in. What is its volume?",
+      "choices": [
+        "324 in\u00b3",
+        "54 in\u00b3",
+        "333 in\u00b3",
+        "288 in\u00b3"
+      ],
+      "correctIndex": 0,
+      "hint": "Use V = l \u00d7 w \u00d7 h.",
+      "solutionSteps": [
+        "9 \u00d7 6 \u00d7 6 = 324 in\u00b3."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch10-q09",
+      "prompt": "A shipping box measures 9 in \u00d7 5 in \u00d7 3 in. What is its volume?",
+      "choices": [
+        "135 in\u00b3",
+        "45 in\u00b3",
+        "144 in\u00b3",
+        "174 in\u00b3"
+      ],
+      "correctIndex": 0,
+      "hint": "Use V = l \u00d7 w \u00d7 h.",
+      "solutionSteps": [
+        "9 \u00d7 5 \u00d7 3 = 135 in\u00b3."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch10-q10",
+      "prompt": "A shipping box measures 9 in \u00d7 4 in \u00d7 5 in. What is its volume?",
+      "choices": [
+        "202 in\u00b3",
+        "189 in\u00b3",
+        "180 in\u00b3",
+        "36 in\u00b3"
+      ],
+      "correctIndex": 2,
+      "hint": "Use V = l \u00d7 w \u00d7 h.",
+      "solutionSteps": [
+        "9 \u00d7 4 \u00d7 5 = 180 in\u00b3."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch10-q11",
+      "prompt": "A shipping box measures 7 in \u00d7 5 in \u00d7 5 in. What is its volume?",
+      "choices": [
+        "182 in\u00b3",
+        "35 in\u00b3",
+        "175 in\u00b3",
+        "190 in\u00b3"
+      ],
+      "correctIndex": 2,
+      "hint": "Use V = l \u00d7 w \u00d7 h.",
+      "solutionSteps": [
+        "7 \u00d7 5 \u00d7 5 = 175 in\u00b3."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch10-q12",
+      "prompt": "A shipping box measures 5 in \u00d7 7 in \u00d7 2 in. What is its volume?",
+      "choices": [
+        "35 in\u00b3",
+        "118 in\u00b3",
+        "75 in\u00b3",
+        "70 in\u00b3"
+      ],
+      "correctIndex": 3,
+      "hint": "Use V = l \u00d7 w \u00d7 h.",
+      "solutionSteps": [
+        "5 \u00d7 7 \u00d7 2 = 70 in\u00b3."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch10-q13",
+      "prompt": "A shipping box measures 4 in \u00d7 5 in \u00d7 6 in. What is its volume?",
+      "choices": [
+        "148 in\u00b3",
+        "120 in\u00b3",
+        "20 in\u00b3",
+        "124 in\u00b3"
+      ],
+      "correctIndex": 1,
+      "hint": "Use V = l \u00d7 w \u00d7 h.",
+      "solutionSteps": [
+        "4 \u00d7 5 \u00d7 6 = 120 in\u00b3."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch10-q14",
+      "prompt": "A shipping box measures 6 in \u00d7 6 in \u00d7 3 in. What is its volume?",
+      "choices": [
+        "36 in\u00b3",
+        "114 in\u00b3",
+        "108 in\u00b3",
+        "144 in\u00b3"
+      ],
+      "correctIndex": 2,
+      "hint": "Use V = l \u00d7 w \u00d7 h.",
+      "solutionSteps": [
+        "6 \u00d7 6 \u00d7 3 = 108 in\u00b3."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch10-q15",
+      "prompt": "A shipping box measures 3 in \u00d7 2 in \u00d7 3 in. What is its volume?",
+      "choices": [
+        "42 in\u00b3",
+        "6 in\u00b3",
+        "18 in\u00b3",
+        "21 in\u00b3"
+      ],
+      "correctIndex": 2,
+      "hint": "Use V = l \u00d7 w \u00d7 h.",
+      "solutionSteps": [
+        "3 \u00d7 2 \u00d7 3 = 18 in\u00b3."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch10-q16",
+      "prompt": "A shipping box measures 7 in \u00d7 4 in \u00d7 6 in. What is its volume?",
+      "choices": [
+        "188 in\u00b3",
+        "175 in\u00b3",
+        "28 in\u00b3",
+        "168 in\u00b3"
+      ],
+      "correctIndex": 3,
+      "hint": "Use V = l \u00d7 w \u00d7 h.",
+      "solutionSteps": [
+        "7 \u00d7 4 \u00d7 6 = 168 in\u00b3."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch10-q17",
+      "prompt": "A shipping box measures 5 in \u00d7 4 in \u00d7 2 in. What is its volume?",
+      "choices": [
+        "76 in\u00b3",
+        "20 in\u00b3",
+        "45 in\u00b3",
+        "40 in\u00b3"
+      ],
+      "correctIndex": 3,
+      "hint": "Use V = l \u00d7 w \u00d7 h.",
+      "solutionSteps": [
+        "5 \u00d7 4 \u00d7 2 = 40 in\u00b3."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch10-q18",
+      "prompt": "A shipping box measures 8 in \u00d7 3 in \u00d7 5 in. What is its volume?",
+      "choices": [
+        "24 in\u00b3",
+        "158 in\u00b3",
+        "120 in\u00b3",
+        "128 in\u00b3"
+      ],
+      "correctIndex": 2,
+      "hint": "Use V = l \u00d7 w \u00d7 h.",
+      "solutionSteps": [
+        "8 \u00d7 3 \u00d7 5 = 120 in\u00b3."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch10-q19",
+      "prompt": "A shipping box measures 9 in \u00d7 3 in \u00d7 6 in. What is its volume?",
+      "choices": [
+        "198 in\u00b3",
+        "162 in\u00b3",
+        "27 in\u00b3",
+        "171 in\u00b3"
+      ],
+      "correctIndex": 1,
+      "hint": "Use V = l \u00d7 w \u00d7 h.",
+      "solutionSteps": [
+        "9 \u00d7 3 \u00d7 6 = 162 in\u00b3."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch10-q20",
+      "prompt": "A shipping box measures 3 in \u00d7 2 in \u00d7 4 in. What is its volume?",
+      "choices": [
+        "52 in\u00b3",
+        "27 in\u00b3",
+        "24 in\u00b3",
+        "6 in\u00b3"
+      ],
+      "correctIndex": 2,
+      "hint": "Use V = l \u00d7 w \u00d7 h.",
+      "solutionSteps": [
+        "3 \u00d7 2 \u00d7 4 = 24 in\u00b3."
+      ],
+      "difficulty": "hard"
+    }
+  ]
+}

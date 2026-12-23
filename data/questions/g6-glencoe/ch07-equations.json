@@ -1,0 +1,356 @@
+{
+  "chapterId": "g6-ch07-equations",
+  "grade": 6,
+  "course": "Glencoe Math Course 1",
+  "title": "Chapter 7: Equations",
+  "lessons": [
+    {
+      "code": "7-1",
+      "title": "Equations",
+      "page": "216"
+    },
+    {
+      "code": "7-2",
+      "title": "Solve and Write Addition Equations",
+      "page": "221"
+    },
+    {
+      "code": "7-3",
+      "title": "Solve and Write Subtraction Equations",
+      "page": "226"
+    },
+    {
+      "code": "7-4",
+      "title": "Solve and Write Multiplication Equations",
+      "page": "231"
+    },
+    {
+      "code": "7-5",
+      "title": "Solve and Write Division Equations",
+      "page": "236"
+    }
+  ],
+  "dataFile": "data/questions/g6-glencoe/ch07-equations.json",
+  "questions": [
+    {
+      "id": "g6-ch07-q01",
+      "prompt": "Solve for x: 3x + 5 = 29",
+      "choices": [
+        "9",
+        "8",
+        "7",
+        "24"
+      ],
+      "correctIndex": 1,
+      "hint": "Subtract first, then divide.",
+      "solutionSteps": [
+        "3x = 24, so x = 8."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch07-q02",
+      "prompt": "Solve for x: 4x + 6 = 34",
+      "choices": [
+        "28",
+        "6",
+        "8",
+        "7"
+      ],
+      "correctIndex": 3,
+      "hint": "Subtract first, then divide.",
+      "solutionSteps": [
+        "4x = 28, so x = 7."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch07-q03",
+      "prompt": "Solve for x: 3x + 8 = 20",
+      "choices": [
+        "3",
+        "12",
+        "5",
+        "4"
+      ],
+      "correctIndex": 3,
+      "hint": "Subtract first, then divide.",
+      "solutionSteps": [
+        "3x = 12, so x = 4."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch07-q04",
+      "prompt": "Solve for x: 2x + 4 = 18",
+      "choices": [
+        "14",
+        "7",
+        "8",
+        "6"
+      ],
+      "correctIndex": 1,
+      "hint": "Subtract first, then divide.",
+      "solutionSteps": [
+        "2x = 14, so x = 7."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch07-q05",
+      "prompt": "Solve for x: 3x + 11 = 26",
+      "choices": [
+        "15",
+        "4",
+        "6",
+        "5"
+      ],
+      "correctIndex": 3,
+      "hint": "Subtract first, then divide.",
+      "solutionSteps": [
+        "3x = 15, so x = 5."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch07-q06",
+      "prompt": "Solve for x: 3x + 5 = 20",
+      "choices": [
+        "5",
+        "15",
+        "4",
+        "6"
+      ],
+      "correctIndex": 0,
+      "hint": "Subtract first, then divide.",
+      "solutionSteps": [
+        "3x = 15, so x = 5."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch07-q07",
+      "prompt": "Solve for x: 3x + 8 = 20",
+      "choices": [
+        "4",
+        "5",
+        "3",
+        "12"
+      ],
+      "correctIndex": 0,
+      "hint": "Subtract first, then divide.",
+      "solutionSteps": [
+        "3x = 12, so x = 4."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch07-q08",
+      "prompt": "Solve for x: 5x + 8 = 33",
+      "choices": [
+        "5",
+        "6",
+        "25",
+        "4"
+      ],
+      "correctIndex": 0,
+      "hint": "Subtract first, then divide.",
+      "solutionSteps": [
+        "5x = 25, so x = 5."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch07-q09",
+      "prompt": "Solve for x: 6x + 12 = 66",
+      "choices": [
+        "10",
+        "8",
+        "54",
+        "9"
+      ],
+      "correctIndex": 3,
+      "hint": "Subtract first, then divide.",
+      "solutionSteps": [
+        "6x = 54, so x = 9."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch07-q10",
+      "prompt": "Solve for x: 2x + 4 = 18",
+      "choices": [
+        "14",
+        "6",
+        "7",
+        "8"
+      ],
+      "correctIndex": 2,
+      "hint": "Subtract first, then divide.",
+      "solutionSteps": [
+        "2x = 14, so x = 7."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch07-q11",
+      "prompt": "Solve for x: 3x + 9 = 24",
+      "choices": [
+        "6",
+        "4",
+        "5",
+        "15"
+      ],
+      "correctIndex": 2,
+      "hint": "Subtract first, then divide.",
+      "solutionSteps": [
+        "3x = 15, so x = 5."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch07-q12",
+      "prompt": "Solve for x: 4x + 7 = 35",
+      "choices": [
+        "6",
+        "8",
+        "7",
+        "28"
+      ],
+      "correctIndex": 2,
+      "hint": "Subtract first, then divide.",
+      "solutionSteps": [
+        "4x = 28, so x = 7."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch07-q13",
+      "prompt": "Solve for x: 6x + 10 = 46",
+      "choices": [
+        "36",
+        "6",
+        "7",
+        "5"
+      ],
+      "correctIndex": 1,
+      "hint": "Subtract first, then divide.",
+      "solutionSteps": [
+        "6x = 36, so x = 6."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch07-q14",
+      "prompt": "Solve for x: 2x + 5 = 15",
+      "choices": [
+        "5",
+        "10",
+        "6",
+        "4"
+      ],
+      "correctIndex": 0,
+      "hint": "Subtract first, then divide.",
+      "solutionSteps": [
+        "2x = 10, so x = 5."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch07-q15",
+      "prompt": "Solve for x: 6x + 12 = 24",
+      "choices": [
+        "12",
+        "2",
+        "3",
+        "1"
+      ],
+      "correctIndex": 1,
+      "hint": "Subtract first, then divide.",
+      "solutionSteps": [
+        "6x = 12, so x = 2."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch07-q16",
+      "prompt": "Solve for x: 5x + 10 = 45",
+      "choices": [
+        "35",
+        "6",
+        "8",
+        "7"
+      ],
+      "correctIndex": 3,
+      "hint": "Subtract first, then divide.",
+      "solutionSteps": [
+        "5x = 35, so x = 7."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch07-q17",
+      "prompt": "Solve for x: 2x + 4 = 8",
+      "choices": [
+        "4",
+        "3",
+        "1",
+        "2"
+      ],
+      "correctIndex": 3,
+      "hint": "Subtract first, then divide.",
+      "solutionSteps": [
+        "2x = 4, so x = 2."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch07-q18",
+      "prompt": "Solve for x: 6x + 4 = 52",
+      "choices": [
+        "8",
+        "9",
+        "7",
+        "48"
+      ],
+      "correctIndex": 0,
+      "hint": "Subtract first, then divide.",
+      "solutionSteps": [
+        "6x = 48, so x = 8."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch07-q19",
+      "prompt": "Solve for x: 6x + 3 = 27",
+      "choices": [
+        "5",
+        "24",
+        "4",
+        "3"
+      ],
+      "correctIndex": 2,
+      "hint": "Subtract first, then divide.",
+      "solutionSteps": [
+        "6x = 24, so x = 4."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch07-q20",
+      "prompt": "Solve for x: 2x + 9 = 15",
+      "choices": [
+        "3",
+        "6",
+        "2",
+        "4"
+      ],
+      "correctIndex": 0,
+      "hint": "Subtract first, then divide.",
+      "solutionSteps": [
+        "2x = 6, so x = 3."
+      ],
+      "difficulty": "hard"
+    }
+  ]
+}

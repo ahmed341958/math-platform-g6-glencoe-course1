@@ -1,0 +1,388 @@
+{
+  "chapterId": "g6-ch01-ratios-rates",
+  "grade": 6,
+  "course": "Glencoe Math Course 1",
+  "title": "Chapter 1: Ratios and Rates",
+  "lessons": [
+    {
+      "code": "1-1",
+      "title": "Factors and Multiples",
+      "page": "1"
+    },
+    {
+      "code": "1-2",
+      "title": "Ratios",
+      "page": "6"
+    },
+    {
+      "code": "1-3",
+      "title": "Rates",
+      "page": "11"
+    },
+    {
+      "code": "1-4",
+      "title": "Ratio Tables",
+      "page": "16"
+    },
+    {
+      "code": "1-6",
+      "title": "Equivalent Ratios",
+      "page": "21"
+    },
+    {
+      "code": "1-7",
+      "title": "Ratios and Rates Problems",
+      "page": "26"
+    }
+  ],
+  "dataFile": "data/questions/g6-glencoe/ch01-ratios-rates.json",
+  "questions": [
+    {
+      "id": "g6-ch01-q01",
+      "prompt": "If the ratio is 2:5, what number pairs with 12 in an equivalent ratio?",
+      "choices": [
+        "36",
+        "12",
+        "25",
+        "30"
+      ],
+      "correctIndex": 3,
+      "hint": "Multiply both terms by the same scale factor.",
+      "solutionSteps": [
+        "Scale factor: 12 \u00f7 2 = 6.",
+        "5 \u00d7 6 = 30."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch01-q02",
+      "prompt": "If the ratio is 6:7, what number pairs with 30 in an equivalent ratio?",
+      "choices": [
+        "30",
+        "40",
+        "35",
+        "28"
+      ],
+      "correctIndex": 2,
+      "hint": "Multiply both terms by the same scale factor.",
+      "solutionSteps": [
+        "Scale factor: 30 \u00f7 6 = 5.",
+        "7 \u00d7 5 = 35."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch01-q03",
+      "prompt": "If the ratio is 6:3, what number pairs with 12 in an equivalent ratio?",
+      "choices": [
+        "3",
+        "12",
+        "6",
+        "8"
+      ],
+      "correctIndex": 2,
+      "hint": "Multiply both terms by the same scale factor.",
+      "solutionSteps": [
+        "Scale factor: 12 \u00f7 6 = 2.",
+        "3 \u00d7 2 = 6."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch01-q04",
+      "prompt": "If the ratio is 2:9, what number pairs with 10 in an equivalent ratio?",
+      "choices": [
+        "36",
+        "10",
+        "45",
+        "50"
+      ],
+      "correctIndex": 2,
+      "hint": "Multiply both terms by the same scale factor.",
+      "solutionSteps": [
+        "Scale factor: 10 \u00f7 2 = 5.",
+        "9 \u00d7 5 = 45."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch01-q05",
+      "prompt": "If the ratio is 4:5, what number pairs with 16 in an equivalent ratio?",
+      "choices": [
+        "16",
+        "20",
+        "24",
+        "15"
+      ],
+      "correctIndex": 1,
+      "hint": "Multiply both terms by the same scale factor.",
+      "solutionSteps": [
+        "Scale factor: 16 \u00f7 4 = 4.",
+        "5 \u00d7 4 = 20."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch01-q06",
+      "prompt": "If the ratio is 7:5, what number pairs with 14 in an equivalent ratio?",
+      "choices": [
+        "10",
+        "5",
+        "14",
+        "12"
+      ],
+      "correctIndex": 0,
+      "hint": "Multiply both terms by the same scale factor.",
+      "solutionSteps": [
+        "Scale factor: 14 \u00f7 7 = 2.",
+        "5 \u00d7 2 = 10."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch01-q07",
+      "prompt": "If the ratio is 3:8, what number pairs with 18 in an equivalent ratio?",
+      "choices": [
+        "40",
+        "18",
+        "48",
+        "54"
+      ],
+      "correctIndex": 2,
+      "hint": "Multiply both terms by the same scale factor.",
+      "solutionSteps": [
+        "Scale factor: 18 \u00f7 3 = 6.",
+        "8 \u00d7 6 = 48."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch01-q08",
+      "prompt": "A bag has red and blue marbles in the ratio 4:6. If there are 60 marbles in total, how many are blue?",
+      "choices": [
+        "54",
+        "42",
+        "24",
+        "36"
+      ],
+      "correctIndex": 3,
+      "hint": "Find total parts first, then one part.",
+      "solutionSteps": [
+        "Total parts: 4 + 6 = 10.",
+        "One part = 60 \u00f7 10 = 6.",
+        "Blue = 6 \u00d7 6 = 36."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch01-q09",
+      "prompt": "A bag has red and blue marbles in the ratio 2:6. If there are 48 marbles in total, how many are blue?",
+      "choices": [
+        "36",
+        "12",
+        "42",
+        "7"
+      ],
+      "correctIndex": 0,
+      "hint": "Find total parts first, then one part.",
+      "solutionSteps": [
+        "Total parts: 2 + 6 = 8.",
+        "One part = 48 \u00f7 8 = 6.",
+        "Blue = 6 \u00d7 6 = 36."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch01-q10",
+      "prompt": "A bag has red and blue marbles in the ratio 5:7. If there are 72 marbles in total, how many are blue?",
+      "choices": [
+        "30",
+        "66",
+        "48",
+        "42"
+      ],
+      "correctIndex": 3,
+      "hint": "Find total parts first, then one part.",
+      "solutionSteps": [
+        "Total parts: 5 + 7 = 12.",
+        "One part = 72 \u00f7 12 = 6.",
+        "Blue = 7 \u00d7 6 = 42."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch01-q11",
+      "prompt": "A bag has red and blue marbles in the ratio 3:3. If there are 18 marbles in total, how many are blue?",
+      "choices": [
+        "15",
+        "9",
+        "12",
+        "7"
+      ],
+      "correctIndex": 1,
+      "hint": "Find total parts first, then one part.",
+      "solutionSteps": [
+        "Total parts: 3 + 3 = 6.",
+        "One part = 18 \u00f7 6 = 3.",
+        "Blue = 3 \u00d7 3 = 9."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch01-q12",
+      "prompt": "A bag has red and blue marbles in the ratio 5:4. If there are 27 marbles in total, how many are blue?",
+      "choices": [
+        "12",
+        "15",
+        "24",
+        "7"
+      ],
+      "correctIndex": 0,
+      "hint": "Find total parts first, then one part.",
+      "solutionSteps": [
+        "Total parts: 5 + 4 = 9.",
+        "One part = 27 \u00f7 9 = 3.",
+        "Blue = 4 \u00d7 3 = 12."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch01-q13",
+      "prompt": "A bag has red and blue marbles in the ratio 4:7. If there are 66 marbles in total, how many are blue?",
+      "choices": [
+        "42",
+        "24",
+        "60",
+        "48"
+      ],
+      "correctIndex": 0,
+      "hint": "Find total parts first, then one part.",
+      "solutionSteps": [
+        "Total parts: 4 + 7 = 11.",
+        "One part = 66 \u00f7 11 = 6.",
+        "Blue = 7 \u00d7 6 = 42."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch01-q14",
+      "prompt": "A bag has red and blue marbles in the ratio 5:6. If there are 44 marbles in total, how many are blue?",
+      "choices": [
+        "40",
+        "24",
+        "20",
+        "28"
+      ],
+      "correctIndex": 1,
+      "hint": "Find total parts first, then one part.",
+      "solutionSteps": [
+        "Total parts: 5 + 6 = 11.",
+        "One part = 44 \u00f7 11 = 4.",
+        "Blue = 6 \u00d7 4 = 24."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch01-q15",
+      "prompt": "A store sells 4 notebooks for $12. At the same unit rate, how much will 6 notebooks cost?",
+      "choices": [
+        "$18",
+        "$21",
+        "$15",
+        "7"
+      ],
+      "correctIndex": 0,
+      "hint": "Find the unit price per notebook first.",
+      "solutionSteps": [
+        "Unit price: $12 \u00f7 4 = $3.",
+        "Cost for 6: $3 \u00d7 6 = $18."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch01-q16",
+      "prompt": "A store sells 4 notebooks for $20. At the same unit rate, how much will 6 notebooks cost?",
+      "choices": [
+        "$30",
+        "$35",
+        "$25",
+        "$26"
+      ],
+      "correctIndex": 0,
+      "hint": "Find the unit price per notebook first.",
+      "solutionSteps": [
+        "Unit price: $20 \u00f7 4 = $5.",
+        "Cost for 6: $5 \u00d7 6 = $30."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch01-q17",
+      "prompt": "A store sells 4 notebooks for $24. At the same unit rate, how much will 9 notebooks cost?",
+      "choices": [
+        "$33",
+        "$54",
+        "$60",
+        "$48"
+      ],
+      "correctIndex": 1,
+      "hint": "Find the unit price per notebook first.",
+      "solutionSteps": [
+        "Unit price: $24 \u00f7 4 = $6.",
+        "Cost for 9: $6 \u00d7 9 = $54."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch01-q18",
+      "prompt": "A store sells 4 notebooks for $20. At the same unit rate, how much will 7 notebooks cost?",
+      "choices": [
+        "$27",
+        "$40",
+        "$35",
+        "$30"
+      ],
+      "correctIndex": 2,
+      "hint": "Find the unit price per notebook first.",
+      "solutionSteps": [
+        "Unit price: $20 \u00f7 4 = $5.",
+        "Cost for 7: $5 \u00d7 7 = $35."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch01-q19",
+      "prompt": "A store sells 4 notebooks for $20. At the same unit rate, how much will 8 notebooks cost?",
+      "choices": [
+        "$40",
+        "$28",
+        "$35",
+        "$45"
+      ],
+      "correctIndex": 0,
+      "hint": "Find the unit price per notebook first.",
+      "solutionSteps": [
+        "Unit price: $20 \u00f7 4 = $5.",
+        "Cost for 8: $5 \u00d7 8 = $40."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch01-q20",
+      "prompt": "A store sells 4 notebooks for $12. At the same unit rate, how much will 7 notebooks cost?",
+      "choices": [
+        "$19",
+        "$21",
+        "$24",
+        "$18"
+      ],
+      "correctIndex": 1,
+      "hint": "Find the unit price per notebook first.",
+      "solutionSteps": [
+        "Unit price: $12 \u00f7 4 = $3.",
+        "Cost for 7: $3 \u00d7 7 = $21."
+      ],
+      "difficulty": "hard"
+    }
+  ]
+}

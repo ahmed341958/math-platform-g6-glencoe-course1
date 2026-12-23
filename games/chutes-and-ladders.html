@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chutes & Ladders — Classroom Math Edition</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg-1: #eef6ff;
+      --bg-2: #dbeafe;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --gold: #f59e0b;
+      --die-size: 110px;
+      --die-half: 55px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--bg-1), var(--bg-2));
+      padding: 16px;
+    }
+
+    .app { max-width: 1260px; margin: 0 auto; }
+
+    header.topbar {
+      background: var(--card);
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      margin-bottom: 16px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #1e40af);
+      color: #fff; font-weight: 900; font-size: 1.2rem;
+      display: grid; place-items: center;
+    }
+    .brand h1 { margin: 0; font-size: 1.25rem; letter-spacing: -0.02em; }
+    .brand p { margin: 2px 0 0; font-size: 0.84rem; color: var(--muted); }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .btn {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 8px 13px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .btn:hover:not(:disabled) { background: #e2e8f0; }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      border: none; color: #fff;
+      background: linear-gradient(180deg, #3b82f6, var(--primary-dark));
+      box-shadow: 0 4px 0 #1e3a8a;
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.06); background: linear-gradient(180deg, #3b82f6, var(--primary-dark)); }
+
+    .setup-panel {
+      max-width: 560px; margin: 28px auto; background: var(--card);
+      border: 2px solid #e2e8f0; border-radius: 24px; padding: 26px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.09);
+    }
+    .setup-panel h2 { margin: 0 0 6px; font-size: 1.4rem; }
+    .setup-panel p { margin: 0 0 18px; color: var(--muted); font-size: 0.94rem; }
+    .field-group { margin-bottom: 16px; }
+    .field-group label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }
+    .count-pills { display: flex; gap: 8px; }
+    .pill {
+      flex: 1; padding: 10px; border-radius: 12px; border: 2px solid var(--border);
+      background: #f8fafc; font-weight: 800; cursor: pointer; text-align: center;
+    }
+    .pill.active { border-color: var(--primary); background: #eff6ff; color: var(--primary-dark); }
+    .player-inputs { display: grid; gap: 10px; }
+    .player-input-row { display: flex; align-items: center; gap: 10px; }
+    .color-dot { width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; border: 2px solid #fff; box-shadow: 0 0 0 1.5px #94a3b8; }
+    .player-input-row input { flex: 1; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--border); font-size: 0.95rem; }
+    .rule-toggle {
+      display: flex; align-items: center; gap: 10px; background: #f8fafc;
+      border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 10px 12px;
+      font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    }
+
+    .arena { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.75fr); gap: 16px; align-items: start; }
+    @media (max-width: 960px) { .arena { grid-template-columns: 1fr; } }
+
+    .board-card { background: var(--card); border: 2px solid #e2e8f0; border-radius: 22px; padding: 14px; box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08); }
+    .board-wrap {
+      position: relative; width: 100%; aspect-ratio: 1 / 1; max-width: 680px; margin: 0 auto;
+      border-radius: 14px; overflow: hidden; border: 3px solid #1e293b; background: #fff;
+    }
+    .board-grid { display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(10, 1fr); width: 100%; height: 100%; }
+    .cell { border: 1px solid rgba(148, 163, 184, 0.55); position: relative; padding: 3px 4px; display: flex; flex-direction: column; justify-content: space-between; user-select: none; }
+    .cell.c0 { background: #ffffff; }
+    .cell.c1 { background: #eff6ff; }
+    .cell.c2 { background: #fefce8; }
+    .cell.c3 { background: #f0fdf4; }
+    .cell.start-cell { background: #dcfce7; }
+    .cell.goal-cell { background: linear-gradient(135deg, #fef08a, #fde047); }
+    .cell-num { font-size: clamp(0.62rem, 1.15vw, 0.85rem); font-weight: 800; color: #334155; line-height: 1; z-index: 2; }
+    .cell-tag { font-size: clamp(0.5rem, 0.9vw, 0.68rem); font-weight: 800; padding: 1px 4px; border-radius: 5px; align-self: flex-start; z-index: 2; line-height: 1.15; }
+    .cell-tag.ladder { background: rgba(22, 163, 74, 0.16); color: #15803d; }
+    .cell-tag.chute { background: rgba(220, 38, 38, 0.15); color: #b91c1c; }
+    .cell-tag.goal { background: #ca8a04; color: #fff; }
+    .overlay-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+    .tokens-layer { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+
+    .side-panel { display: grid; gap: 14px; }
+    .panel-box { background: var(--card); border: 2px solid #e2e8f0; border-radius: 20px; padding: 18px; box-shadow: 0 12px 26px rgba(15, 23, 42, 0.06); }
+    .turn-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .turn-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+      background: #eff6ff; border: 1.5px solid #bfdbfe; font-weight: 800; font-size: 0.92rem; color: var(--primary-dark);
+    }
+    .status-banner {
+      margin: 0 0 14px; padding: 10px 12px; border-radius: 12px; background: #f8fafc;
+      border: 1.5px solid #e2e8f0; font-size: 0.92rem; font-weight: 600; color: #1e293b;
+      min-height: 46px; display: flex; align-items: center;
+    }
+    .status-banner.good { background: #f0fdf4; border-color: #86efac; color: #166534; }
+    .status-banner.warn { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+
+    .die-stage { height: 156px; display: grid; place-items: center; perspective: 580px; position: relative; margin-bottom: 14px; }
+    .die-shadow { position: absolute; bottom: 6px; width: 82px; height: 14px; border-radius: 50%; background: rgba(15, 23, 42, 0.16); filter: blur(3px); transition: transform 0.25s ease, opacity 0.25s ease; }
+    .die-stage.rolling .die-shadow { transform: scale(0.75); opacity: 0.45; }
+    .cube { width: var(--die-size); height: var(--die-size); position: relative; transform-style: preserve-3d; transform: rotateX(-16deg) rotateY(22deg); transition: transform 0.65s cubic-bezier(0.22, 1.28, 0.36, 1); cursor: pointer; }
+    .cube.landed { animation: dieBounce 0.32s ease; }
+    @keyframes dieBounce { 0% { scale: 1; } 50% { scale: 1.13; } 100% { scale: 1; } }
+    .face {
+      position: absolute; width: var(--die-size); height: var(--die-size);
+      background: linear-gradient(145deg, #ffffff, #f1f5f9); border: 2px solid #cbd5e1; border-radius: 18px;
+      box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.9), inset 0 -3px 8px rgba(148, 163, 184, 0.25);
+      display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); padding: 15px; place-items: center;
+    }
+    .face-1 { transform: rotateY(0deg) translateZ(var(--die-half)); }
+    .face-2 { transform: rotateY(90deg) translateZ(var(--die-half)); }
+    .face-3 { transform: rotateX(90deg) translateZ(var(--die-half)); }
+    .face-4 { transform: rotateX(-90deg) translateZ(var(--die-half)); }
+    .face-5 { transform: rotateY(-90deg) translateZ(var(--die-half)); }
+    .face-6 { transform: rotateY(180deg) translateZ(var(--die-half)); }
+    .pip { width: 17px; height: 17px; border-radius: 50%; background: #1e293b; opacity: 0; }
+    .face-6 .pip { background: #dc2626; }
+    .face-1 .p5 { opacity: 1; width: 22px; height: 22px; }
+    .face-2 .p1, .face-2 .p9 { opacity: 1; }
+    .face-3 .p1, .face-3 .p5, .face-3 .p9 { opacity: 1; }
+    .face-4 .p1, .face-4 .p3, .face-4 .p7, .face-4 .p9 { opacity: 1; }
+    .face-5 .p1, .face-5 .p3, .face-5 .p5, .face-5 .p7, .face-5 .p9 { opacity: 1; }
+    .face-6 .p1, .face-6 .p3, .face-6 .p4, .face-6 .p6, .face-6 .p7, .face-6 .p9 { opacity: 1; }
+    .die-stage.rolling .cube { animation: dieJump 0.68s ease-in-out; }
+    @keyframes dieJump { 0% { translate: 0 0; } 25% { translate: 0 -42px; } 50% { translate: 0 0; } 70% { translate: 0 -16px; } 100% { translate: 0 0; } }
+    .roll-pop {
+      position: absolute; right: 8%; top: 4%; font-size: 4rem; font-weight: 900; color: #f59e0b;
+      -webkit-text-stroke: 4px #fff; paint-order: stroke fill; text-shadow: 0 4px 0 #92400e;
+      transform: scale(0) rotate(10deg); pointer-events: none; z-index: 5;
+    }
+    .roll-pop.show { animation: popNum 1s ease-out forwards; }
+    @keyframes popNum {
+      0% { transform: scale(0) rotate(-20deg); opacity: 1; } 25% { transform: scale(1.35) rotate(10deg); opacity: 1; }
+      45% { transform: scale(1) rotate(8deg); opacity: 1; } 85% { transform: scale(1) rotate(8deg); opacity: 1; }
+      100% { transform: scale(0.8) rotate(8deg); opacity: 0; }
+    }
+    .roll-btn { width: 100%; padding: 13px 18px; font-size: 1.05rem; border-radius: 14px; }
+
+    .scoreboard { display: grid; gap: 8px; }
+    .score-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-radius: 12px; border: 1.5px solid #e2e8f0; background: #f8fafc; font-size: 0.92rem; }
+    .score-row.active { border-color: var(--primary); background: #eff6ff; font-weight: 700; }
+    .score-left { display: flex; align-items: center; gap: 9px; }
+    .legend { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); display: none; place-items: center; padding: 16px; z-index: 50; }
+    .modal-backdrop.open { display: grid; }
+    .modal-card { width: 100%; max-width: 540px; background: var(--card); border-radius: 22px; padding: 24px; box-shadow: 0 24px 50px rgba(15, 23, 42, 0.28); border: 2px solid #e2e8f0; }
+    .modal-tag { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #eff6ff; color: var(--primary-dark); font-size: 0.8rem; font-weight: 800; margin-bottom: 8px; }
+    .question-text { font-size: 1.15rem; font-weight: 800; margin: 6px 0 16px; line-height: 1.4; }
+    .choices { display: grid; gap: 10px; }
+    .choice-btn { text-align: left; padding: 12px 14px; border-radius: 13px; border: 2px solid var(--border); background: #f8fafc; font-size: 0.98rem; font-weight: 700; cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease; }
+    .choice-btn:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
+    .choice-btn.correct { border-color: var(--success); background: #dcfce7; color: #14532d; }
+    .choice-btn.wrong { border-color: var(--danger); background: #fee2e2; color: #7f1d1d; }
+    .feedback-box { margin-top: 14px; padding: 11px 13px; border-radius: 12px; font-size: 0.92rem; font-weight: 600; display: none; }
+    .feedback-box.show { display: block; }
+    .feedback-box.ok { background: #f0fdf4; border: 1.5px solid #86efac; color: #166534; }
+    .feedback-box.bad { background: #fef2f2; border: 1.5px solid #fecaca; color: #991b1b; }
+    .hidden { display: none !important; }
+
+    .board-stage { position: relative; max-width: 680px; margin: 0 auto; padding-top: 40px; }
+    .board-stage .board-wrap { max-width: none; margin: 0; }
+    .tokens-layer { inset: auto; left: 0; right: 0; top: 40px; bottom: 0; z-index: 6; }
+    .fx-layer { position: absolute; left: 0; right: 0; top: 40px; bottom: 0; pointer-events: none; z-index: 8; }
+    .cell-trophy { position: absolute; right: 4px; bottom: 2px; font-size: clamp(0.9rem, 2vw, 1.5rem); z-index: 2; }
+    .cell-tag.start { background: rgba(22, 163, 74, 0.2); color: #166534; }
+
+    .token { position: absolute; width: 6.3%; min-width: 24px; transform: translate(-50%, -100%); transition: left 0.34s cubic-bezier(0.3, 0.7, 0.3, 1), top 0.34s cubic-bezier(0.3, 0.7, 0.3, 1); pointer-events: none; }
+    .kid-svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .kid-wrap { transform-origin: 50% 100%; }
+    .token.hop .kid-wrap { animation: kidHop 0.34s ease-out; }
+    @keyframes kidHop { 0% { transform: translateY(0) scale(1.1, 0.88); } 40% { transform: translateY(-34%) scale(0.94, 1.08); } 75% { transform: translateY(0) scale(1.1, 0.88); } 100% { transform: none; } }
+    .k-leg-l { transform-origin: 26px 58px; } .k-leg-r { transform-origin: 34px 58px; }
+    .k-arm-l { transform-origin: 15.6px 41px; } .k-arm-r { transform-origin: 44.4px 41px; }
+    .token.walking .k-leg-l, .token.walking .k-arm-r { animation: swingA 0.34s ease-in-out infinite; }
+    .token.walking .k-leg-r, .token.walking .k-arm-l { animation: swingB 0.34s ease-in-out infinite; }
+    .token.climbing .k-leg-l, .token.climbing .k-arm-r { animation-duration: 0.2s; }
+    .token.climbing .k-leg-r, .token.climbing .k-arm-l { animation-duration: 0.2s; }
+    @keyframes swingA { 0%, 100% { transform: rotate(-28deg); } 50% { transform: rotate(28deg); } }
+    @keyframes swingB { 0%, 100% { transform: rotate(28deg); } 50% { transform: rotate(-28deg); } }
+    .token.cheer .k-arm-l { animation: armUpL 0.28s ease-in-out infinite alternate; }
+    .token.cheer .k-arm-r { animation: armUpR 0.28s ease-in-out infinite alternate; }
+    @keyframes armUpL { from { transform: rotate(150deg); } to { transform: rotate(185deg); } }
+    @keyframes armUpR { from { transform: rotate(-150deg); } to { transform: rotate(-185deg); } }
+    .token.cheer .kid-wrap { animation: cheerJump 0.5s ease-in-out 3; }
+    @keyframes cheerJump { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-30%); } }
+    .token.sad .kid-wrap { animation: sadShake 0.8s ease-in-out; }
+    @keyframes sadShake { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(-9deg); } 35% { transform: rotate(9deg); } 55% { transform: rotate(-6deg); } 75% { transform: rotate(4deg); } }
+    .token.sliding .kid-wrap { animation: slideSpin 1s ease-in-out; }
+    @keyframes slideSpin { from { transform: rotate(0); } to { transform: rotate(720deg); } }
+
+    .token-tag {
+      position: absolute; bottom: calc(100% + 3px); left: 50%; transform: translateX(-50%) scale(0.6); opacity: 0;
+      transition: opacity 0.2s, transform 0.2s; padding: 2px 9px; border-radius: 999px; border: 2px solid #fff;
+      color: #fff; font-weight: 800; font-size: clamp(0.55rem, 1.2vw, 0.8rem); white-space: nowrap; max-width: 130px; overflow: hidden; text-overflow: ellipsis;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+    }
+    .token.active .token-tag { opacity: 1; transform: translateX(-50%) scale(1); animation: tagBob 0.9s ease-in-out infinite; }
+    @keyframes tagBob { 0%, 100% { margin-bottom: 0; } 50% { margin-bottom: 4px; } }
+    .bubble {
+      position: absolute; bottom: calc(100% + 28px); left: 50%; transform: translateX(-50%) scale(0.5); opacity: 0;
+      background: #fff; border: 2px solid #1e293b; border-radius: 12px; padding: 3px 9px;
+      font-weight: 800; font-size: clamp(0.6rem, 1.3vw, 0.9rem); color: #0f172a; white-space: nowrap; transition: opacity 0.18s, transform 0.18s; z-index: 3;
+    }
+    .bubble.show { opacity: 1; transform: translateX(-50%) scale(1); }
+    .step-num {
+      position: absolute; left: 50%; bottom: 100%; font-weight: 900; font-size: clamp(1rem, 2.6vw, 1.7rem);
+      color: var(--c, #f59e0b); -webkit-text-stroke: 3px #fff; paint-order: stroke fill;
+      text-shadow: 0 2px 0 rgba(15, 23, 42, 0.3); animation: numFloat 0.8s ease-out forwards; z-index: 4;
+    }
+    @keyframes numFloat { from { transform: translate(-50%, 0) scale(0.5); opacity: 1; } 30% { transform: translate(-50%, -10px) scale(1.3); opacity: 1; } to { transform: translate(-50%, -34px) scale(1); opacity: 0; } }
+    .spark { position: absolute; width: 9px; height: 9px; pointer-events: none; }
+    #fxFixed { position: fixed; inset: 0; pointer-events: none; z-index: 200; overflow: hidden; }
+    .confetti { position: absolute; top: 0; border-radius: 2px; }
+
+    .player-card { display: flex; align-items: center; gap: 12px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 10px 12px; }
+    .player-card.need { border-color: #f87171; background: #fef2f2; animation: cardShake 0.4s; }
+    @keyframes cardShake { 0%, 100% { transform: none; } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+    .pc-avatar { width: 50px; flex-shrink: 0; }
+    .pc-main { flex: 1; display: grid; gap: 8px; min-width: 0; }
+    .pc-choices { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+    .pc-label { font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+    .gender-toggle { display: flex; gap: 6px; }
+    .gbtn { padding: 7px 16px; border-radius: 999px; border: 2px solid var(--border); background: #fff; font-weight: 800; font-size: 0.9rem; cursor: pointer; }
+    .gbtn.boy.active { background: #dbeafe; border-color: #3b82f6; color: #1d4ed8; }
+    .gbtn.girl.active { background: #fce7f3; border-color: #ec4899; color: #be185d; }
+    .skin-picks { display: flex; align-items: center; gap: 5px; }
+    .skin { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1.5px #94a3b8; cursor: pointer; padding: 0; }
+    .skin.active { box-shadow: 0 0 0 3px var(--primary); }
+    .setup-error { display: none; margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: #fef2f2; border: 1.5px solid #fecaca; color: #991b1b; font-weight: 700; font-size: 0.9rem; }
+    .setup-error.show { display: block; }
+    .mini-kid { width: 20px; flex-shrink: 0; display: inline-block; }
+    .turn-pill .mini-kid { width: 22px; }
+    .score-row .mini-kid { width: 22px; }
+    .winner-kid { width: 120px; margin: 0 auto 4px; animation: dance 0.6s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+    @keyframes dance { from { transform: rotate(-8deg) translateY(0); } to { transform: rotate(8deg) translateY(-14px); } }
+    .winner-kid .k-arm-l { animation: armUpL 0.28s ease-in-out infinite alternate; }
+    .winner-kid .k-arm-r { animation: armUpR 0.28s ease-in-out infinite alternate; }
+    .winner-kid .k-leg-l { animation: swingA 0.3s ease-in-out infinite; }
+    .winner-kid .k-leg-r { animation: swingB 0.3s ease-in-out infinite; }
+    .tokens-layer.crowd .token { width: 5.3%; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">100</div>
+        <div>
+          <h1>Chutes & Ladders — Classroom Math Edition</h1>
+          <p id="chapterMeta">Roll the die, solve the question, and climb to 100!</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <a class="btn" href="../index.html">← Portal</a>
+        <button class="btn" id="soundBtn" type="button">Sound: On</button>
+        <button class="btn" id="newGameBtn" type="button">New Game</button>
+      </div>
+    </header>
+
+    <section class="setup-panel" id="setupPanel">
+      <h2>Set Up Players</h2>
+      <p>Choose 2 to 4 players or teams. Type each name and pick <strong>Boy</strong> or <strong>Girl</strong> so the right character walks for you!</p>
+
+      <div class="field-group">
+        <label>Number of Players / Teams</label>
+        <div class="count-pills" id="countPills">
+          <button class="pill active" type="button" data-count="2">2 Players</button>
+          <button class="pill" type="button" data-count="3">3 Players</button>
+          <button class="pill" type="button" data-count="4">4 Players</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Player Names &amp; Characters</label>
+        <div class="player-inputs" id="playerInputs"></div>
+      </div>
+
+      <div class="field-group">
+        <label class="rule-toggle">
+          <input type="checkbox" id="requireAnswerCheck" checked />
+          Require a correct answer before moving the rolled spaces
+        </label>
+      </div>
+
+      <div class="setup-error" id="setupError"></div>
+      <button class="btn btn-primary" id="startGameBtn" type="button" style="width:100%; padding:13px; font-size:1.05rem;">
+        Start Game
+      </button>
+    </section>
+
+    <main class="arena hidden" id="gameArena">
+      <section class="board-card">
+        <div class="board-stage">
+          <div class="board-wrap" id="boardWrap">
+            <div class="board-grid" id="boardGrid"></div>
+            <svg class="overlay-svg" id="overlaySvg" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>
+          </div>
+          <div class="tokens-layer" id="tokensLayer"></div>
+          <div class="fx-layer" id="fxLayer"></div>
+        </div>
+        <div class="legend">
+          <span><strong>Green Ladders:</strong> Climb up!</span>
+          <span><strong>Red Chutes:</strong> Slide down!</span>
+          <span><strong>Goal:</strong> Reach square 100</span>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <div class="panel-box">
+          <div class="turn-header">
+            <span class="turn-pill" id="turnPill">
+              <span class="mini-kid" id="turnKid"></span>
+              <span id="turnName">Player 1</span>
+            </span>
+            <span id="rollCountLabel" style="font-size:0.82rem; color:var(--muted); font-weight:700;">Round 1</span>
+          </div>
+
+          <div class="status-banner" id="statusBanner">Click Roll Die to start the turn!</div>
+
+          <div class="die-stage" id="dieStage">
+            <div class="cube" id="cube" role="button" tabindex="0" aria-label="Roll Die">
+              <div class="face face-1"><span class="pip p1"></span><span class="pip p2"></span><span class="pip p3"></span><span class="pip p4"></span><span class="pip p5"></span><span class="pip p6"></span><span class="pip p7"></span><span class="pip p8"></span><span class="pip p9"></span></div>
+              <div class="face face-2"><span class="pip p1"></span><span class="pip p2"></span><span class="pip p3"></span><span class="pip p4"></span><span class="pip p5"></span><span class="pip p6"></span><span class="pip p7"></span><span class="pip p8"></span><span class="pip p9"></span></div>
+              <div class="face face-3"><span class="pip p1"></span><span class="pip p2"></span><span class="pip p3"></span><span class="pip p4"></span><span class="pip p5"></span><span class="pip p6"></span><span class="pip p7"></span><span class="pip p8"></span><span class="pip p9"></span></div>
+              <div class="face face-4"><span class="pip p1"></span><span class="pip p2"></span><span class="pip p3"></span><span class="pip p4"></span><span class="pip p5"></span><span class="pip p6"></span><span class="pip p7"></span><span class="pip p8"></span><span class="pip p9"></span></div>
+              <div class="face face-5"><span class="pip p1"></span><span class="pip p2"></span><span class="pip p3"></span><span class="pip p4"></span><span class="pip p5"></span><span class="pip p6"></span><span class="pip p7"></span><span class="pip p8"></span><span class="pip p9"></span></div>
+              <div class="face face-6"><span class="pip p1"></span><span class="pip p2"></span><span class="pip p3"></span><span class="pip p4"></span><span class="pip p5"></span><span class="pip p6"></span><span class="pip p7"></span><span class="pip p8"></span><span class="pip p9"></span></div>
+            </div>
+            <div class="die-shadow"></div>
+            <div class="roll-pop" id="rollPop"></div>
+          </div>
+
+          <button class="btn btn-primary roll-btn" id="rollBtn" type="button">Roll Die</button>
+        </div>
+
+        <div class="panel-box">
+          <h3 style="margin:0 0 10px; font-size:1rem;">Standings</h3>
+          <div class="scoreboard" id="scoreboard"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="questionModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <span class="modal-tag" id="questionMeta">Rolled 4 — Solve to Move!</span>
+      <div class="question-text" id="questionPrompt">Question</div>
+      <div class="choices" id="choicesBox"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="winnerModal" role="dialog" aria-modal="true">
+    <div class="modal-card" style="text-align:center;">
+      <div class="winner-kid" id="winnerKid"></div>
+      <span class="modal-tag" style="background:#fef3c7; color:#92400e;">Victory!</span>
+      <h2 id="winnerTitle" style="margin:8px 0; font-size:1.6rem;">Player 1 Wins!</h2>
+      <p id="winnerSub" style="color:var(--muted); margin:0 0 18px;">Reached Square 100!</p>
+      <button class="btn btn-primary" id="playAgainBtn" type="button" style="padding:12px 22px; font-size:1rem;">Play Again</button>
+    </div>
+  </div>
+
+  <div id="fxFixed"></div>
+
+  <!-- Inline embedded Grade 6 curriculum & question banks for 100% standalone portability -->
+  <script>window.EMBEDDED_CURRICULUM={"platformTitle":"Math Platform (Grade 6)","version":"2.0-g6-glencoe-full-edition","grades":[{"grade":6,"label":"Grade 6","courses":[{"id":"g6-glencoe-course1","title":"Glencoe Math Course 1","chapters":[{"id":"g6-ch01-ratios-rates","number":1,"title":"Chapter 1: Ratios and Rates","dataFile":"data/questions/g6-glencoe/ch01-ratios-rates.json","questionCount":20,"lessons":[{"code":"1-1","title":"Factors and Multiples","page":"1"},{"code":"1-2","title":"Ratios","page":"6"},{"code":"1-3","title":"Rates","page":"11"},{"code":"1-4","title":"Ratio Tables","page":"16"},{"code":"1-6","title":"Equivalent Ratios","page":"21"},{"code":"1-7","title":"Ratios and Rates Problems","page":"26"}]},{"id":"g6-ch02-fractions-decimals-percents","number":2,"title":"Chapter 2: Fractions, Decimals, and Percents","dataFile":"data/questions/g6-glencoe/ch02-fractions-decimals-percents.json","questionCount":20,"lessons":[{"code":"2-1","title":"Decimals and Fractions","page":"31"},{"code":"2-2","title":"Percents and Fractions","page":"36"},{"code":"2-3","title":"Percents and Decimals","page":"41"},{"code":"2-4","title":"Percents Greater than 100% and Percents Less than 1%","page":"46"},{"code":"2-7","title":"Percent of a Number","page":"51"},{"code":"2-8","title":"Solve Percent Problems","page":"56"}]},{"id":"g6-ch03-compute-multi-digit","number":3,"title":"Chapter 3: Compute with Multi-Digit Numbers","dataFile":"data/questions/g6-glencoe/ch03-compute-multi-digit.json","questionCount":20,"lessons":[{"code":"3-1","title":"Add and Subtract Decimals","page":"61"},{"code":"3-3","title":"Multiply Decimals by Whole Numbers","page":"66"},{"code":"3-4","title":"Multiply Decimals by Decimals","page":"71"},{"code":"3-5","title":"Divide Multi-Digit Numbers","page":"76"},{"code":"3-7","title":"Divide Decimals by Whole Numbers","page":"81"},{"code":"3-8","title":"Divide Decimals by Decimals","page":"86"}]},{"id":"g6-ch04-multiply-divide-fractions","number":4,"title":"Chapter 4: Multiply and Divide Fractions","dataFile":"data/questions/g6-glencoe/ch04-multiply-divide-fractions.json","questionCount":20,"lessons":[{"code":"4-2","title":"Multiply Fractions by Whole Numbers","page":"91"},{"code":"4-3","title":"Multiply Fractions","page":"96"},{"code":"4-4","title":"Multiply Mixed Numbers","page":"101"},{"code":"4-5","title":"Convert Customary Units","page":"106"},{"code":"4-6","title":"Divide Whole Numbers by Fractions","page":"111"},{"code":"4-7","title":"Divide Fractions","page":"116"},{"code":"4-8","title":"Divide Mixed Numbers","page":"121"}]},{"id":"g6-ch05-integers-coordinate-plane","number":5,"title":"Chapter 5: Integers and the Coordinate Plane","dataFile":"data/questions/g6-glencoe/ch05-integers-coordinate-plane.json","questionCount":20,"lessons":[{"code":"5-1","title":"Integers and Graphing","page":"126"},{"code":"5-2","title":"Absolute Value","page":"131"},{"code":"5-3","title":"Compare and Order Integers","page":"136"},{"code":"5-4","title":"Terminating and Repeating Decimals","page":"141"},{"code":"5-5","title":"Compare and Order Rational Numbers","page":"146"},{"code":"5-6","title":"The Coordinate Plane","page":"151"}]},{"id":"g6-ch06-expressions","number":6,"title":"Chapter 6: Expressions","dataFile":"data/questions/g6-glencoe/ch06-expressions.json","questionCount":20,"lessons":[{"code":"6-1","title":"Powers and Exponents","page":"181"},{"code":"6-2","title":"Numerical Expressions","page":"186"},{"code":"6-3","title":"Variables and Expressions","page":"191"},{"code":"6-4","title":"Write Expressions","page":"196"},{"code":"6-5","title":"Properties","page":"201"},{"code":"6-6","title":"The Distributive Property","page":"206"},{"code":"6-7","title":"Equivalent Expressions","page":"211"}]},{"id":"g6-ch07-equations","number":7,"title":"Chapter 7: Equations","dataFile":"data/questions/g6-glencoe/ch07-equations.json","questionCount":20,"lessons":[{"code":"7-1","title":"Equations","page":"216"},{"code":"7-2","title":"Solve and Write Addition Equations","page":"221"},{"code":"7-3","title":"Solve and Write Subtraction Equations","page":"226"},{"code":"7-4","title":"Solve and Write Multiplication Equations","page":"231"},{"code":"7-5","title":"Solve and Write Division Equations","page":"236"}]},{"id":"g6-ch08-functions-inequalities","number":8,"title":"Chapter 8: Functions and Inequalities","dataFile":"data/questions/g6-glencoe/ch08-functions-inequalities.json","questionCount":20,"lessons":[{"code":"8-1","title":"Function Tables","page":"266"},{"code":"8-2","title":"Function Rules","page":"271"},{"code":"8-3","title":"Functions and Equations","page":"276"},{"code":"8-4","title":"Multiple Representations of Functions","page":"281"},{"code":"8-5","title":"Inequalities","page":"286"},{"code":"8-6","title":"Write and Graph Inequalities","page":"291"},{"code":"8-7","title":"Solve One-Step Inequalities","page":"296"}]},{"id":"g6-ch09-geometric-figures","number":9,"title":"Chapter 9: Geometric Figures","dataFile":"data/questions/g6-glencoe/ch09-geometric-figures.json","questionCount":20,"lessons":[{"code":"9-1","title":"Area of Parallelograms","page":"156"},{"code":"9-2","title":"Area of Triangles","page":"161"},{"code":"9-3","title":"Area of Trapezoids","page":"166"},{"code":"9-4","title":"Changes in Dimension","page":"171"},{"code":"9-5","title":"Polygons on the Coordinate Plane","page":"176"}]},{"id":"g6-ch10-volume-surface-area","number":10,"title":"Chapter 10: Volume and Surface Area","dataFile":"data/questions/g6-glencoe/ch10-volume-surface-area.json","questionCount":20,"lessons":[{"code":"10-1","title":"Volume of Rectangular Prisms","page":"241"},{"code":"10-2","title":"Volume of Triangular Prisms","page":"246"},{"code":"10-3","title":"Surface Area of Rectangular Prisms","page":"251"},{"code":"10-4","title":"Surface Area of Triangular Prisms","page":"256"},{"code":"10-5","title":"Surface Area of Pyramids","page":"261"}]},{"id":"g6-ch11-probability","number":11,"title":"Chapter 11: Probability","dataFile":"data/questions/g6-glencoe/ch11-probability.json","questionCount":20,"lessons":[{"code":"11-1","title":"Mean","page":"301"},{"code":"11-2","title":"Median and Mode","page":"306"},{"code":"11-3","title":"Measures of Variation","page":"311"},{"code":"11-4","title":"Mean Absolute Deviation","page":"316"},{"code":"11-5","title":"Appropriate Measures","page":"321"}]},{"id":"g6-ch12-statistics","number":12,"title":"Chapter 12: Statistics","dataFile":"data/questions/g6-glencoe/ch12-statistics.json","questionCount":20,"lessons":[{"code":"12-1","title":"Line Plots","page":"326"},{"code":"12-2","title":"Histograms","page":"331"},{"code":"12-3","title":"Box Plots","page":"336"},{"code":"12-4","title":"Shape of Data Distribution","page":"341"},{"code":"12-5","title":"Interpret Line Graphs","page":"346"},{"code":"12-6","title":"Select an Appropriate Display","page":"351"}]}]}]}]};
+window.EMBEDDED_QUESTION_BANKS={"data/questions/g6-glencoe/ch01-ratios-rates.json":{"chapterId":"g6-ch01-ratios-rates","grade":6,"course":"Glencoe Math Course 1","title":"Chapter 1: Ratios and Rates","lessons":[{"code":"1-1","title":"Factors and Multiples","page":"1"},{"code":"1-2","title":"Ratios","page":"6"},{"code":"1-3","title":"Rates","page":"11"},{"code":"1-4","title":"Ratio Tables","page":"16"},{"code":"1-6","title":"Equivalent Ratios","page":"21"},{"code":"1-7","title":"Ratios and Rates Problems","page":"26"}],"dataFile":"data/questions/g6-glencoe/ch01-ratios-rates.json","questions":[{"id":"g6-ch01-q01","prompt":"If the ratio is 2:5, what number pairs with 12 in an equivalent ratio?","choices":["36","12","25","30"],"correctIndex":3,"hint":"Multiply both terms by the same scale factor.","solutionSteps":["Scale factor: 12 \u00f7 2 = 6.","5 \u00d7 6 = 30."],"difficulty":"easy"},{"id":"g6-ch01-q02","prompt":"If the ratio is 6:7, what number pairs with 30 in an equivalent ratio?","choices":["30","40","35","28"],"correctIndex":2,"hint":"Multiply both terms by the same scale factor.","solutionSteps":["Scale factor: 30 \u00f7 6 = 5.","7 \u00d7 5 = 35."],"difficulty":"easy"},{"id":"g6-ch01-q03","prompt":"If the ratio is 6:3, what number pairs with 12 in an equivalent ratio?","choices":["3","12","6","8"],"correctIndex":2,"hint":"Multiply both terms by the same scale factor.","solutionSteps":["Scale factor: 12 \u00f7 6 = 2.","3 \u00d7 2 = 6."],"difficulty":"easy"},{"id":"g6-ch01-q04","prompt":"If the ratio is 2:9, what number pairs with 10 in an equivalent ratio?","choices":["36","10","45","50"],"correctIndex":2,"hint":"Multiply both terms by the same scale factor.","solutionSteps":["Scale factor: 10 \u00f7 2 = 5.","9 \u00d7 5 = 45."],"difficulty":"easy"},{"id":"g6-ch01-q05","prompt":"If the ratio is 4:5, what number pairs with 16 in an equivalent ratio?","choices":["16","20","24","15"],"correctIndex":1,"hint":"Multiply both terms by the same scale factor.","solutionSteps":["Scale factor: 16 \u00f7 4 = 4.","5 \u00d7 4 = 20."],"difficulty":"easy"},{"id":"g6-ch01-q06","prompt":"If the ratio is 7:5, what number pairs with 14 in an equivalent ratio?","choices":["10","5","14","12"],"correctIndex":0,"hint":"Multiply both terms by the same scale factor.","solutionSteps":["Scale factor: 14 \u00f7 7 = 2.","5 \u00d7 2 = 10."],"difficulty":"easy"},{"id":"g6-ch01-q07","prompt":"If the ratio is 3:8, what number pairs with 18 in an equivalent ratio?","choices":["40","18","48","54"],"correctIndex":2,"hint":"Multiply both terms by the same scale factor.","solutionSteps":["Scale factor: 18 \u00f7 3 = 6.","8 \u00d7 6 = 48."],"difficulty":"easy"},{"id":"g6-ch01-q08","prompt":"A bag has red and blue marbles in the ratio 4:6. If there are 60 marbles in total, how many are blue?","choices":["54","42","24","36"],"correctIndex":3,"hint":"Find total parts first, then one part.","solutionSteps":["Total parts: 4 + 6 = 10.","One part = 60 \u00f7 10 = 6.","Blue = 6 \u00d7 6 = 36."],"difficulty":"medium"},{"id":"g6-ch01-q09","prompt":"A bag has red and blue marbles in the ratio 2:6. If there are 48 marbles in total, how many are blue?","choices":["36","12","42","7"],"correctIndex":0,"hint":"Find total parts first, then one part.","solutionSteps":["Total parts: 2 + 6 = 8.","One part = 48 \u00f7 8 = 6.","Blue = 6 \u00d7 6 = 36."],"difficulty":"medium"},{"id":"g6-ch01-q10","prompt":"A bag has red and blue marbles in the ratio 5:7. If there are 72 marbles in total, how many are blue?","choices":["30","66","48","42"],"correctIndex":3,"hint":"Find total parts first, then one part.","solutionSteps":["Total parts: 5 + 7 = 12.","One part = 72 \u00f7 12 = 6.","Blue = 7 \u00d7 6 = 42."],"difficulty":"medium"},{"id":"g6-ch01-q11","prompt":"A bag has red and blue marbles in the ratio 3:3. If there are 18 marbles in total, how many are blue?","choices":["15","9","12","7"],"correctIndex":1,"hint":"Find total parts first, then one part.","solutionSteps":["Total parts: 3 + 3 = 6.","One part = 18 \u00f7 6 = 3.","Blue = 3 \u00d7 3 = 9."],"difficulty":"medium"},{"id":"g6-ch01-q12","prompt":"A bag has red and blue marbles in the ratio 5:4. If there are 27 marbles in total, how many are blue?","choices":["12","15","24","7"],"correctIndex":0,"hint":"Find total parts first, then one part.","solutionSteps":["Total parts: 5 + 4 = 9.","One part = 27 \u00f7 9 = 3.","Blue = 4 \u00d7 3 = 12."],"difficulty":"medium"},{"id":"g6-ch01-q13","prompt":"A bag has red and blue marbles in the ratio 4:7. If there are 66 marbles in total, how many are blue?","choices":["42","24","60","48"],"correctIndex":0,"hint":"Find total parts first, then one part.","solutionSteps":["Total parts: 4 + 7 = 11.","One part = 66 \u00f7 11 = 6.","Blue = 7 \u00d7 6 = 42."],"difficulty":"medium"},{"id":"g6-ch01-q14","prompt":"A bag has red and blue marbles in the ratio 5:6. If there are 44 marbles in total, how many are blue?","choices":["40","24","20","28"],"correctIndex":1,"hint":"Find total parts first, then one part.","solutionSteps":["Total parts: 5 + 6 = 11.","One part = 44 \u00f7 11 = 4.","Blue = 6 \u00d7 4 = 24."],"difficulty":"medium"},{"id":"g6-ch01-q15","prompt":"A store sells 4 notebooks for $12. At the same unit rate, how much will 6 notebooks cost?","choices":["$18","$21","$15","7"],"correctIndex":0,"hint":"Find the unit price per notebook first.","solutionSteps":["Unit price: $12 \u00f7 4 = $3.","Cost for 6: $3 \u00d7 6 = $18."],"difficulty":"hard"},{"id":"g6-ch01-q16","prompt":"A store sells 4 notebooks for $20. At the same unit rate, how much will 6 notebooks cost?","choices":["$30","$35","$25","$26"],"correctIndex":0,"hint":"Find the unit price per notebook first.","solutionSteps":["Unit price: $20 \u00f7 4 = $5.","Cost for 6: $5 \u00d7 6 = $30."],"difficulty":"hard"},{"id":"g6-ch01-q17","prompt":"A store sells 4 notebooks for $24. At the same unit rate, how much will 9 notebooks cost?","choices":["$33","$54","$60","$48"],"correctIndex":1,"hint":"Find the unit price per notebook first.","solutionSteps":["Unit price: $24 \u00f7 4 = $6.","Cost for 9: $6 \u00d7 9 = $54."],"difficulty":"hard"},{"id":"g6-ch01-q18","prompt":"A store sells 4 notebooks for $20. At the same unit rate, how much will 7 notebooks cost?","choices":["$27","$40","$35","$30"],"correctIndex":2,"hint":"Find the unit price per notebook first.","solutionSteps":["Unit price: $20 \u00f7 4 = $5.","Cost for 7: $5 \u00d7 7 = $35."],"difficulty":"hard"},{"id":"g6-ch01-q19","prompt":"A store sells 4 notebooks for $20. At the same unit rate, how much will 8 notebooks cost?","choices":["$40","$28","$35","$45"],"correctIndex":0,"hint":"Find the unit price per notebook first.","solutionSteps":["Unit price: $20 \u00f7 4 = $5.","Cost for 8: $5 \u00d7 8 = $40."],"difficulty":"hard"},{"id":"g6-ch01-q20","prompt":"A store sells 4 notebooks for $12. At the same unit rate, how much will 7 notebooks cost?","choices":["$19","$21","$24","$18"],"correctIndex":1,"hint":"Find the unit price per notebook first.","solutionSteps":["Unit price: $12 \u00f7 4 = $3.","Cost for 7: $3 \u00d7 7 = $21."],"difficulty":"hard"}]},"data/questions/g6-glencoe/ch02-fractions-decimals-percents.json":{"chapterId":"g6-ch02-fractions-decimals-percents","grade":6,"course":"Glencoe Math Course 1","title":"Chapter 2: Fractions, Decimals, and Percents","lessons":[{"code":"2-1","title":"Decimals and Fractions","page":"31"},{"code":"2-2","title":"Percents and Fractions","page":"36"},{"code":"2-3","title":"Percents and Decimals","page":"41"},{"code":"2-4","title":"Percents Greater than 100% and Percents Less than 1%","page":"46"},{"code":"2-7","title":"Percent of a Number","page":"51"},{"code":"2-8","title":"Solve Percent Problems","page":"56"}],"dataFile":"data/questions/g6-glencoe/ch02-fractions-decimals-percents.json","questions":[{"id":"g6-ch02-q01","prompt":"What is 20% of 120?","choices":["34","24","29","96"],"correctIndex":1,"hint":"Convert percent to decimal and multiply.","solutionSteps":["0.2 \u00d7 120 = 24."],"difficulty":"easy"},{"id":"g6-ch02-q02","prompt":"What is 10% of 40?","choices":["36","4","14","9"],"correctIndex":1,"hint":"Convert percent to decimal and multiply.","solutionSteps":["0.1 \u00d7 40 = 4."],"difficulty":"easy"},{"id":"g6-ch02-q03","prompt":"What is 75% of 60?","choices":["50","55","45","15"],"correctIndex":2,"hint":"Convert percent to decimal and multiply.","solutionSteps":["0.75 \u00d7 60 = 45."],"difficulty":"easy"},{"id":"g6-ch02-q04","prompt":"What is 75% of 80?","choices":["20","65","60","70"],"correctIndex":2,"hint":"Convert percent to decimal and multiply.","solutionSteps":["0.75 \u00d7 80 = 60."],"difficulty":"easy"},{"id":"g6-ch02-q05","prompt":"What is 25% of 200?","choices":["150","50","60","55"],"correctIndex":1,"hint":"Convert percent to decimal and multiply.","solutionSteps":["0.25 \u00d7 200 = 50."],"difficulty":"easy"},{"id":"g6-ch02-q06","prompt":"What is 75% of 60?","choices":["15","45","55","50"],"correctIndex":1,"hint":"Convert percent to decimal and multiply.","solutionSteps":["0.75 \u00d7 60 = 45."],"difficulty":"easy"},{"id":"g6-ch02-q07","prompt":"What is 75% of 200?","choices":["155","50","150","160"],"correctIndex":2,"hint":"Convert percent to decimal and multiply.","solutionSteps":["0.75 \u00d7 200 = 150."],"difficulty":"easy"},{"id":"g6-ch02-q08","prompt":"A jacket costs $60 and is on sale for 20% off. What is the sale price?","choices":["$48","$12","$53","$72"],"correctIndex":0,"hint":"Find the discount and subtract from the original price.","solutionSteps":["Discount = 20% of $60 = $12.","Sale price = $60 - $12 = $48."],"difficulty":"medium"},{"id":"g6-ch02-q09","prompt":"A jacket costs $60 and is on sale for 30% off. What is the sale price?","choices":["$78","$42","$47","$18"],"correctIndex":1,"hint":"Find the discount and subtract from the original price.","solutionSteps":["Discount = 30% of $60 = $18.","Sale price = $60 - $18 = $42."],"difficulty":"medium"},{"id":"g6-ch02-q10","prompt":"A jacket costs $100 and is on sale for 15% off. What is the sale price?","choices":["$115","$15","$90","$85"],"correctIndex":3,"hint":"Find the discount and subtract from the original price.","solutionSteps":["Discount = 15% of $100 = $15.","Sale price = $100 - $15 = $85."],"difficulty":"medium"},{"id":"g6-ch02-q11","prompt":"A jacket costs $40 and is on sale for 25% off. What is the sale price?","choices":["$35","$10","$50","$30"],"correctIndex":3,"hint":"Find the discount and subtract from the original price.","solutionSteps":["Discount = 25% of $40 = $10.","Sale price = $40 - $10 = $30."],"difficulty":"medium"},{"id":"g6-ch02-q12","prompt":"A jacket costs $80 and is on sale for 25% off. What is the sale price?","choices":["$100","$60","$20","$65"],"correctIndex":1,"hint":"Find the discount and subtract from the original price.","solutionSteps":["Discount = 25% of $80 = $20.","Sale price = $80 - $20 = $60."],"difficulty":"medium"},{"id":"g6-ch02-q13","prompt":"A jacket costs $100 and is on sale for 30% off. What is the sale price?","choices":["$75","$130","$70","$30"],"correctIndex":2,"hint":"Find the discount and subtract from the original price.","solutionSteps":["Discount = 30% of $100 = $30.","Sale price = $100 - $30 = $70."],"difficulty":"medium"},{"id":"g6-ch02-q14","prompt":"A jacket costs $120 and is on sale for 30% off. What is the sale price?","choices":["$89","$84","$36","$156"],"correctIndex":1,"hint":"Find the discount and subtract from the original price.","solutionSteps":["Discount = 30% of $120 = $36.","Sale price = $120 - $36 = $84."],"difficulty":"medium"},{"id":"g6-ch02-q15","prompt":"A jacket costs $120 and is on sale for 15% off. What is the sale price?","choices":["$18","$138","$102","$107"],"correctIndex":2,"hint":"Find the discount and subtract from the original price.","solutionSteps":["Discount = 15% of $120 = $18.","Sale price = $120 - $18 = $102."],"difficulty":"hard"},{"id":"g6-ch02-q16","prompt":"A jacket costs $40 and is on sale for 20% off. What is the sale price?","choices":["$48","$37","$8","$32"],"correctIndex":3,"hint":"Find the discount and subtract from the original price.","solutionSteps":["Discount = 20% of $40 = $8.","Sale price = $40 - $8 = $32."],"difficulty":"hard"},{"id":"g6-ch02-q17","prompt":"A jacket costs $40 and is on sale for 30% off. What is the sale price?","choices":["$33","$28","$52","$12"],"correctIndex":1,"hint":"Find the discount and subtract from the original price.","solutionSteps":["Discount = 30% of $40 = $12.","Sale price = $40 - $12 = $28."],"difficulty":"hard"},{"id":"g6-ch02-q18","prompt":"A jacket costs $60 and is on sale for 20% off. What is the sale price?","choices":["$48","$72","$53","$12"],"correctIndex":0,"hint":"Find the discount and subtract from the original price.","solutionSteps":["Discount = 20% of $60 = $12.","Sale price = $60 - $12 = $48."],"difficulty":"hard"},{"id":"g6-ch02-q19","prompt":"A jacket costs $120 and is on sale for 30% off. What is the sale price?","choices":["$156","$36","$84","$89"],"correctIndex":2,"hint":"Find the discount and subtract from the original price.","solutionSteps":["Discount = 30% of $120 = $36.","Sale price = $120 - $36 = $84."],"difficulty":"hard"},{"id":"g6-ch02-q20","prompt":"A jacket costs $60 and is on sale for 25% off. What is the sale price?","choices":["$50","$15","$45","$75"],"correctIndex":2,"hint":"Find the discount and subtract from the original price.","solutionSteps":["Discount = 25% of $60 = $15.","Sale price = $60 - $15 = $45."],"difficulty":"hard"}]},"data/questions/g6-glencoe/ch03-compute-multi-digit.json":{"chapterId":"g6-ch03-compute-multi-digit","grade":6,"course":"Glencoe Math Course 1","title":"Chapter 3: Compute with Multi-Digit Numbers","lessons":[{"code":"3-1","title":"Add and Subtract Decimals","page":"61"},{"code":"3-3","title":"Multiply Decimals by Whole Numbers","page":"66"},{"code":"3-4","title":"Multiply Decimals by Decimals","page":"71"},{"code":"3-5","title":"Divide Multi-Digit Numbers","page":"76"},{"code":"3-7","title":"Divide Decimals by Whole Numbers","page":"81"},{"code":"3-8","title":"Divide Decimals by Decimals","page":"86"}],"dataFile":"data/questions/g6-glencoe/ch03-compute-multi-digit.json","questions":[{"id":"g6-ch03-q01","prompt":"Compute: 7.1 + 4.2","choices":["11.3","11.0","12.3","2.9"],"correctIndex":0,"hint":"Line up the decimal points.","solutionSteps":["7.1 + 4.2 = 11.3."],"difficulty":"easy"},{"id":"g6-ch03-q02","prompt":"Compute: 3.4 + 3.1","choices":["6.2","6.5","7.5","0.3"],"correctIndex":1,"hint":"Line up the decimal points.","solutionSteps":["3.4 + 3.1 = 6.5."],"difficulty":"easy"},{"id":"g6-ch03-q03","prompt":"Compute: 7.9 + 4.4","choices":["13.3","3.5","12.3","12.0"],"correctIndex":2,"hint":"Line up the decimal points.","solutionSteps":["7.9 + 4.4 = 12.3."],"difficulty":"easy"},{"id":"g6-ch03-q04","prompt":"Compute: 4.1 + 1.1","choices":["3.0","4.9","6.2","5.2"],"correctIndex":3,"hint":"Line up the decimal points.","solutionSteps":["4.1 + 1.1 = 5.2."],"difficulty":"easy"},{"id":"g6-ch03-q05","prompt":"Compute: 6.4 + 4.5","choices":["10.6","1.9","10.9","11.9"],"correctIndex":2,"hint":"Line up the decimal points.","solutionSteps":["6.4 + 4.5 = 10.9."],"difficulty":"easy"},{"id":"g6-ch03-q06","prompt":"Compute: 3.2 + 3.3","choices":["6.2","0.1","6.5","7.5"],"correctIndex":2,"hint":"Line up the decimal points.","solutionSteps":["3.2 + 3.3 = 6.5."],"difficulty":"easy"},{"id":"g6-ch03-q07","prompt":"Compute: 8.3 + 2.4","choices":["10.7","11.7","5.9","10.4"],"correctIndex":0,"hint":"Line up the decimal points.","solutionSteps":["8.3 + 2.4 = 10.7."],"difficulty":"easy"},{"id":"g6-ch03-q08","prompt":"Maya buys 2 notebooks at $8.30 each and a pen for $1.90. What is the total cost?","choices":["$20.00","$18.00","$10.20","$18.50"],"correctIndex":3,"hint":"Multiply the notebook price by 2, then add the pen.","solutionSteps":["2 \u00d7 $8.30 = $16.60.","Total = $16.60 + $1.90 = $18.50."],"difficulty":"medium"},{"id":"g6-ch03-q09","prompt":"Maya buys 2 notebooks at $6.70 each and a pen for $2.10. What is the total cost?","choices":["$8.80","$15.00","$17.00","$15.50"],"correctIndex":3,"hint":"Multiply the notebook price by 2, then add the pen.","solutionSteps":["2 \u00d7 $6.70 = $13.40.","Total = $13.40 + $2.10 = $15.50."],"difficulty":"medium"},{"id":"g6-ch03-q10","prompt":"Maya buys 2 notebooks at $5.70 each and a pen for $2.20. What is the total cost?","choices":["$13.10","$7.90","$15.10","$13.60"],"correctIndex":3,"hint":"Multiply the notebook price by 2, then add the pen.","solutionSteps":["2 \u00d7 $5.70 = $11.40.","Total = $11.40 + $2.20 = $13.60."],"difficulty":"medium"},{"id":"g6-ch03-q11","prompt":"Maya buys 2 notebooks at $4.70 each and a pen for $1.50. What is the total cost?","choices":["$10.40","$10.90","$6.20","$12.40"],"correctIndex":1,"hint":"Multiply the notebook price by 2, then add the pen.","solutionSteps":["2 \u00d7 $4.70 = $9.40.","Total = $9.40 + $1.50 = $10.90."],"difficulty":"medium"},{"id":"g6-ch03-q12","prompt":"Maya buys 2 notebooks at $4.50 each and a pen for $2.70. What is the total cost?","choices":["$13.20","$7.20","$11.20","$11.70"],"correctIndex":3,"hint":"Multiply the notebook price by 2, then add the pen.","solutionSteps":["2 \u00d7 $4.50 = $9.00.","Total = $9.00 + $2.70 = $11.70."],"difficulty":"medium"},{"id":"g6-ch03-q13","prompt":"Maya buys 2 notebooks at $4.40 each and a pen for $3.70. What is the total cost?","choices":["$8.10","$14.00","$12.00","$12.50"],"correctIndex":3,"hint":"Multiply the notebook price by 2, then add the pen.","solutionSteps":["2 \u00d7 $4.40 = $8.80.","Total = $8.80 + $3.70 = $12.50."],"difficulty":"medium"},{"id":"g6-ch03-q14","prompt":"Maya buys 2 notebooks at $4.20 each and a pen for $1.20. What is the total cost?","choices":["$5.40","$9.10","$9.60","$11.10"],"correctIndex":2,"hint":"Multiply the notebook price by 2, then add the pen.","solutionSteps":["2 \u00d7 $4.20 = $8.40.","Total = $8.40 + $1.20 = $9.60."],"difficulty":"medium"},{"id":"g6-ch03-q15","prompt":"Maya buys 2 notebooks at $8.30 each and a pen for $3.30. What is the total cost?","choices":["$19.40","$19.90","$11.60","$21.40"],"correctIndex":1,"hint":"Multiply the notebook price by 2, then add the pen.","solutionSteps":["2 \u00d7 $8.30 = $16.60.","Total = $16.60 + $3.30 = $19.90."],"difficulty":"hard"},{"id":"g6-ch03-q16","prompt":"Maya buys 2 notebooks at $6.30 each and a pen for $3.10. What is the total cost?","choices":["$15.70","$15.20","$17.20","$9.40"],"correctIndex":0,"hint":"Multiply the notebook price by 2, then add the pen.","solutionSteps":["2 \u00d7 $6.30 = $12.60.","Total = $12.60 + $3.10 = $15.70."],"difficulty":"hard"},{"id":"g6-ch03-q17","prompt":"Maya buys 2 notebooks at $6.60 each and a pen for $1.80. What is the total cost?","choices":["$15.00","$8.40","$14.50","$16.50"],"correctIndex":0,"hint":"Multiply the notebook price by 2, then add the pen.","solutionSteps":["2 \u00d7 $6.60 = $13.20.","Total = $13.20 + $1.80 = $15.00."],"difficulty":"hard"},{"id":"g6-ch03-q18","prompt":"Maya buys 2 notebooks at $6.10 each and a pen for $2.90. What is the total cost?","choices":["$14.60","$9.00","$15.10","$16.60"],"correctIndex":2,"hint":"Multiply the notebook price by 2, then add the pen.","solutionSteps":["2 \u00d7 $6.10 = $12.20.","Total = $12.20 + $2.90 = $15.10."],"difficulty":"hard"},{"id":"g6-ch03-q19","prompt":"Maya buys 2 notebooks at $1.50 each and a pen for $2.90. What is the total cost?","choices":["$5.40","$5.90","$4.40","$7.40"],"correctIndex":1,"hint":"Multiply the notebook price by 2, then add the pen.","solutionSteps":["2 \u00d7 $1.50 = $3.00.","Total = $3.00 + $2.90 = $5.90."],"difficulty":"hard"},{"id":"g6-ch03-q20","prompt":"Maya buys 2 notebooks at $5.00 each and a pen for $3.70. What is the total cost?","choices":["$8.70","$13.70","$13.20","$15.20"],"correctIndex":1,"hint":"Multiply the notebook price by 2, then add the pen.","solutionSteps":["2 \u00d7 $5.00 = $10.00.","Total = $10.00 + $3.70 = $13.70."],"difficulty":"hard"}]},"data/questions/g6-glencoe/ch04-multiply-divide-fractions.json":{"chapterId":"g6-ch04-multiply-divide-fractions","grade":6,"course":"Glencoe Math Course 1","title":"Chapter 4: Multiply and Divide Fractions","lessons":[{"code":"4-2","title":"Multiply Fractions by Whole Numbers","page":"91"},{"code":"4-3","title":"Multiply Fractions","page":"96"},{"code":"4-4","title":"Multiply Mixed Numbers","page":"101"},{"code":"4-5","title":"Convert Customary Units","page":"106"},{"code":"4-6","title":"Divide Whole Numbers by Fractions","page":"111"},{"code":"4-7","title":"Divide Fractions","page":"116"},{"code":"4-8","title":"Divide Mixed Numbers","page":"121"}],"dataFile":"data/questions/g6-glencoe/ch04-multiply-divide-fractions.json","questions":[{"id":"g6-ch04-q01","prompt":"Multiply: 5/4 \u00d7 2/3","choices":["7/7","15/8","10/7","10/12"],"correctIndex":3,"hint":"Multiply numerators and denominators straight across.","solutionSteps":["(5\u00d72) / (4\u00d73) = 10/12."],"difficulty":"easy"},{"id":"g6-ch04-q02","prompt":"Multiply: 1/2 \u00d7 2/5","choices":["2/7","3/7","2/10","5/4"],"correctIndex":2,"hint":"Multiply numerators and denominators straight across.","solutionSteps":["(1\u00d72) / (2\u00d75) = 2/10."],"difficulty":"easy"},{"id":"g6-ch04-q03","prompt":"Multiply: 5/3 \u00d7 3/7","choices":["35/9","15/21","8/10","15/10"],"correctIndex":1,"hint":"Multiply numerators and denominators straight across.","solutionSteps":["(5\u00d73) / (3\u00d77) = 15/21."],"difficulty":"easy"},{"id":"g6-ch04-q04","prompt":"Multiply: 4/3 \u00d7 2/4","choices":["8/7","6/7","16/6","8/12"],"correctIndex":3,"hint":"Multiply numerators and denominators straight across.","solutionSteps":["(4\u00d72) / (3\u00d74) = 8/12."],"difficulty":"easy"},{"id":"g6-ch04-q05","prompt":"Multiply: 3/3 \u00d7 2/3","choices":["6/6","9/6","5/6","6/9"],"correctIndex":3,"hint":"Multiply numerators and denominators straight across.","solutionSteps":["(3\u00d72) / (3\u00d73) = 6/9."],"difficulty":"easy"},{"id":"g6-ch04-q06","prompt":"Multiply: 4/4 \u00d7 3/4","choices":["7/8","16/12","12/8","12/16"],"correctIndex":3,"hint":"Multiply numerators and denominators straight across.","solutionSteps":["(4\u00d73) / (4\u00d74) = 12/16."],"difficulty":"easy"},{"id":"g6-ch04-q07","prompt":"Multiply: 5/4 \u00d7 3/5","choices":["8/9","15/9","25/12","15/20"],"correctIndex":3,"hint":"Multiply numerators and denominators straight across.","solutionSteps":["(5\u00d73) / (4\u00d75) = 15/20."],"difficulty":"easy"},{"id":"g6-ch04-q08","prompt":"Multiply: 2/5 \u00d7 1/4","choices":["2/20","2/9","8/5","3/9"],"correctIndex":0,"hint":"Multiply numerators and denominators straight across.","solutionSteps":["(2\u00d71) / (5\u00d74) = 2/20."],"difficulty":"medium"},{"id":"g6-ch04-q09","prompt":"Multiply: 3/3 \u00d7 3/5","choices":["9/15","15/9","9/8","6/8"],"correctIndex":0,"hint":"Multiply numerators and denominators straight across.","solutionSteps":["(3\u00d73) / (3\u00d75) = 9/15."],"difficulty":"medium"},{"id":"g6-ch04-q10","prompt":"Multiply: 4/5 \u00d7 4/5","choices":["20/20","16/10","16/25","8/10"],"correctIndex":2,"hint":"Multiply numerators and denominators straight across.","solutionSteps":["(4\u00d74) / (5\u00d75) = 16/25."],"difficulty":"medium"},{"id":"g6-ch04-q11","prompt":"Multiply: 2/5 \u00d7 1/5","choices":["3/10","10/5","2/25","2/10"],"correctIndex":2,"hint":"Multiply numerators and denominators straight across.","solutionSteps":["(2\u00d71) / (5\u00d75) = 2/25."],"difficulty":"medium"},{"id":"g6-ch04-q12","prompt":"Multiply: 1/4 \u00d7 3/5","choices":["3/9","3/20","5/12","4/9"],"correctIndex":1,"hint":"Multiply numerators and denominators straight across.","solutionSteps":["(1\u00d73) / (4\u00d75) = 3/20."],"difficulty":"medium"},{"id":"g6-ch04-q13","prompt":"Multiply: 1/3 \u00d7 3/3","choices":["3/6","3/9","4/6","7"],"correctIndex":1,"hint":"Multiply numerators and denominators straight across.","solutionSteps":["(1\u00d73) / (3\u00d73) = 3/9."],"difficulty":"medium"},{"id":"g6-ch04-q14","prompt":"Multiply: 5/2 \u00d7 1/4","choices":["5/8","20/2","6/6","5/6"],"correctIndex":0,"hint":"Multiply numerators and denominators straight across.","solutionSteps":["(5\u00d71) / (2\u00d74) = 5/8."],"difficulty":"medium"},{"id":"g6-ch04-q15","prompt":"Multiply: 3/2 \u00d7 2/4","choices":["6/8","6/6","5/6","12/4"],"correctIndex":0,"hint":"Multiply numerators and denominators straight across.","solutionSteps":["(3\u00d72) / (2\u00d74) = 6/8."],"difficulty":"hard"},{"id":"g6-ch04-q16","prompt":"Multiply: 3/3 \u00d7 4/4","choices":["7","7/7","12/7","12/12"],"correctIndex":3,"hint":"Multiply numerators and denominators straight across.","solutionSteps":["(3\u00d74) / (3\u00d74) = 12/12."],"difficulty":"hard"},{"id":"g6-ch04-q17","prompt":"Multiply: 4/4 \u00d7 2/3","choices":["12/8","8/12","8/7","6/7"],"correctIndex":1,"hint":"Multiply numerators and denominators straight across.","solutionSteps":["(4\u00d72) / (4\u00d73) = 8/12."],"difficulty":"hard"},{"id":"g6-ch04-q18","prompt":"Multiply: 2/2 \u00d7 1/3","choices":["2/5","3/5","2/6","6/2"],"correctIndex":2,"hint":"Multiply numerators and denominators straight across.","solutionSteps":["(2\u00d71) / (2\u00d73) = 2/6."],"difficulty":"hard"},{"id":"g6-ch04-q19","prompt":"Multiply: 3/3 \u00d7 2/4","choices":["12/6","6/7","6/12","5/7"],"correctIndex":2,"hint":"Multiply numerators and denominators straight across.","solutionSteps":["(3\u00d72) / (3\u00d74) = 6/12."],"difficulty":"hard"},{"id":"g6-ch04-q20","prompt":"Multiply: 4/2 \u00d7 1/7","choices":["4/14","5/9","4/9","28/2"],"correctIndex":0,"hint":"Multiply numerators and denominators straight across.","solutionSteps":["(4\u00d71) / (2\u00d77) = 4/14."],"difficulty":"hard"}]},"data/questions/g6-glencoe/ch05-integers-coordinate-plane.json":{"chapterId":"g6-ch05-integers-coordinate-plane","grade":6,"course":"Glencoe Math Course 1","title":"Chapter 5: Integers and the Coordinate Plane","lessons":[{"code":"5-1","title":"Integers and Graphing","page":"126"},{"code":"5-2","title":"Absolute Value","page":"131"},{"code":"5-3","title":"Compare and Order Integers","page":"136"},{"code":"5-4","title":"Terminating and Repeating Decimals","page":"141"},{"code":"5-5","title":"Compare and Order Rational Numbers","page":"146"},{"code":"5-6","title":"The Coordinate Plane","page":"151"}],"dataFile":"data/questions/g6-glencoe/ch05-integers-coordinate-plane.json","questions":[{"id":"g6-ch05-q01","prompt":"A submarine is at -5 meters relative to sea level and rises 5 meters. What is its new position?","choices":["0 m","7","-10 m","10 m"],"correctIndex":0,"hint":"Add the rise to the starting integer.","solutionSteps":["-5 + 5 = 0 meters."],"difficulty":"easy"},{"id":"g6-ch05-q02","prompt":"A submarine is at -14 meters relative to sea level and rises 12 meters. What is its new position?","choices":["-2 m","-26 m","26 m","2 m"],"correctIndex":0,"hint":"Add the rise to the starting integer.","solutionSteps":["-14 + 12 = -2 meters."],"difficulty":"easy"},{"id":"g6-ch05-q03","prompt":"A submarine is at -6 meters relative to sea level and rises 9 meters. What is its new position?","choices":["-3 m","-15 m","15 m","3 m"],"correctIndex":3,"hint":"Add the rise to the starting integer.","solutionSteps":["-6 + 9 = 3 meters."],"difficulty":"easy"},{"id":"g6-ch05-q04","prompt":"A submarine is at -3 meters relative to sea level and rises 11 meters. What is its new position?","choices":["14 m","8 m","-8 m","-14 m"],"correctIndex":1,"hint":"Add the rise to the starting integer.","solutionSteps":["-3 + 11 = 8 meters."],"difficulty":"easy"},{"id":"g6-ch05-q05","prompt":"A submarine is at -13 meters relative to sea level and rises 9 meters. What is its new position?","choices":["-4 m","4 m","-22 m","22 m"],"correctIndex":0,"hint":"Add the rise to the starting integer.","solutionSteps":["-13 + 9 = -4 meters."],"difficulty":"easy"},{"id":"g6-ch05-q06","prompt":"A submarine is at -10 meters relative to sea level and rises 15 meters. What is its new position?","choices":["5 m","-25 m","-5 m","25 m"],"correctIndex":0,"hint":"Add the rise to the starting integer.","solutionSteps":["-10 + 15 = 5 meters."],"difficulty":"easy"},{"id":"g6-ch05-q07","prompt":"A submarine is at -13 meters relative to sea level and rises 7 meters. What is its new position?","choices":["-20 m","6 m","-6 m","20 m"],"correctIndex":2,"hint":"Add the rise to the starting integer.","solutionSteps":["-13 + 7 = -6 meters."],"difficulty":"easy"},{"id":"g6-ch05-q08","prompt":"A submarine is at -3 meters relative to sea level and rises 16 meters. What is its new position?","choices":["13 m","19 m","-13 m","-19 m"],"correctIndex":0,"hint":"Add the rise to the starting integer.","solutionSteps":["-3 + 16 = 13 meters."],"difficulty":"medium"},{"id":"g6-ch05-q09","prompt":"A submarine is at -12 meters relative to sea level and rises 6 meters. What is its new position?","choices":["6 m","-6 m","-18 m","18 m"],"correctIndex":1,"hint":"Add the rise to the starting integer.","solutionSteps":["-12 + 6 = -6 meters."],"difficulty":"medium"},{"id":"g6-ch05-q10","prompt":"A submarine is at -9 meters relative to sea level and rises 8 meters. What is its new position?","choices":["17 m","1 m","-1 m","-17 m"],"correctIndex":2,"hint":"Add the rise to the starting integer.","solutionSteps":["-9 + 8 = -1 meters."],"difficulty":"medium"},{"id":"g6-ch05-q11","prompt":"A submarine is at -11 meters relative to sea level and rises 11 meters. What is its new position?","choices":["7","-22 m","0 m","22 m"],"correctIndex":2,"hint":"Add the rise to the starting integer.","solutionSteps":["-11 + 11 = 0 meters."],"difficulty":"medium"},{"id":"g6-ch05-q12","prompt":"A submarine is at -12 meters relative to sea level and rises 9 meters. What is its new position?","choices":["21 m","-3 m","-21 m","3 m"],"correctIndex":1,"hint":"Add the rise to the starting integer.","solutionSteps":["-12 + 9 = -3 meters."],"difficulty":"medium"},{"id":"g6-ch05-q13","prompt":"A submarine is at -11 meters relative to sea level and rises 8 meters. What is its new position?","choices":["-3 m","3 m","-19 m","19 m"],"correctIndex":0,"hint":"Add the rise to the starting integer.","solutionSteps":["-11 + 8 = -3 meters."],"difficulty":"medium"},{"id":"g6-ch05-q14","prompt":"A submarine is at -9 meters relative to sea level and rises 4 meters. What is its new position?","choices":["-5 m","5 m","13 m","-13 m"],"correctIndex":0,"hint":"Add the rise to the starting integer.","solutionSteps":["-9 + 4 = -5 meters."],"difficulty":"medium"},{"id":"g6-ch05-q15","prompt":"A submarine is at -10 meters relative to sea level and rises 5 meters. What is its new position?","choices":["5 m","-5 m","-15 m","15 m"],"correctIndex":1,"hint":"Add the rise to the starting integer.","solutionSteps":["-10 + 5 = -5 meters."],"difficulty":"hard"},{"id":"g6-ch05-q16","prompt":"A submarine is at -9 meters relative to sea level and rises 9 meters. What is its new position?","choices":["7","-18 m","0 m","18 m"],"correctIndex":2,"hint":"Add the rise to the starting integer.","solutionSteps":["-9 + 9 = 0 meters."],"difficulty":"hard"},{"id":"g6-ch05-q17","prompt":"A submarine is at -4 meters relative to sea level and rises 6 meters. What is its new position?","choices":["10 m","-10 m","-2 m","2 m"],"correctIndex":3,"hint":"Add the rise to the starting integer.","solutionSteps":["-4 + 6 = 2 meters."],"difficulty":"hard"},{"id":"g6-ch05-q18","prompt":"A submarine is at -13 meters relative to sea level and rises 9 meters. What is its new position?","choices":["-4 m","-22 m","4 m","22 m"],"correctIndex":0,"hint":"Add the rise to the starting integer.","solutionSteps":["-13 + 9 = -4 meters."],"difficulty":"hard"},{"id":"g6-ch05-q19","prompt":"A submarine is at -10 meters relative to sea level and rises 4 meters. What is its new position?","choices":["6 m","-14 m","14 m","-6 m"],"correctIndex":3,"hint":"Add the rise to the starting integer.","solutionSteps":["-10 + 4 = -6 meters."],"difficulty":"hard"},{"id":"g6-ch05-q20","prompt":"A submarine is at -5 meters relative to sea level and rises 8 meters. What is its new position?","choices":["-3 m","13 m","3 m","-13 m"],"correctIndex":2,"hint":"Add the rise to the starting integer.","solutionSteps":["-5 + 8 = 3 meters."],"difficulty":"hard"}]},"data/questions/g6-glencoe/ch06-expressions.json":{"chapterId":"g6-ch06-expressions","grade":6,"course":"Glencoe Math Course 1","title":"Chapter 6: Expressions","lessons":[{"code":"6-1","title":"Powers and Exponents","page":"181"},{"code":"6-2","title":"Numerical Expressions","page":"186"},{"code":"6-3","title":"Variables and Expressions","page":"191"},{"code":"6-4","title":"Write Expressions","page":"196"},{"code":"6-5","title":"Properties","page":"201"},{"code":"6-6","title":"The Distributive Property","page":"206"},{"code":"6-7","title":"Equivalent Expressions","page":"211"}],"dataFile":"data/questions/g6-glencoe/ch06-expressions.json","questions":[{"id":"g6-ch06-q01","prompt":"Evaluate 5x + 9 when x = 4.","choices":["65","11","29","34"],"correctIndex":2,"hint":"Substitute x, multiply first, then add.","solutionSteps":["5(4) + 9 = 29."],"difficulty":"easy"},{"id":"g6-ch06-q02","prompt":"Evaluate 6x + 1 when x = 2.","choices":["19","13","11","18"],"correctIndex":1,"hint":"Substitute x, multiply first, then add.","solutionSteps":["6(2) + 1 = 13."],"difficulty":"easy"},{"id":"g6-ch06-q03","prompt":"Evaluate 5x + 4 when x = 6.","choices":["34","26","39","50"],"correctIndex":0,"hint":"Substitute x, multiply first, then add.","solutionSteps":["5(6) + 4 = 34."],"difficulty":"easy"},{"id":"g6-ch06-q04","prompt":"Evaluate 2x + 7 when x = 6.","choices":["5","21","19","26"],"correctIndex":2,"hint":"Substitute x, multiply first, then add.","solutionSteps":["2(6) + 7 = 19."],"difficulty":"easy"},{"id":"g6-ch06-q05","prompt":"Evaluate 4x + 7 when x = 2.","choices":["1","15","19","36"],"correctIndex":1,"hint":"Substitute x, multiply first, then add.","solutionSteps":["4(2) + 7 = 15."],"difficulty":"easy"},{"id":"g6-ch06-q06","prompt":"Evaluate 5x + 6 when x = 4.","choices":["26","14","50","31"],"correctIndex":0,"hint":"Substitute x, multiply first, then add.","solutionSteps":["5(4) + 6 = 26."],"difficulty":"easy"},{"id":"g6-ch06-q07","prompt":"Evaluate 4x + 8 when x = 4.","choices":["8","48","24","28"],"correctIndex":2,"hint":"Substitute x, multiply first, then add.","solutionSteps":["4(4) + 8 = 24."],"difficulty":"easy"},{"id":"g6-ch06-q08","prompt":"Evaluate 3x + 1 when x = 5.","choices":["16","14","18","19"],"correctIndex":0,"hint":"Substitute x, multiply first, then add.","solutionSteps":["3(5) + 1 = 16."],"difficulty":"medium"},{"id":"g6-ch06-q09","prompt":"Evaluate 3x + 6 when x = 4.","choices":["21","18","30","6"],"correctIndex":1,"hint":"Substitute x, multiply first, then add.","solutionSteps":["3(4) + 6 = 18."],"difficulty":"medium"},{"id":"g6-ch06-q10","prompt":"Evaluate 6x + 1 when x = 5.","choices":["29","36","37","31"],"correctIndex":3,"hint":"Substitute x, multiply first, then add.","solutionSteps":["6(5) + 1 = 31."],"difficulty":"medium"},{"id":"g6-ch06-q11","prompt":"Evaluate 5x + 2 when x = 6.","choices":["32","28","40","37"],"correctIndex":0,"hint":"Substitute x, multiply first, then add.","solutionSteps":["5(6) + 2 = 32."],"difficulty":"medium"},{"id":"g6-ch06-q12","prompt":"Evaluate 7x + 6 when x = 4.","choices":["22","41","34","70"],"correctIndex":2,"hint":"Substitute x, multiply first, then add.","solutionSteps":["7(4) + 6 = 34."],"difficulty":"medium"},{"id":"g6-ch06-q13","prompt":"Evaluate 4x + 9 when x = 6.","choices":["60","33","37","15"],"correctIndex":1,"hint":"Substitute x, multiply first, then add.","solutionSteps":["4(6) + 9 = 33."],"difficulty":"medium"},{"id":"g6-ch06-q14","prompt":"Evaluate 6x + 4 when x = 2.","choices":["36","22","16","8"],"correctIndex":2,"hint":"Substitute x, multiply first, then add.","solutionSteps":["6(2) + 4 = 16."],"difficulty":"medium"},{"id":"g6-ch06-q15","prompt":"Evaluate 5x + 9 when x = 6.","choices":["21","39","44","75"],"correctIndex":1,"hint":"Substitute x, multiply first, then add.","solutionSteps":["5(6) + 9 = 39."],"difficulty":"hard"},{"id":"g6-ch06-q16","prompt":"Evaluate 4x + 8 when x = 3.","choices":["20","4","44","24"],"correctIndex":0,"hint":"Substitute x, multiply first, then add.","solutionSteps":["4(3) + 8 = 20."],"difficulty":"hard"},{"id":"g6-ch06-q17","prompt":"Evaluate 6x + 9 when x = 3.","choices":["9","27","33","72"],"correctIndex":1,"hint":"Substitute x, multiply first, then add.","solutionSteps":["6(3) + 9 = 27."],"difficulty":"hard"},{"id":"g6-ch06-q18","prompt":"Evaluate 7x + 3 when x = 3.","choices":["42","18","31","24"],"correctIndex":3,"hint":"Substitute x, multiply first, then add.","solutionSteps":["7(3) + 3 = 24."],"difficulty":"hard"},{"id":"g6-ch06-q19","prompt":"Evaluate 4x + 5 when x = 3.","choices":["17","21","7","32"],"correctIndex":0,"hint":"Substitute x, multiply first, then add.","solutionSteps":["4(3) + 5 = 17."],"difficulty":"hard"},{"id":"g6-ch06-q20","prompt":"Evaluate 3x + 8 when x = 3.","choices":["1","17","20","33"],"correctIndex":1,"hint":"Substitute x, multiply first, then add.","solutionSteps":["3(3) + 8 = 17."],"difficulty":"hard"}]},"data/questions/g6-glencoe/ch07-equations.json":{"chapterId":"g6-ch07-equations","grade":6,"course":"Glencoe Math Course 1","title":"Chapter 7: Equations","lessons":[{"code":"7-1","title":"Equations","page":"216"},{"code":"7-2","title":"Solve and Write Addition Equations","page":"221"},{"code":"7-3","title":"Solve and Write Subtraction Equations","page":"226"},{"code":"7-4","title":"Solve and Write Multiplication Equations","page":"231"},{"code":"7-5","title":"Solve and Write Division Equations","page":"236"}],"dataFile":"data/questions/g6-glencoe/ch07-equations.json","questions":[{"id":"g6-ch07-q01","prompt":"Solve for x: 3x + 5 = 29","choices":["9","8","7","24"],"correctIndex":1,"hint":"Subtract first, then divide.","solutionSteps":["3x = 24, so x = 8."],"difficulty":"easy"},{"id":"g6-ch07-q02","prompt":"Solve for x: 4x + 6 = 34","choices":["28","6","8","7"],"correctIndex":3,"hint":"Subtract first, then divide.","solutionSteps":["4x = 28, so x = 7."],"difficulty":"easy"},{"id":"g6-ch07-q03","prompt":"Solve for x: 3x + 8 = 20","choices":["3","12","5","4"],"correctIndex":3,"hint":"Subtract first, then divide.","solutionSteps":["3x = 12, so x = 4."],"difficulty":"easy"},{"id":"g6-ch07-q04","prompt":"Solve for x: 2x + 4 = 18","choices":["14","7","8","6"],"correctIndex":1,"hint":"Subtract first, then divide.","solutionSteps":["2x = 14, so x = 7."],"difficulty":"easy"},{"id":"g6-ch07-q05","prompt":"Solve for x: 3x + 11 = 26","choices":["15","4","6","5"],"correctIndex":3,"hint":"Subtract first, then divide.","solutionSteps":["3x = 15, so x = 5."],"difficulty":"easy"},{"id":"g6-ch07-q06","prompt":"Solve for x: 3x + 5 = 20","choices":["5","15","4","6"],"correctIndex":0,"hint":"Subtract first, then divide.","solutionSteps":["3x = 15, so x = 5."],"difficulty":"easy"},{"id":"g6-ch07-q07","prompt":"Solve for x: 3x + 8 = 20","choices":["4","5","3","12"],"correctIndex":0,"hint":"Subtract first, then divide.","solutionSteps":["3x = 12, so x = 4."],"difficulty":"easy"},{"id":"g6-ch07-q08","prompt":"Solve for x: 5x + 8 = 33","choices":["5","6","25","4"],"correctIndex":0,"hint":"Subtract first, then divide.","solutionSteps":["5x = 25, so x = 5."],"difficulty":"medium"},{"id":"g6-ch07-q09","prompt":"Solve for x: 6x + 12 = 66","choices":["10","8","54","9"],"correctIndex":3,"hint":"Subtract first, then divide.","solutionSteps":["6x = 54, so x = 9."],"difficulty":"medium"},{"id":"g6-ch07-q10","prompt":"Solve for x: 2x + 4 = 18","choices":["14","6","7","8"],"correctIndex":2,"hint":"Subtract first, then divide.","solutionSteps":["2x = 14, so x = 7."],"difficulty":"medium"},{"id":"g6-ch07-q11","prompt":"Solve for x: 3x + 9 = 24","choices":["6","4","5","15"],"correctIndex":2,"hint":"Subtract first, then divide.","solutionSteps":["3x = 15, so x = 5."],"difficulty":"medium"},{"id":"g6-ch07-q12","prompt":"Solve for x: 4x + 7 = 35","choices":["6","8","7","28"],"correctIndex":2,"hint":"Subtract first, then divide.","solutionSteps":["4x = 28, so x = 7."],"difficulty":"medium"},{"id":"g6-ch07-q13","prompt":"Solve for x: 6x + 10 = 46","choices":["36","6","7","5"],"correctIndex":1,"hint":"Subtract first, then divide.","solutionSteps":["6x = 36, so x = 6."],"difficulty":"medium"},{"id":"g6-ch07-q14","prompt":"Solve for x: 2x + 5 = 15","choices":["5","10","6","4"],"correctIndex":0,"hint":"Subtract first, then divide.","solutionSteps":["2x = 10, so x = 5."],"difficulty":"medium"},{"id":"g6-ch07-q15","prompt":"Solve for x: 6x + 12 = 24","choices":["12","2","3","1"],"correctIndex":1,"hint":"Subtract first, then divide.","solutionSteps":["6x = 12, so x = 2."],"difficulty":"hard"},{"id":"g6-ch07-q16","prompt":"Solve for x: 5x + 10 = 45","choices":["35","6","8","7"],"correctIndex":3,"hint":"Subtract first, then divide.","solutionSteps":["5x = 35, so x = 7."],"difficulty":"hard"},{"id":"g6-ch07-q17","prompt":"Solve for x: 2x + 4 = 8","choices":["4","3","1","2"],"correctIndex":3,"hint":"Subtract first, then divide.","solutionSteps":["2x = 4, so x = 2."],"difficulty":"hard"},{"id":"g6-ch07-q18","prompt":"Solve for x: 6x + 4 = 52","choices":["8","9","7","48"],"correctIndex":0,"hint":"Subtract first, then divide.","solutionSteps":["6x = 48, so x = 8."],"difficulty":"hard"},{"id":"g6-ch07-q19","prompt":"Solve for x: 6x + 3 = 27","choices":["5","24","4","3"],"correctIndex":2,"hint":"Subtract first, then divide.","solutionSteps":["6x = 24, so x = 4."],"difficulty":"hard"},{"id":"g6-ch07-q20","prompt":"Solve for x: 2x + 9 = 15","choices":["3","6","2","4"],"correctIndex":0,"hint":"Subtract first, then divide.","solutionSteps":["2x = 6, so x = 3."],"difficulty":"hard"}]},"data/questions/g6-glencoe/ch08-functions-inequalities.json":{"chapterId":"g6-ch08-functions-inequalities","grade":6,"course":"Glencoe Math Course 1","title":"Chapter 8: Functions and Inequalities","lessons":[{"code":"8-1","title":"Function Tables","page":"266"},{"code":"8-2","title":"Function Rules","page":"271"},{"code":"8-3","title":"Functions and Equations","page":"276"},{"code":"8-4","title":"Multiple Representations of Functions","page":"281"},{"code":"8-5","title":"Inequalities","page":"286"},{"code":"8-6","title":"Write and Graph Inequalities","page":"291"},{"code":"8-7","title":"Solve One-Step Inequalities","page":"296"}],"dataFile":"data/questions/g6-glencoe/ch08-functions-inequalities.json","questions":[{"id":"g6-ch08-q01","prompt":"Solve for x: 2x + 3 = 9","choices":["6","4","2","3"],"correctIndex":3,"hint":"Subtract first, then divide.","solutionSteps":["2x = 6, so x = 3."],"difficulty":"easy"},{"id":"g6-ch08-q02","prompt":"Solve for x: 3x + 7 = 34","choices":["9","8","27","10"],"correctIndex":0,"hint":"Subtract first, then divide.","solutionSteps":["3x = 27, so x = 9."],"difficulty":"easy"},{"id":"g6-ch08-q03","prompt":"Solve for x: 3x + 9 = 24","choices":["15","5","6","4"],"correctIndex":1,"hint":"Subtract first, then divide.","solutionSteps":["3x = 15, so x = 5."],"difficulty":"easy"},{"id":"g6-ch08-q04","prompt":"Solve for x: 5x + 6 = 26","choices":["5","3","4","20"],"correctIndex":2,"hint":"Subtract first, then divide.","solutionSteps":["5x = 20, so x = 4."],"difficulty":"easy"},{"id":"g6-ch08-q05","prompt":"Solve for x: 6x + 10 = 58","choices":["9","8","7","48"],"correctIndex":1,"hint":"Subtract first, then divide.","solutionSteps":["6x = 48, so x = 8."],"difficulty":"easy"},{"id":"g6-ch08-q06","prompt":"Solve for x: 5x + 6 = 46","choices":["40","9","7","8"],"correctIndex":3,"hint":"Subtract first, then divide.","solutionSteps":["5x = 40, so x = 8."],"difficulty":"easy"},{"id":"g6-ch08-q07","prompt":"Solve for x: 3x + 7 = 22","choices":["5","15","6","4"],"correctIndex":0,"hint":"Subtract first, then divide.","solutionSteps":["3x = 15, so x = 5."],"difficulty":"easy"},{"id":"g6-ch08-q08","prompt":"Solve for x: 6x + 3 = 45","choices":["42","7","6","8"],"correctIndex":1,"hint":"Subtract first, then divide.","solutionSteps":["6x = 42, so x = 7."],"difficulty":"medium"},{"id":"g6-ch08-q09","prompt":"Solve for x: 6x + 8 = 38","choices":["6","30","4","5"],"correctIndex":3,"hint":"Subtract first, then divide.","solutionSteps":["6x = 30, so x = 5."],"difficulty":"medium"},{"id":"g6-ch08-q10","prompt":"Solve for x: 5x + 9 = 24","choices":["15","2","4","3"],"correctIndex":3,"hint":"Subtract first, then divide.","solutionSteps":["5x = 15, so x = 3."],"difficulty":"medium"},{"id":"g6-ch08-q11","prompt":"Solve for x: 2x + 6 = 16","choices":["4","10","6","5"],"correctIndex":3,"hint":"Subtract first, then divide.","solutionSteps":["2x = 10, so x = 5."],"difficulty":"medium"},{"id":"g6-ch08-q12","prompt":"Solve for x: 6x + 7 = 49","choices":["6","42","8","7"],"correctIndex":3,"hint":"Subtract first, then divide.","solutionSteps":["6x = 42, so x = 7."],"difficulty":"medium"},{"id":"g6-ch08-q13","prompt":"Solve for x: 2x + 6 = 12","choices":["4","3","2","6"],"correctIndex":1,"hint":"Subtract first, then divide.","solutionSteps":["2x = 6, so x = 3."],"difficulty":"medium"},{"id":"g6-ch08-q14","prompt":"Solve for x: 4x + 10 = 18","choices":["2","8","1","3"],"correctIndex":0,"hint":"Subtract first, then divide.","solutionSteps":["4x = 8, so x = 2."],"difficulty":"medium"},{"id":"g6-ch08-q15","prompt":"Solve for x: 2x + 7 = 13","choices":["6","3","2","4"],"correctIndex":1,"hint":"Subtract first, then divide.","solutionSteps":["2x = 6, so x = 3."],"difficulty":"hard"},{"id":"g6-ch08-q16","prompt":"Solve for x: 4x + 6 = 14","choices":["3","2","8","1"],"correctIndex":1,"hint":"Subtract first, then divide.","solutionSteps":["4x = 8, so x = 2."],"difficulty":"hard"},{"id":"g6-ch08-q17","prompt":"Solve for x: 5x + 7 = 22","choices":["15","3","2","4"],"correctIndex":1,"hint":"Subtract first, then divide.","solutionSteps":["5x = 15, so x = 3."],"difficulty":"hard"},{"id":"g6-ch08-q18","prompt":"Solve for x: 5x + 3 = 38","choices":["7","35","6","8"],"correctIndex":0,"hint":"Subtract first, then divide.","solutionSteps":["5x = 35, so x = 7."],"difficulty":"hard"},{"id":"g6-ch08-q19","prompt":"Solve for x: 5x + 4 = 29","choices":["4","6","25","5"],"correctIndex":3,"hint":"Subtract first, then divide.","solutionSteps":["5x = 25, so x = 5."],"difficulty":"hard"},{"id":"g6-ch08-q20","prompt":"Solve for x: 5x + 11 = 26","choices":["4","3","2","15"],"correctIndex":1,"hint":"Subtract first, then divide.","solutionSteps":["5x = 15, so x = 3."],"difficulty":"hard"}]},"data/questions/g6-glencoe/ch09-geometric-figures.json":{"chapterId":"g6-ch09-geometric-figures","grade":6,"course":"Glencoe Math Course 1","title":"Chapter 9: Geometric Figures","lessons":[{"code":"9-1","title":"Area of Parallelograms","page":"156"},{"code":"9-2","title":"Area of Triangles","page":"161"},{"code":"9-3","title":"Area of Trapezoids","page":"166"},{"code":"9-4","title":"Changes in Dimension","page":"171"},{"code":"9-5","title":"Polygons on the Coordinate Plane","page":"176"}],"dataFile":"data/questions/g6-glencoe/ch09-geometric-figures.json","questions":[{"id":"g6-ch09-q01","prompt":"Find the area of a parallelogram with base 6 cm and height 6 cm.","choices":["18 cm\u00b2","36 cm\u00b2","12 cm\u00b2","24 cm\u00b2"],"correctIndex":1,"hint":"Use A = base \u00d7 height.","solutionSteps":["A = 6 \u00d7 6 = 36 cm\u00b2."],"difficulty":"easy"},{"id":"g6-ch09-q02","prompt":"Find the area of a parallelogram with base 12 cm and height 8 cm.","choices":["20 cm\u00b2","96 cm\u00b2","40 cm\u00b2","48 cm\u00b2"],"correctIndex":1,"hint":"Use A = base \u00d7 height.","solutionSteps":["A = 12 \u00d7 8 = 96 cm\u00b2."],"difficulty":"easy"},{"id":"g6-ch09-q03","prompt":"Find the area of a parallelogram with base 11 cm and height 4 cm.","choices":["15 cm\u00b2","22 cm\u00b2","30 cm\u00b2","44 cm\u00b2"],"correctIndex":3,"hint":"Use A = base \u00d7 height.","solutionSteps":["A = 11 \u00d7 4 = 44 cm\u00b2."],"difficulty":"easy"},{"id":"g6-ch09-q04","prompt":"Find the area of a parallelogram with base 6 cm and height 12 cm.","choices":["18 cm\u00b2","72 cm\u00b2","7","36 cm\u00b2"],"correctIndex":1,"hint":"Use A = base \u00d7 height.","solutionSteps":["A = 6 \u00d7 12 = 72 cm\u00b2."],"difficulty":"easy"},{"id":"g6-ch09-q05","prompt":"Find the area of a parallelogram with base 14 cm and height 8 cm.","choices":["22 cm\u00b2","112 cm\u00b2","56 cm\u00b2","44 cm\u00b2"],"correctIndex":1,"hint":"Use A = base \u00d7 height.","solutionSteps":["A = 14 \u00d7 8 = 112 cm\u00b2."],"difficulty":"easy"},{"id":"g6-ch09-q06","prompt":"Find the area of a parallelogram with base 6 cm and height 3 cm.","choices":["7","9 cm\u00b2","18 cm\u00b2","14"],"correctIndex":2,"hint":"Use A = base \u00d7 height.","solutionSteps":["A = 6 \u00d7 3 = 18 cm\u00b2."],"difficulty":"easy"},{"id":"g6-ch09-q07","prompt":"Find the area of a parallelogram with base 14 cm and height 9 cm.","choices":["126 cm\u00b2","46 cm\u00b2","63 cm\u00b2","23 cm\u00b2"],"correctIndex":0,"hint":"Use A = base \u00d7 height.","solutionSteps":["A = 14 \u00d7 9 = 126 cm\u00b2."],"difficulty":"easy"},{"id":"g6-ch09-q08","prompt":"Find the area of a parallelogram with base 5 cm and height 12 cm.","choices":["30 cm\u00b2","34 cm\u00b2","17 cm\u00b2","60 cm\u00b2"],"correctIndex":3,"hint":"Use A = base \u00d7 height.","solutionSteps":["A = 5 \u00d7 12 = 60 cm\u00b2."],"difficulty":"medium"},{"id":"g6-ch09-q09","prompt":"Find the area of a parallelogram with base 7 cm and height 4 cm.","choices":["11 cm\u00b2","22 cm\u00b2","28 cm\u00b2","14 cm\u00b2"],"correctIndex":2,"hint":"Use A = base \u00d7 height.","solutionSteps":["A = 7 \u00d7 4 = 28 cm\u00b2."],"difficulty":"medium"},{"id":"g6-ch09-q10","prompt":"Find the area of a parallelogram with base 13 cm and height 12 cm.","choices":["25 cm\u00b2","156 cm\u00b2","78 cm\u00b2","50 cm\u00b2"],"correctIndex":1,"hint":"Use A = base \u00d7 height.","solutionSteps":["A = 13 \u00d7 12 = 156 cm\u00b2."],"difficulty":"medium"},{"id":"g6-ch09-q11","prompt":"Find the area of a parallelogram with base 4 cm and height 8 cm.","choices":["32 cm\u00b2","16 cm\u00b2","12 cm\u00b2","24 cm\u00b2"],"correctIndex":0,"hint":"Use A = base \u00d7 height.","solutionSteps":["A = 4 \u00d7 8 = 32 cm\u00b2."],"difficulty":"medium"},{"id":"g6-ch09-q12","prompt":"Find the area of a parallelogram with base 13 cm and height 4 cm.","choices":["52 cm\u00b2","26 cm\u00b2","17 cm\u00b2","34 cm\u00b2"],"correctIndex":0,"hint":"Use A = base \u00d7 height.","solutionSteps":["A = 13 \u00d7 4 = 52 cm\u00b2."],"difficulty":"medium"},{"id":"g6-ch09-q13","prompt":"Find the area of a parallelogram with base 6 cm and height 12 cm.","choices":["36 cm\u00b2","18 cm\u00b2","72 cm\u00b2","7"],"correctIndex":2,"hint":"Use A = base \u00d7 height.","solutionSteps":["A = 6 \u00d7 12 = 72 cm\u00b2."],"difficulty":"medium"},{"id":"g6-ch09-q14","prompt":"Find the area of a parallelogram with base 6 cm and height 3 cm.","choices":["14","9 cm\u00b2","18 cm\u00b2","7"],"correctIndex":2,"hint":"Use A = base \u00d7 height.","solutionSteps":["A = 6 \u00d7 3 = 18 cm\u00b2."],"difficulty":"medium"},{"id":"g6-ch09-q15","prompt":"Find the area of a parallelogram with base 8 cm and height 3 cm.","choices":["24 cm\u00b2","22 cm\u00b2","11 cm\u00b2","12 cm\u00b2"],"correctIndex":0,"hint":"Use A = base \u00d7 height.","solutionSteps":["A = 8 \u00d7 3 = 24 cm\u00b2."],"difficulty":"hard"},{"id":"g6-ch09-q16","prompt":"Find the area of a parallelogram with base 6 cm and height 9 cm.","choices":["15 cm\u00b2","27 cm\u00b2","30 cm\u00b2","54 cm\u00b2"],"correctIndex":3,"hint":"Use A = base \u00d7 height.","solutionSteps":["A = 6 \u00d7 9 = 54 cm\u00b2."],"difficulty":"hard"},{"id":"g6-ch09-q17","prompt":"Find the area of a parallelogram with base 5 cm and height 6 cm.","choices":["15 cm\u00b2","30 cm\u00b2","22 cm\u00b2","11 cm\u00b2"],"correctIndex":1,"hint":"Use A = base \u00d7 height.","solutionSteps":["A = 5 \u00d7 6 = 30 cm\u00b2."],"difficulty":"hard"},{"id":"g6-ch09-q18","prompt":"Find the area of a parallelogram with base 10 cm and height 7 cm.","choices":["70 cm\u00b2","17 cm\u00b2","34 cm\u00b2","35 cm\u00b2"],"correctIndex":0,"hint":"Use A = base \u00d7 height.","solutionSteps":["A = 10 \u00d7 7 = 70 cm\u00b2."],"difficulty":"hard"},{"id":"g6-ch09-q19","prompt":"Find the area of a parallelogram with base 8 cm and height 10 cm.","choices":["80 cm\u00b2","18 cm\u00b2","36 cm\u00b2","40 cm\u00b2"],"correctIndex":0,"hint":"Use A = base \u00d7 height.","solutionSteps":["A = 8 \u00d7 10 = 80 cm\u00b2."],"difficulty":"hard"},{"id":"g6-ch09-q20","prompt":"Find the area of a parallelogram with base 9 cm and height 5 cm.","choices":["28 cm\u00b2","22 cm\u00b2","14 cm\u00b2","45 cm\u00b2"],"correctIndex":3,"hint":"Use A = base \u00d7 height.","solutionSteps":["A = 9 \u00d7 5 = 45 cm\u00b2."],"difficulty":"hard"}]},"data/questions/g6-glencoe/ch10-volume-surface-area.json":{"chapterId":"g6-ch10-volume-surface-area","grade":6,"course":"Glencoe Math Course 1","title":"Chapter 10: Volume and Surface Area","lessons":[{"code":"10-1","title":"Volume of Rectangular Prisms","page":"241"},{"code":"10-2","title":"Volume of Triangular Prisms","page":"246"},{"code":"10-3","title":"Surface Area of Rectangular Prisms","page":"251"},{"code":"10-4","title":"Surface Area of Triangular Prisms","page":"256"},{"code":"10-5","title":"Surface Area of Pyramids","page":"261"}],"dataFile":"data/questions/g6-glencoe/ch10-volume-surface-area.json","questions":[{"id":"g6-ch10-q01","prompt":"A shipping box measures 4 in \u00d7 3 in \u00d7 4 in. What is its volume?","choices":["80 in\u00b3","12 in\u00b3","48 in\u00b3","52 in\u00b3"],"correctIndex":2,"hint":"Use V = l \u00d7 w \u00d7 h.","solutionSteps":["4 \u00d7 3 \u00d7 4 = 48 in\u00b3."],"difficulty":"easy"},{"id":"g6-ch10-q02","prompt":"A shipping box measures 4 in \u00d7 2 in \u00d7 3 in. What is its volume?","choices":["52 in\u00b3","8 in\u00b3","24 in\u00b3","28 in\u00b3"],"correctIndex":2,"hint":"Use V = l \u00d7 w \u00d7 h.","solutionSteps":["4 \u00d7 2 \u00d7 3 = 24 in\u00b3."],"difficulty":"easy"},{"id":"g6-ch10-q03","prompt":"A shipping box measures 8 in \u00d7 6 in \u00d7 5 in. What is its volume?","choices":["240 in\u00b3","248 in\u00b3","236 in\u00b3","48 in\u00b3"],"correctIndex":0,"hint":"Use V = l \u00d7 w \u00d7 h.","solutionSteps":["8 \u00d7 6 \u00d7 5 = 240 in\u00b3."],"difficulty":"easy"},{"id":"g6-ch10-q04","prompt":"A shipping box measures 7 in \u00d7 6 in \u00d7 5 in. What is its volume?","choices":["210 in\u00b3","217 in\u00b3","42 in\u00b3","214 in\u00b3"],"correctIndex":0,"hint":"Use V = l \u00d7 w \u00d7 h.","solutionSteps":["7 \u00d7 6 \u00d7 5 = 210 in\u00b3."],"difficulty":"easy"},{"id":"g6-ch10-q05","prompt":"A shipping box measures 4 in \u00d7 3 in \u00d7 6 in. What is its volume?","choices":["12 in\u00b3","76 in\u00b3","72 in\u00b3","108 in\u00b3"],"correctIndex":2,"hint":"Use V = l \u00d7 w \u00d7 h.","solutionSteps":["4 \u00d7 3 \u00d7 6 = 72 in\u00b3."],"difficulty":"easy"},{"id":"g6-ch10-q06","prompt":"A shipping box measures 5 in \u00d7 3 in \u00d7 5 in. What is its volume?","choices":["75 in\u00b3","110 in\u00b3","80 in\u00b3","15 in\u00b3"],"correctIndex":0,"hint":"Use V = l \u00d7 w \u00d7 h.","solutionSteps":["5 \u00d7 3 \u00d7 5 = 75 in\u00b3."],"difficulty":"easy"},{"id":"g6-ch10-q07","prompt":"A shipping box measures 8 in \u00d7 5 in \u00d7 2 in. What is its volume?","choices":["40 in\u00b3","80 in\u00b3","88 in\u00b3","132 in\u00b3"],"correctIndex":1,"hint":"Use V = l \u00d7 w \u00d7 h.","solutionSteps":["8 \u00d7 5 \u00d7 2 = 80 in\u00b3."],"difficulty":"easy"},{"id":"g6-ch10-q08","prompt":"A shipping box measures 9 in \u00d7 6 in \u00d7 6 in. What is its volume?","choices":["324 in\u00b3","54 in\u00b3","333 in\u00b3","288 in\u00b3"],"correctIndex":0,"hint":"Use V = l \u00d7 w \u00d7 h.","solutionSteps":["9 \u00d7 6 \u00d7 6 = 324 in\u00b3."],"difficulty":"medium"},{"id":"g6-ch10-q09","prompt":"A shipping box measures 9 in \u00d7 5 in \u00d7 3 in. What is its volume?","choices":["135 in\u00b3","45 in\u00b3","144 in\u00b3","174 in\u00b3"],"correctIndex":0,"hint":"Use V = l \u00d7 w \u00d7 h.","solutionSteps":["9 \u00d7 5 \u00d7 3 = 135 in\u00b3."],"difficulty":"medium"},{"id":"g6-ch10-q10","prompt":"A shipping box measures 9 in \u00d7 4 in \u00d7 5 in. What is its volume?","choices":["202 in\u00b3","189 in\u00b3","180 in\u00b3","36 in\u00b3"],"correctIndex":2,"hint":"Use V = l \u00d7 w \u00d7 h.","solutionSteps":["9 \u00d7 4 \u00d7 5 = 180 in\u00b3."],"difficulty":"medium"},{"id":"g6-ch10-q11","prompt":"A shipping box measures 7 in \u00d7 5 in \u00d7 5 in. What is its volume?","choices":["182 in\u00b3","35 in\u00b3","175 in\u00b3","190 in\u00b3"],"correctIndex":2,"hint":"Use V = l \u00d7 w \u00d7 h.","solutionSteps":["7 \u00d7 5 \u00d7 5 = 175 in\u00b3."],"difficulty":"medium"},{"id":"g6-ch10-q12","prompt":"A shipping box measures 5 in \u00d7 7 in \u00d7 2 in. What is its volume?","choices":["35 in\u00b3","118 in\u00b3","75 in\u00b3","70 in\u00b3"],"correctIndex":3,"hint":"Use V = l \u00d7 w \u00d7 h.","solutionSteps":["5 \u00d7 7 \u00d7 2 = 70 in\u00b3."],"difficulty":"medium"},{"id":"g6-ch10-q13","prompt":"A shipping box measures 4 in \u00d7 5 in \u00d7 6 in. What is its volume?","choices":["148 in\u00b3","120 in\u00b3","20 in\u00b3","124 in\u00b3"],"correctIndex":1,"hint":"Use V = l \u00d7 w \u00d7 h.","solutionSteps":["4 \u00d7 5 \u00d7 6 = 120 in\u00b3."],"difficulty":"medium"},{"id":"g6-ch10-q14","prompt":"A shipping box measures 6 in \u00d7 6 in \u00d7 3 in. What is its volume?","choices":["36 in\u00b3","114 in\u00b3","108 in\u00b3","144 in\u00b3"],"correctIndex":2,"hint":"Use V = l \u00d7 w \u00d7 h.","solutionSteps":["6 \u00d7 6 \u00d7 3 = 108 in\u00b3."],"difficulty":"medium"},{"id":"g6-ch10-q15","prompt":"A shipping box measures 3 in \u00d7 2 in \u00d7 3 in. What is its volume?","choices":["42 in\u00b3","6 in\u00b3","18 in\u00b3","21 in\u00b3"],"correctIndex":2,"hint":"Use V = l \u00d7 w \u00d7 h.","solutionSteps":["3 \u00d7 2 \u00d7 3 = 18 in\u00b3."],"difficulty":"hard"},{"id":"g6-ch10-q16","prompt":"A shipping box measures 7 in \u00d7 4 in \u00d7 6 in. What is its volume?","choices":["188 in\u00b3","175 in\u00b3","28 in\u00b3","168 in\u00b3"],"correctIndex":3,"hint":"Use V = l \u00d7 w \u00d7 h.","solutionSteps":["7 \u00d7 4 \u00d7 6 = 168 in\u00b3."],"difficulty":"hard"},{"id":"g6-ch10-q17","prompt":"A shipping box measures 5 in \u00d7 4 in \u00d7 2 in. What is its volume?","choices":["76 in\u00b3","20 in\u00b3","45 in\u00b3","40 in\u00b3"],"correctIndex":3,"hint":"Use V = l \u00d7 w \u00d7 h.","solutionSteps":["5 \u00d7 4 \u00d7 2 = 40 in\u00b3."],"difficulty":"hard"},{"id":"g6-ch10-q18","prompt":"A shipping box measures 8 in \u00d7 3 in \u00d7 5 in. What is its volume?","choices":["24 in\u00b3","158 in\u00b3","120 in\u00b3","128 in\u00b3"],"correctIndex":2,"hint":"Use V = l \u00d7 w \u00d7 h.","solutionSteps":["8 \u00d7 3 \u00d7 5 = 120 in\u00b3."],"difficulty":"hard"},{"id":"g6-ch10-q19","prompt":"A shipping box measures 9 in \u00d7 3 in \u00d7 6 in. What is its volume?","choices":["198 in\u00b3","162 in\u00b3","27 in\u00b3","171 in\u00b3"],"correctIndex":1,"hint":"Use V = l \u00d7 w \u00d7 h.","solutionSteps":["9 \u00d7 3 \u00d7 6 = 162 in\u00b3."],"difficulty":"hard"},{"id":"g6-ch10-q20","prompt":"A shipping box measures 3 in \u00d7 2 in \u00d7 4 in. What is its volume?","choices":["52 in\u00b3","27 in\u00b3","24 in\u00b3","6 in\u00b3"],"correctIndex":2,"hint":"Use V = l \u00d7 w \u00d7 h.","solutionSteps":["3 \u00d7 2 \u00d7 4 = 24 in\u00b3."],"difficulty":"hard"}]},"data/questions/g6-glencoe/ch11-probability.json":{"chapterId":"g6-ch11-probability","grade":6,"course":"Glencoe Math Course 1","title":"Chapter 11: Probability","lessons":[{"code":"11-1","title":"Mean","page":"301"},{"code":"11-2","title":"Median and Mode","page":"306"},{"code":"11-3","title":"Measures of Variation","page":"311"},{"code":"11-4","title":"Mean Absolute Deviation","page":"316"},{"code":"11-5","title":"Appropriate Measures","page":"321"}],"dataFile":"data/questions/g6-glencoe/ch11-probability.json","questions":[{"id":"g6-ch11-q01","prompt":"Find the median of: 7, 8, 17, 18, 21","choices":["21","7","14","17"],"correctIndex":3,"hint":"Pick the middle value.","solutionSteps":["Ordered: [7, 8, 17, 18, 21] \u2192 median is 17."],"difficulty":"easy"},{"id":"g6-ch11-q02","prompt":"Find the median of: 5, 6, 17, 18, 19","choices":["17","19","5","13"],"correctIndex":0,"hint":"Pick the middle value.","solutionSteps":["Ordered: [5, 6, 17, 18, 19] \u2192 median is 17."],"difficulty":"easy"},{"id":"g6-ch11-q03","prompt":"Find the median of: 5, 7, 9, 17, 17","choices":["17","11","5","9"],"correctIndex":3,"hint":"Pick the middle value.","solutionSteps":["Ordered: [5, 7, 9, 17, 17] \u2192 median is 9."],"difficulty":"easy"},{"id":"g6-ch11-q04","prompt":"Find the median of: 4, 7, 9, 15, 17","choices":["9","10","17","4"],"correctIndex":0,"hint":"Pick the middle value.","solutionSteps":["Ordered: [4, 7, 9, 15, 17] \u2192 median is 9."],"difficulty":"easy"},{"id":"g6-ch11-q05","prompt":"Find the median of: 7, 11, 12, 15, 17","choices":["17","14","7","12"],"correctIndex":3,"hint":"Pick the middle value.","solutionSteps":["Ordered: [7, 11, 12, 15, 17] \u2192 median is 12."],"difficulty":"easy"},{"id":"g6-ch11-q06","prompt":"Find the median of: 12, 14, 17, 22, 22","choices":["12","7","17","22"],"correctIndex":2,"hint":"Pick the middle value.","solutionSteps":["Ordered: [12, 14, 17, 22, 22] \u2192 median is 17."],"difficulty":"easy"},{"id":"g6-ch11-q07","prompt":"Find the median of: 5, 12, 17, 20, 21","choices":["17","5","15","21"],"correctIndex":0,"hint":"Pick the middle value.","solutionSteps":["Ordered: [5, 12, 17, 20, 21] \u2192 median is 17."],"difficulty":"easy"},{"id":"g6-ch11-q08","prompt":"Find the median of: 10, 12, 13, 17, 22","choices":["22","10","13","15"],"correctIndex":2,"hint":"Pick the middle value.","solutionSteps":["Ordered: [10, 12, 13, 17, 22] \u2192 median is 13."],"difficulty":"medium"},{"id":"g6-ch11-q09","prompt":"Find the median of: 7, 12, 13, 13, 20","choices":["14","20","13","7"],"correctIndex":2,"hint":"Pick the middle value.","solutionSteps":["Ordered: [7, 12, 13, 13, 20] \u2192 median is 13."],"difficulty":"medium"},{"id":"g6-ch11-q10","prompt":"Find the median of: 7, 14, 14, 14, 16","choices":["14","7","16","13"],"correctIndex":0,"hint":"Pick the middle value.","solutionSteps":["Ordered: [7, 14, 14, 14, 16] \u2192 median is 14."],"difficulty":"medium"},{"id":"g6-ch11-q11","prompt":"Find the median of: 7, 15, 16, 17, 18","choices":["16","7","15","18"],"correctIndex":0,"hint":"Pick the middle value.","solutionSteps":["Ordered: [7, 15, 16, 17, 18] \u2192 median is 16."],"difficulty":"medium"},{"id":"g6-ch11-q12","prompt":"Find the median of: 4, 15, 15, 15, 16","choices":["13","15","4","16"],"correctIndex":1,"hint":"Pick the middle value.","solutionSteps":["Ordered: [4, 15, 15, 15, 16] \u2192 median is 15."],"difficulty":"medium"},{"id":"g6-ch11-q13","prompt":"Find the median of: 4, 5, 15, 17, 18","choices":["4","15","12","18"],"correctIndex":1,"hint":"Pick the middle value.","solutionSteps":["Ordered: [4, 5, 15, 17, 18] \u2192 median is 15."],"difficulty":"medium"},{"id":"g6-ch11-q14","prompt":"Find the median of: 7, 12, 14, 16, 17","choices":["14","7","13","17"],"correctIndex":0,"hint":"Pick the middle value.","solutionSteps":["Ordered: [7, 12, 14, 16, 17] \u2192 median is 14."],"difficulty":"medium"},{"id":"g6-ch11-q15","prompt":"Find the median of: 4, 5, 6, 10, 10","choices":["7","10","6","4"],"correctIndex":2,"hint":"Pick the middle value.","solutionSteps":["Ordered: [4, 5, 6, 10, 10] \u2192 median is 6."],"difficulty":"hard"},{"id":"g6-ch11-q16","prompt":"Find the median of: 7, 15, 18, 21, 21","choices":["21","16","7","18"],"correctIndex":3,"hint":"Pick the middle value.","solutionSteps":["Ordered: [7, 15, 18, 21, 21] \u2192 median is 18."],"difficulty":"hard"},{"id":"g6-ch11-q17","prompt":"Find the median of: 6, 7, 7, 11, 17","choices":["17","6","10","7"],"correctIndex":3,"hint":"Pick the middle value.","solutionSteps":["Ordered: [6, 7, 7, 11, 17] \u2192 median is 7."],"difficulty":"hard"},{"id":"g6-ch11-q18","prompt":"Find the median of: 4, 5, 8, 18, 21","choices":["8","11","4","21"],"correctIndex":0,"hint":"Pick the middle value.","solutionSteps":["Ordered: [4, 5, 8, 18, 21] \u2192 median is 8."],"difficulty":"hard"},{"id":"g6-ch11-q19","prompt":"Find the median of: 5, 10, 17, 18, 21","choices":["14","5","17","21"],"correctIndex":2,"hint":"Pick the middle value.","solutionSteps":["Ordered: [5, 10, 17, 18, 21] \u2192 median is 17."],"difficulty":"hard"},{"id":"g6-ch11-q20","prompt":"Find the median of: 5, 6, 9, 16, 21","choices":["9","5","21","11"],"correctIndex":0,"hint":"Pick the middle value.","solutionSteps":["Ordered: [5, 6, 9, 16, 21] \u2192 median is 9."],"difficulty":"hard"}]},"data/questions/g6-glencoe/ch12-statistics.json":{"chapterId":"g6-ch12-statistics","grade":6,"course":"Glencoe Math Course 1","title":"Chapter 12: Statistics","lessons":[{"code":"12-1","title":"Line Plots","page":"326"},{"code":"12-2","title":"Histograms","page":"331"},{"code":"12-3","title":"Box Plots","page":"336"},{"code":"12-4","title":"Shape of Data Distribution","page":"341"},{"code":"12-5","title":"Interpret Line Graphs","page":"346"},{"code":"12-6","title":"Select an Appropriate Display","page":"351"}],"dataFile":"data/questions/g6-glencoe/ch12-statistics.json","questions":[{"id":"g6-ch12-q01","prompt":"Find the median of: 4, 8, 13, 18, 19","choices":["19","4","12","13"],"correctIndex":3,"hint":"Pick the middle value.","solutionSteps":["Ordered: [4, 8, 13, 18, 19] \u2192 median is 13."],"difficulty":"easy"},{"id":"g6-ch12-q02","prompt":"Find the median of: 8, 10, 12, 18, 20","choices":["20","12","14","8"],"correctIndex":1,"hint":"Pick the middle value.","solutionSteps":["Ordered: [8, 10, 12, 18, 20] \u2192 median is 12."],"difficulty":"easy"},{"id":"g6-ch12-q03","prompt":"Find the median of: 4, 7, 10, 13, 18","choices":["18","4","10","7"],"correctIndex":2,"hint":"Pick the middle value.","solutionSteps":["Ordered: [4, 7, 10, 13, 18] \u2192 median is 10."],"difficulty":"easy"},{"id":"g6-ch12-q04","prompt":"Find the median of: 4, 6, 15, 16, 22","choices":["22","13","4","15"],"correctIndex":3,"hint":"Pick the middle value.","solutionSteps":["Ordered: [4, 6, 15, 16, 22] \u2192 median is 15."],"difficulty":"easy"},{"id":"g6-ch12-q05","prompt":"Find the median of: 6, 10, 12, 13, 14","choices":["6","11","14","12"],"correctIndex":3,"hint":"Pick the middle value.","solutionSteps":["Ordered: [6, 10, 12, 13, 14] \u2192 median is 12."],"difficulty":"easy"},{"id":"g6-ch12-q06","prompt":"Find the median of: 8, 11, 15, 18, 21","choices":["7","21","15","8"],"correctIndex":2,"hint":"Pick the middle value.","solutionSteps":["Ordered: [8, 11, 15, 18, 21] \u2192 median is 15."],"difficulty":"easy"},{"id":"g6-ch12-q07","prompt":"Find the median of: 7, 12, 12, 16, 21","choices":["21","12","7","14"],"correctIndex":1,"hint":"Pick the middle value.","solutionSteps":["Ordered: [7, 12, 12, 16, 21] \u2192 median is 12."],"difficulty":"easy"},{"id":"g6-ch12-q08","prompt":"Find the median of: 6, 9, 10, 15, 19","choices":["10","12","19","6"],"correctIndex":0,"hint":"Pick the middle value.","solutionSteps":["Ordered: [6, 9, 10, 15, 19] \u2192 median is 10."],"difficulty":"medium"},{"id":"g6-ch12-q09","prompt":"Find the median of: 5, 11, 15, 21, 21","choices":["7","15","5","21"],"correctIndex":1,"hint":"Pick the middle value.","solutionSteps":["Ordered: [5, 11, 15, 21, 21] \u2192 median is 15."],"difficulty":"medium"},{"id":"g6-ch12-q10","prompt":"Find the median of: 8, 12, 13, 16, 18","choices":["18","8","7","13"],"correctIndex":3,"hint":"Pick the middle value.","solutionSteps":["Ordered: [8, 12, 13, 16, 18] \u2192 median is 13."],"difficulty":"medium"},{"id":"g6-ch12-q11","prompt":"Find the median of: 6, 7, 12, 17, 19","choices":["12","7","6","19"],"correctIndex":0,"hint":"Pick the middle value.","solutionSteps":["Ordered: [6, 7, 12, 17, 19] \u2192 median is 12."],"difficulty":"medium"},{"id":"g6-ch12-q12","prompt":"Find the median of: 5, 6, 8, 13, 17","choices":["5","17","10","8"],"correctIndex":3,"hint":"Pick the middle value.","solutionSteps":["Ordered: [5, 6, 8, 13, 17] \u2192 median is 8."],"difficulty":"medium"},{"id":"g6-ch12-q13","prompt":"Find the median of: 4, 4, 10, 14, 21","choices":["11","4","21","10"],"correctIndex":3,"hint":"Pick the middle value.","solutionSteps":["Ordered: [4, 4, 10, 14, 21] \u2192 median is 10."],"difficulty":"medium"},{"id":"g6-ch12-q14","prompt":"Find the median of: 7, 12, 17, 19, 20","choices":["7","17","15","20"],"correctIndex":1,"hint":"Pick the middle value.","solutionSteps":["Ordered: [7, 12, 17, 19, 20] \u2192 median is 17."],"difficulty":"medium"},{"id":"g6-ch12-q15","prompt":"Find the median of: 5, 15, 19, 19, 22","choices":["22","5","19","16"],"correctIndex":2,"hint":"Pick the middle value.","solutionSteps":["Ordered: [5, 15, 19, 19, 22] \u2192 median is 19."],"difficulty":"hard"},{"id":"g6-ch12-q16","prompt":"Find the median of: 10, 12, 15, 21, 21","choices":["16","15","10","21"],"correctIndex":1,"hint":"Pick the middle value.","solutionSteps":["Ordered: [10, 12, 15, 21, 21] \u2192 median is 15."],"difficulty":"hard"},{"id":"g6-ch12-q17","prompt":"Find the median of: 4, 5, 5, 17, 18","choices":["18","4","5","10"],"correctIndex":2,"hint":"Pick the middle value.","solutionSteps":["Ordered: [4, 5, 5, 17, 18] \u2192 median is 5."],"difficulty":"hard"},{"id":"g6-ch12-q18","prompt":"Find the median of: 7, 7, 12, 15, 16","choices":["16","7","11","12"],"correctIndex":3,"hint":"Pick the middle value.","solutionSteps":["Ordered: [7, 7, 12, 15, 16] \u2192 median is 12."],"difficulty":"hard"},{"id":"g6-ch12-q19","prompt":"Find the median of: 10, 10, 11, 12, 18","choices":["10","18","12","11"],"correctIndex":3,"hint":"Pick the middle value.","solutionSteps":["Ordered: [10, 10, 11, 12, 18] \u2192 median is 11."],"difficulty":"hard"},{"id":"g6-ch12-q20","prompt":"Find the median of: 9, 15, 16, 19, 20","choices":["20","7","16","9"],"correctIndex":2,"hint":"Pick the middle value.","solutionSteps":["Ordered: [9, 15, 16, 19, 20] \u2192 median is 16."],"difficulty":"hard"}]}};
+window.MATH_PLATFORM_DATA={curriculum:window.EMBEDDED_CURRICULUM,questions:window.EMBEDDED_QUESTION_BANKS};
+</script>
+  <script src="../assets/js/game-adapter.js"></script>
+  <script>
+    (function () {
+      const PLAYER_COLORS = ["#2563eb", "#dc2626", "#16a34a", "#9333ea"];
+      const LADDERS = { 4: 25, 13: 46, 22: 58, 33: 68, 42: 79, 54: 88, 62: 96 };
+      const CHUTES  = { 27: 7, 39: 18, 49: 11, 65: 35, 76: 44, 89: 53, 98: 64 };
+      const FACE_ROTATIONS = {
+        1: { x: 0, y: 0 }, 2: { x: 0, y: -90 }, 3: { x: -90, y: 0 },
+        4: { x: 90, y: 0 }, 5: { x: 0, y: 90 }, 6: { x: 0, y: 180 }
+      };
+
+      const FALLBACK_QUESTIONS = [
+        { q: "What is 25% of 80?", choices: ["20", "15", "25", "40"], answer: 0, tip: "0.25 × 80 = 20." }
+      ];
+
+      let playerCount = 2, players = [], currentTurn = 0, turnNumber = 1;
+      let requireAnswer = true, isBusy = false, muted = false, spins = { x: 0, y: 0 };
+      let questions = FALLBACK_QUESTIONS, questionPool = [], audioCtx = null;
+
+      const SKINS = ["#ffdbb4", "#f1c27d", "#e0ac69", "#c68642", "#8d5524"];
+      const HAIRS = ["#2b1b12", "#7a4a21", "#1c1c1c", "#b5651d"];
+      const CHEERS = ["Yes!", "I got it!", "Math star!", "Easy peasy!", "Woohoo!"];
+      const OOPS = ["Oops!", "Aww!", "Next time!", "So close!"];
+      const ROLL_LINES = ["Fingers crossed!", "Shake shake shake!", "Come on, lucky number!", "Here it comes!"];
+      let setupData = [0, 1, 2, 3].map((i) => ({ name: `Player ${i + 1}`, gender: null, skin: 1 }));
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+      const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+      const setupPanel = document.getElementById("setupPanel");
+      const gameArena = document.getElementById("gameArena");
+      const countPills = document.getElementById("countPills");
+      const playerInputs = document.getElementById("playerInputs");
+      const requireAnswerCheck = document.getElementById("requireAnswerCheck");
+      const startGameBtn = document.getElementById("startGameBtn");
+      const newGameBtn = document.getElementById("newGameBtn");
+      const soundBtn = document.getElementById("soundBtn");
+      const boardGrid = document.getElementById("boardGrid");
+      const overlaySvg = document.getElementById("overlaySvg");
+      const tokensLayer = document.getElementById("tokensLayer");
+      const scoreboard = document.getElementById("scoreboard");
+      const turnName = document.getElementById("turnName");
+      const rollCountLabel = document.getElementById("rollCountLabel");
+      const statusBanner = document.getElementById("statusBanner");
+      const fxLayer = document.getElementById("fxLayer");
+      const fxFixed = document.getElementById("fxFixed");
+      const rollPop = document.getElementById("rollPop");
+      const turnKid = document.getElementById("turnKid");
+      const winnerKid = document.getElementById("winnerKid");
+      const setupError = document.getElementById("setupError");
+      const dieStage = document.getElementById("dieStage");
+      const cube = document.getElementById("cube");
+      const rollBtn = document.getElementById("rollBtn");
+      const questionModal = document.getElementById("questionModal");
+      const questionMeta = document.getElementById("questionMeta");
+      const questionPrompt = document.getElementById("questionPrompt");
+      const choicesBox = document.getElementById("choicesBox");
+      const feedbackBox = document.getElementById("feedbackBox");
+      const winnerModal = document.getElementById("winnerModal");
+      const winnerTitle = document.getElementById("winnerTitle");
+      const winnerSub = document.getElementById("winnerSub");
+      const playAgainBtn = document.getElementById("playAgainBtn");
+
+      function renderMath(el) {
+        if (typeof window.renderMathInElement === "function") {
+          window.renderMathInElement(el, {
+            delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }],
+            throwOnError: false
+          });
+        }
+      }
+
+      function getAudio() {
+        if (muted) return null;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+      function playTone(freq, duration = 0.08, type = "sine", delay = 0, vol = 0.08) {
+        const ctx = getAudio(); if (!ctx) return;
+        const osc = ctx.createOscillator(), gain = ctx.createGain(), t = ctx.currentTime + delay;
+        osc.type = type; osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(vol, t); gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
+        osc.connect(gain); gain.connect(ctx.destination); osc.start(t); osc.stop(t + duration + 0.01);
+      }
+      function playSweep(f1, f2, dur = 0.4, type = "sine", vol = 0.08, delay = 0) {
+        const ctx = getAudio(); if (!ctx) return;
+        const osc = ctx.createOscillator(), gain = ctx.createGain(), t = ctx.currentTime + delay;
+        osc.type = type; osc.frequency.setValueAtTime(f1, t); osc.frequency.exponentialRampToValueAtTime(f2, t + dur);
+        gain.gain.setValueAtTime(vol, t); gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        osc.connect(gain); gain.connect(ctx.destination); osc.start(t); osc.stop(t + dur + 0.02);
+      }
+      const playBoing = (i) => playSweep(260 + i * 35, 560 + i * 60, 0.16, "sine", 0.1);
+      const playCheer = () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.16, "square", i * 0.06, 0.04));
+      const playOops = () => playSweep(330, 130, 0.5, "sawtooth", 0.07);
+      const playWhistleDown = () => playSweep(1300, 170, 0.95, "sine", 0.09);
+      const playClimbUp = () => playSweep(220, 1100, 1.0, "triangle", 0.08);
+      const playLadderSound = () => [392, 493.88, 587.33, 783.99].forEach((f, i) => playTone(f, 0.14, "triangle", i * 0.07, 0.1));
+      const playChuteSound = () => [523.25, 440, 349.23, 261.63].forEach((f, i) => playTone(f, 0.15, "sawtooth", i * 0.07, 0.07));
+      const playWinSound = () => [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => playTone(f, 0.22, "triangle", i * 0.09, 0.11));
+
+      function kidSVG(o) {
+        const unknown = !o.gender, girl = o.gender === "girl";
+        const skin = unknown ? "#cbd5e1" : o.skin, col = unknown ? "#94a3b8" : o.color, hair = o.hair || "#2b1b12", shoe = "#1f2937";
+        const legL = `<g class="k-leg k-leg-l"><rect x="22.8" y="57" width="6.4" height="19" rx="3.2" fill="${skin}"/><ellipse cx="25.6" cy="77" rx="5.8" ry="3.4" fill="${shoe}"/></g>`;
+        const legR = `<g class="k-leg k-leg-r"><rect x="30.8" y="57" width="6.4" height="19" rx="3.2" fill="${skin}"/><ellipse cx="34.4" cy="77" rx="5.8" ry="3.4" fill="${shoe}"/></g>`;
+        const armL = `<g class="k-arm k-arm-l"><rect x="12.6" y="40" width="6" height="16" rx="3" fill="${skin}"/><rect x="11.6" y="38.5" width="8" height="8" rx="3.6" fill="${col}"/></g>`;
+        const armR = `<g class="k-arm k-arm-r"><rect x="41.4" y="40" width="6" height="16" rx="3" fill="${skin}"/><rect x="40.4" y="38.5" width="8" height="8" rx="3.6" fill="${col}"/></g>`;
+        const torso = girl
+          ? `<path d="M20 40 Q30 36 40 40 L47 65 Q30 70 13 65 Z" fill="${col}"/><path d="M15 60 Q30 65 45 60 L47 65 Q30 70 13 65 Z" fill="rgba(255,255,255,.35)"/>`
+          : `<rect x="19" y="38" width="22" height="21" rx="7" fill="${col}"/><rect x="19" y="46" width="22" height="3.2" fill="rgba(255,255,255,.38)"/><rect x="21" y="55" width="18" height="11" rx="3.5" fill="#334155"/>`;
+        const pig = girl ? `<circle cx="11.5" cy="26" r="5.6" fill="${hair}"/><circle cx="48.5" cy="26" r="5.6" fill="${hair}"/>` : "";
+        const head = `<circle cx="30" cy="23" r="14.5" fill="${skin}"/><circle cx="15.8" cy="24.5" r="2.7" fill="${skin}"/><circle cx="44.2" cy="24.5" r="2.7" fill="${skin}"/>`;
+        const hairTop = unknown ? "" :
+          `<path d="M15.2 22.5 C13.5 7.5 24 4.5 30 5 C36.5 4.5 46.5 7.5 44.8 22.5 C41.5 15.5 36 14 30 14.6 C24 14 18.5 15.5 15.2 22.5 Z" fill="${hair}"/>` +
+          (girl ? `<circle cx="16.5" cy="15" r="3.2" fill="#f43f5e"/><circle cx="43.5" cy="15" r="3.2" fill="#f43f5e"/>` : `<path d="M27 6 Q31 -0.5 37 5" stroke="${hair}" stroke-width="3" fill="none" stroke-linecap="round"/>`);
+        const face = unknown
+          ? `<text x="30" y="30" text-anchor="middle" font-size="17" font-weight="900" fill="#475569" font-family="system-ui,sans-serif">?</text>`
+          : `<circle cx="24.6" cy="24.5" r="2.3" fill="#1e293b"/><circle cx="35.4" cy="24.5" r="2.3" fill="#1e293b"/><circle cx="25.3" cy="23.6" r=".85" fill="#fff"/><circle cx="36.1" cy="23.6" r=".85" fill="#fff"/><path d="M25.4 30 Q30 35.2 34.6 30" stroke="#7f1d1d" stroke-width="1.7" fill="none" stroke-linecap="round"/><ellipse cx="20.6" cy="29.6" rx="2.6" ry="1.6" fill="#fb7185" opacity=".4"/><ellipse cx="39.4" cy="29.6" rx="2.6" ry="1.6" fill="#fb7185" opacity=".4"/>`;
+        return `<svg class="kid-svg" viewBox="0 0 60 84" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse cx="30" cy="80.5" rx="16" ry="3.2" fill="rgba(15,23,42,.22)"/><g class="k-bob">${legL}${legR}${torso}${armL}${armR}${pig}${head}${hairTop}${face}</g></svg>`;
+      }
+
+      function say(idx, text, ms = 1400) {
+        const el = document.getElementById(`token-${idx}`); if (!el) return;
+        const b = el.querySelector(".bubble"); b.textContent = text; b.classList.add("show");
+        clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove("show"), ms);
+      }
+      function react(idx, cls, ms = 1500) {
+        const el = document.getElementById(`token-${idx}`); if (!el) return;
+        el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+        setTimeout(() => el.classList.remove(cls), ms);
+      }
+      function hop(el) { el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); }
+      function showStepNumber(el, n, color) {
+        const span = document.createElement("span"); span.className = "step-num"; span.style.setProperty("--c", color); span.textContent = n;
+        el.appendChild(span); setTimeout(() => span.remove(), 850);
+      }
+      function burst(x, y, n = 16) {
+        const colors = ["#f59e0b", "#ef4444", "#22c55e", "#3b82f6", "#a855f7", "#ec4899"];
+        for (let i = 0; i < n; i++) {
+          const p = document.createElement("i"); p.className = "spark"; p.style.left = x + "%"; p.style.top = y + "%";
+          p.style.background = colors[i % colors.length]; if (i % 3 === 0) p.style.borderRadius = "50%";
+          fxLayer.appendChild(p);
+          const a = Math.random() * Math.PI * 2, d = 30 + Math.random() * 55;
+          const anim = p.animate([
+            { transform: "translate(-50%,-50%) scale(1)", opacity: 1 },
+            { transform: `translate(calc(-50% + ${Math.cos(a) * d}px), calc(-50% + ${Math.sin(a) * d + 20}px)) rotate(${Math.random() * 540}deg) scale(0.4)`, opacity: 0 }
+          ], { duration: 750 + Math.random() * 350, easing: "cubic-bezier(.2,.8,.3,1)" });
+          anim.onfinish = () => p.remove();
+        }
+      }
+      function confettiRain(count = 140) {
+        const colors = ["#f59e0b", "#ef4444", "#22c55e", "#3b82f6", "#a855f7", "#ec4899", "#fde047"];
+        for (let i = 0; i < count; i++) {
+          const p = document.createElement("i"); p.className = "confetti"; const w = 6 + Math.random() * 8;
+          p.style.left = Math.random() * 100 + "vw"; p.style.width = w + "px"; p.style.height = w * 1.6 + "px"; p.style.background = colors[i % colors.length];
+          fxFixed.appendChild(p);
+          const drift = (Math.random() - 0.5) * 180;
+          const anim = p.animate([
+            { transform: "translate(0,-30px) rotate(0deg)" },
+            { transform: `translate(${drift}px,105vh) rotate(${Math.random() * 1080}deg)` }
+          ], { duration: 2400 + Math.random() * 2200, delay: Math.random() * 1000, easing: "cubic-bezier(.3,.1,.6,1)", fill: "backwards" });
+          anim.onfinish = () => p.remove();
+        }
+      }
+
+      function renderPlayerInputs() {
+        playerInputs.innerHTML = "";
+        for (let i = 0; i < playerCount; i++) {
+          const row = document.createElement("div"); row.className = "player-card"; row.dataset.idx = i;
+          row.innerHTML = `
+            <div class="pc-avatar"></div>
+            <div class="pc-main">
+              <div class="player-input-row">
+                <span class="color-dot" style="background:${PLAYER_COLORS[i]}"></span>
+                <input type="text" maxlength="18" placeholder="Player ${i + 1} name" />
+              </div>
+              <div class="pc-choices">
+                <span class="pc-label">I am a:</span>
+                <div class="gender-toggle" role="group" aria-label="Boy or girl">
+                  <button type="button" class="gbtn boy" data-g="boy">Boy</button>
+                  <button type="button" class="gbtn girl" data-g="girl">Girl</button>
+                </div>
+                <div class="skin-picks" role="group" aria-label="Skin tone">
+                  ${SKINS.map((c, k) => `<button type="button" class="skin" data-s="${k}" style="background:${c}" aria-label="Skin tone ${k + 1}"></button>`).join("")}
+                </div>
+              </div>
+            </div>`;
+          row.querySelector("input").value = setupData[i].name;
+          playerInputs.appendChild(row); refreshSetupRow(i);
+        }
+      }
+      function refreshSetupRow(i) {
+        const row = playerInputs.children[i]; if (!row) return;
+        const d = setupData[i];
+        row.querySelectorAll(".gbtn").forEach((b) => b.classList.toggle("active", b.dataset.g === d.gender));
+        row.querySelectorAll(".skin").forEach((b) => b.classList.toggle("active", Number(b.dataset.s) === d.skin));
+        row.querySelector(".pc-avatar").innerHTML = kidSVG({ gender: d.gender, color: PLAYER_COLORS[i], skin: SKINS[d.skin], hair: HAIRS[i] });
+        row.classList.remove("need");
+      }
+      playerInputs.addEventListener("input", (e) => {
+        const card = e.target.closest(".player-card");
+        if (card && e.target.tagName === "INPUT") setupData[Number(card.dataset.idx)].name = e.target.value;
+      });
+      playerInputs.addEventListener("click", (e) => {
+        const card = e.target.closest(".player-card"); if (!card) return;
+        const i = Number(card.dataset.idx), g = e.target.closest(".gbtn"), sk = e.target.closest(".skin");
+        if (g) setupData[i].gender = g.dataset.g; else if (sk) setupData[i].skin = Number(sk.dataset.s); else return;
+        refreshSetupRow(i); setupError.classList.remove("show");
+      });
+      countPills.addEventListener("click", (e) => {
+        const btn = e.target.closest(".pill"); if (!btn) return;
+        playerCount = Number(btn.dataset.count);
+        countPills.querySelectorAll(".pill").forEach((p) => p.classList.toggle("active", p === btn));
+        renderPlayerInputs();
+      });
+
+      function getSquareCenter(sq) {
+        const idx = sq - 1, rowFromBottom = Math.floor(idx / 10), colInRow = idx % 10;
+        const col = rowFromBottom % 2 === 0 ? colInRow : 9 - colInRow, rowFromTop = 9 - rowFromBottom;
+        return { x: (col + 0.5) * 100, y: (rowFromTop + 0.5) * 100 };
+      }
+      function buildBoard() {
+        boardGrid.innerHTML = "";
+        for (let rowFromTop = 0; rowFromTop < 10; rowFromTop++) {
+          const rowFromBottom = 9 - rowFromTop;
+          for (let col = 0; col < 10; col++) {
+            const actualCol = rowFromBottom % 2 === 0 ? col : 9 - col, sq = rowFromBottom * 10 + actualCol + 1;
+            const cell = document.createElement("div"); cell.className = `cell c${(rowFromTop + col) % 4}`;
+            if (sq === 1) cell.classList.add("start-cell"); if (sq === 100) cell.classList.add("goal-cell");
+            let tagHtml = "";
+            if (sq === 100) tagHtml = `<span class="cell-tag goal">FINISH</span><span class="cell-trophy">&#127942;</span>`;
+            else if (sq === 1) tagHtml = `<span class="cell-tag start">START</span>`;
+            else if (LADDERS[sq]) tagHtml = `<span class="cell-tag ladder">↑ ${LADDERS[sq]}</span>`;
+            else if (CHUTES[sq]) tagHtml = `<span class="cell-tag chute">↓ ${CHUTES[sq]}</span>`;
+            cell.innerHTML = `<span class="cell-num">${sq}</span>${tagHtml}`; boardGrid.appendChild(cell);
+          }
+        }
+        drawChutesAndLadders();
+      }
+      function drawChutesAndLadders() {
+        let svgParts = "";
+        Object.entries(LADDERS).forEach(([fromStr, to]) => {
+          const a = getSquareCenter(Number(fromStr)), b = getSquareCenter(to), dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy);
+          const nx = (-dy / len) * 14, ny = (dx / len) * 14;
+          svgParts += `<line x1="${a.x + nx}" y1="${a.y + ny}" x2="${b.x + nx}" y2="${b.y + ny}" stroke="#15803d" stroke-width="6" stroke-linecap="round" opacity="0.82" />
+            <line x1="${a.x - nx}" y1="${a.y - ny}" x2="${b.x - nx}" y2="${b.y - ny}" stroke="#15803d" stroke-width="6" stroke-linecap="round" opacity="0.82" />`;
+          const steps = Math.max(3, Math.floor(len / 55));
+          for (let s = 1; s < steps; s++) {
+            const t = s / steps;
+            svgParts += `<line x1="${a.x + dx * t + nx}" y1="${a.y + dy * t + ny}" x2="${a.x + dx * t - nx}" y2="${a.y + dy * t - ny}" stroke="#22c55e" stroke-width="4.5" stroke-linecap="round" opacity="0.9" />`;
+          }
+        });
+        Object.entries(CHUTES).forEach(([fromStr, to]) => {
+          const a = getSquareCenter(Number(fromStr)), b = getSquareCenter(to);
+          const mx = (a.x + b.x) / 2 + (a.y - b.y) * 0.16, my = (a.y + b.y) / 2 + (b.x - a.x) * 0.16;
+          svgParts += `<path d="M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}" fill="none" stroke="#dc2626" stroke-width="11" stroke-linecap="round" opacity="0.72" />
+            <path d="M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}" fill="none" stroke="#fca5a5" stroke-width="4" stroke-dasharray="12 10" stroke-linecap="round" opacity="0.95" />`;
+        });
+        overlaySvg.innerHTML = svgParts;
+      }
+      function renderTokens() {
+        tokensLayer.innerHTML = ""; tokensLayer.classList.toggle("crowd", players.length >= 4);
+        players.forEach((p, idx) => {
+          const el = document.createElement("div"); el.className = "token"; el.id = `token-${idx}`;
+          el.innerHTML = `<div class="token-tag" style="background:${p.color}">${esc(p.name)}</div><div class="bubble"></div><div class="kid-wrap">${kidSVG(p)}</div>`;
+          tokensLayer.appendChild(el);
+        });
+        positionTokens();
+      }
+      function tokenXY(idx) {
+        const layouts = { 2: [[-2.8, 4.3], [2.8, 4.3]], 3: [[-3.2, 3.3], [3.2, 3.3], [0, 4.9]], 4: [[-3.8, 3.0], [3.8, 3.0], [-2.0, 5.0], [2.0, 5.0]] };
+        const c = getSquareCenter(players[idx].pos), [ox, oy] = (layouts[players.length] || layouts[4])[idx];
+        return { x: c.x / 10 + ox, y: c.y / 10 + oy };
+      }
+      function positionTokens() {
+        players.forEach((p, idx) => {
+          const el = document.getElementById(`token-${idx}`); if (!el) return;
+          const pt = tokenXY(idx); el.style.left = `${pt.x}%`; el.style.top = `${pt.y}%`;
+          el.style.zIndex = 10 + Math.round(pt.y * 2) + (idx === currentTurn ? 60 : 0);
+        });
+      }
+      function updateSidebar() {
+        const active = players[currentTurn];
+        turnKid.innerHTML = kidSVG(active); turnName.textContent = `${active.name}'s Turn`; rollCountLabel.textContent = `Round ${turnNumber}`;
+        scoreboard.innerHTML = "";
+        players.forEach((p, idx) => {
+          const row = document.createElement("div"); row.className = "score-row" + (idx === currentTurn ? " active" : "");
+          row.innerHTML = `<span class="score-left"><span class="mini-kid">${kidSVG(p)}</span><span>${esc(p.name)}</span></span><span>Square <strong>${p.pos}</strong></span>`;
+          scoreboard.appendChild(row);
+          const tok = document.getElementById(`token-${idx}`); if (tok) tok.classList.toggle("active", idx === currentTurn);
+        });
+        positionTokens();
+      }
+      function setStatus(text, tone = "") { statusBanner.className = "status-banner" + (tone ? ` ${tone}` : ""); statusBanner.textContent = text; }
+      function nextQuestion() {
+        if (questionPool.length === 0) questionPool = [...questions].sort(() => Math.random() - 0.5);
+        return questionPool.pop();
+      }
+
+      function askQuestion(rollValue, callback) {
+        const item = nextQuestion();
+        questionMeta.textContent = `${players[currentTurn].name} rolled a ${rollValue} — Answer to move ${rollValue} ${rollValue === 1 ? "space" : "spaces"}!`;
+        questionPrompt.innerHTML = item.q;
+        choicesBox.innerHTML = ""; feedbackBox.className = "feedback-box"; feedbackBox.textContent = "";
+        item.choices.forEach((choiceText, idx) => {
+          const btn = document.createElement("button"); btn.type = "button"; btn.className = "choice-btn";
+          btn.innerHTML = `<strong>${String.fromCharCode(65 + idx)}.</strong> ${choiceText}`;
+          btn.addEventListener("click", () => {
+            choicesBox.querySelectorAll("button").forEach((b) => (b.disabled = true));
+            const isCorrect = idx === item.answer;
+            btn.classList.add(isCorrect ? "correct" : "wrong");
+            if (!isCorrect && choicesBox.children[item.answer]) choicesBox.children[item.answer].classList.add("correct");
+            feedbackBox.className = "feedback-box show " + (isCorrect ? "ok" : "bad");
+            feedbackBox.innerHTML = isCorrect
+              ? `Correct! Moving ${rollValue} ${rollValue === 1 ? "space" : "spaces"}...`
+              : `Not quite. ${item.tip} Turn stays at Square ${players[currentTurn].pos}.`;
+            renderMath(feedbackBox);
+            playTone(isCorrect ? 587.33 : 220, 0.14, isCorrect ? "sine" : "sawtooth", 0, 0.08);
+            setTimeout(() => { questionModal.classList.remove("open"); callback(isCorrect); }, 1350);
+          });
+          choicesBox.appendChild(btn);
+        });
+        renderMath(questionModal);
+        questionModal.classList.add("open");
+      }
+
+      async function movePlayerSteps(playerIdx, steps) {
+        const p = players[playerIdx], el = document.getElementById(`token-${playerIdx}`);
+        setStatus(`${p.name} walks ${steps} ${steps === 1 ? "step" : "steps"} - count along!`, "good");
+        el.classList.add("walking");
+        for (let s = 0; s < steps; s++) {
+          if (p.pos < 100) {
+            p.pos += 1; hop(el); positionTokens(); updateSidebar(); showStepNumber(el, s + 1, p.color); playBoing(s); await sleep(420);
+          }
+        }
+        el.classList.remove("walking");
+        if (LADDERS[p.pos]) {
+          const target = LADDERS[p.pos];
+          setStatus(`Ladder! ${p.name} climbs from ${p.pos} to ${target}!`, "good");
+          say(playerIdx, "A ladder! Whee!", 1800); playLadderSound(); await sleep(500);
+          el.style.transitionDuration = "1.2s"; el.classList.add("walking", "climbing"); playClimbUp();
+          p.pos = target; positionTokens(); await sleep(1250);
+          el.classList.remove("walking", "climbing"); el.style.transitionDuration = ""; updateSidebar();
+          const pt = tokenXY(playerIdx); burst(pt.x, pt.y - 4, 22); react(playerIdx, "cheer", 1500); playCheer(); await sleep(700);
+        } else if (CHUTES[p.pos]) {
+          const target = CHUTES[p.pos];
+          setStatus(`Chute! ${p.name} slides from ${p.pos} down to ${target}!`, "warn");
+          say(playerIdx, "Uh-oh! Wheeeee!", 1800); playChuteSound(); await sleep(500);
+          el.style.transitionDuration = "1s"; el.classList.add("sliding"); playWhistleDown();
+          p.pos = target; positionTokens(); await sleep(1050);
+          el.classList.remove("sliding"); el.style.transitionDuration = ""; updateSidebar();
+          react(playerIdx, "sad", 900); say(playerIdx, "Dizzy!", 1200); await sleep(900);
+        }
+        if (p.pos >= 100) {
+          p.pos = 100; positionTokens(); updateSidebar(); playWinSound(); react(playerIdx, "cheer", 2500);
+          const pt = tokenXY(playerIdx); burst(pt.x, pt.y - 4, 30); confettiRain();
+          winnerKid.innerHTML = kidSVG(p); winnerTitle.textContent = `${p.name} Wins!`; winnerSub.textContent = `Congratulations! ${p.name} reached Square 100!`;
+          await sleep(900); winnerModal.classList.add("open"); isBusy = false; rollBtn.disabled = false; return;
+        }
+        advanceTurn();
+      }
+      function advanceTurn() {
+        currentTurn = (currentTurn + 1) % players.length;
+        if (currentTurn === 0) turnNumber += 1;
+        updateSidebar(); setStatus(`Ready for ${players[currentTurn].name} to roll!`); say(currentTurn, "My turn!", 1300);
+        isBusy = false; rollBtn.disabled = false;
+      }
+      function randomDie() {
+        if (window.crypto && window.crypto.getRandomValues) { const arr = new Uint32Array(1); window.crypto.getRandomValues(arr); return (arr[0] % 6) + 1; }
+        return Math.floor(Math.random() * 6) + 1;
+      }
+      function handleRoll() {
+        if (isBusy) return; isBusy = true; rollBtn.disabled = true;
+        dieStage.classList.add("rolling"); cube.classList.remove("landed"); rollPop.classList.remove("show");
+        const idx = currentTurn, active = players[idx];
+        setStatus(`${active.name} is rolling... ${pick(ROLL_LINES)}`); say(idx, "Here I go!", 900);
+        const roll = randomDie(); spins.x += 3 + Math.floor(Math.random() * 2); spins.y += 3 + Math.floor(Math.random() * 2);
+        let ticks = 0; const ticker = setInterval(() => { ticks++; playTone(360 + ticks * 40, 0.045, "triangle", 0, 0.07); if (ticks >= 5) clearInterval(ticker); }, 105);
+        const rot = FACE_ROTATIONS[roll]; cube.style.transform = `rotateX(${rot.x + spins.x * 360}deg) rotateY(${rot.y + spins.y * 360}deg)`;
+        setTimeout(() => {
+          clearInterval(ticker); dieStage.classList.remove("rolling"); cube.classList.add("landed");
+          playTone(roll === 6 ? 784 : 523.25, 0.16, "sine", 0, 0.09);
+          rollPop.textContent = roll; void rollPop.offsetWidth; rollPop.classList.add("show");
+          setStatus(roll === 6 ? `${active.name} rolled a 6 - lucky six!` : `${active.name} rolled a ${roll}!`);
+          say(idx, `${roll}!`, 1100);
+          if (roll === 6) { const pt = tokenXY(idx); burst(pt.x, pt.y - 4, 18); playCheer(); }
+          if (requireAnswer) {
+            setTimeout(() => {
+              askQuestion(roll, (passed) => {
+                if (passed) {
+                  setStatus(`${active.name} answered right! Moving ${roll}...`, "good");
+                  react(idx, "cheer", 1400); say(idx, pick(CHEERS), 1400); playCheer();
+                  const pt = tokenXY(idx); burst(pt.x, pt.y - 4, 14);
+                  setTimeout(() => movePlayerSteps(idx, roll), 900);
+                } else {
+                  setStatus(`Incorrect answer - ${active.name} stays on Square ${active.pos}.`, "warn");
+                  react(idx, "sad", 900); say(idx, pick(OOPS), 1400); playOops(); setTimeout(advanceTurn, 1300);
+                }
+              });
+            }, 700);
+          } else setTimeout(() => movePlayerSteps(idx, roll), 800);
+        }, 680);
+      }
+
+      startGameBtn.addEventListener("click", () => {
+        const missing = [];
+        for (let i = 0; i < playerCount; i++) if (!setupData[i].gender) missing.push(i);
+        if (missing.length) {
+          missing.forEach((i) => { const card = playerInputs.children[i]; card.classList.remove("need"); void card.offsetWidth; card.classList.add("need"); });
+          setupError.textContent = `Please choose Boy or Girl for: ${missing.map((i) => setupData[i].name.trim() || `Player ${i + 1}`).join(", ")}`;
+          setupError.classList.add("show"); return;
+        }
+        setupError.classList.remove("show");
+        players = setupData.slice(0, playerCount).map((d, idx) => ({
+          name: d.name.trim() || `Player ${idx + 1}`, color: PLAYER_COLORS[idx], pos: 1, gender: d.gender, skin: SKINS[d.skin], hair: HAIRS[idx]
+        }));
+        requireAnswer = requireAnswerCheck.checked; currentTurn = 0; turnNumber = 1; isBusy = false; rollBtn.disabled = false; questionPool = [];
+        setupPanel.classList.add("hidden"); gameArena.classList.remove("hidden");
+        buildBoard(); renderTokens(); updateSidebar();
+        setStatus(`Ready for ${players[0].name} to roll!`);
+        players.forEach((p, i) => setTimeout(() => say(i, "Hi!", 1300), 300 + i * 250)); playCheer();
+      });
+      newGameBtn.addEventListener("click", () => { winnerModal.classList.remove("open"); gameArena.classList.add("hidden"); setupPanel.classList.remove("hidden"); });
+      playAgainBtn.addEventListener("click", () => {
+        winnerModal.classList.remove("open"); players.forEach((p) => (p.pos = 1));
+        currentTurn = 0; turnNumber = 1; isBusy = false; rollBtn.disabled = false; updateSidebar();
+        setStatus(`New match! Ready for ${players[0].name} to roll!`);
+        players.forEach((p, i) => setTimeout(() => say(i, "Again!", 1200), 200 + i * 250));
+      });
+      soundBtn.addEventListener("click", () => { muted = !muted; soundBtn.textContent = muted ? "Sound: Muted" : "Sound: On"; });
+      rollBtn.addEventListener("click", handleRoll); cube.addEventListener("click", handleRoll);
+      cube.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handleRoll(); } });
+
+      (async () => {
+        renderPlayerInputs();
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const gParam = Number(params.get("grade"));
+          const cId = params.get("course");
+          const chId = params.get("chapter");
+          const cur = window.EMBEDDED_CURRICULUM;
+          const banks = window.EMBEDDED_QUESTION_BANKS;
+          if (cur && banks) {
+            const gObj = cur.grades.find(g => g.grade === gParam) || cur.grades[0];
+            const cObj = gObj.courses.find(c => c.id === cId) || gObj.courses[0];
+            const chObj = cObj.chapters.find(ch => ch.id === chId) || cObj.chapters[0];
+            const bank = banks[chObj.dataFile];
+            if (bank && Array.isArray(bank.questions) && bank.questions.length) {
+              questions = bank.questions.map(item => ({
+                q: item.prompt,
+                choices: item.choices,
+                answer: item.correctIndex,
+                tip: (item.solutionSteps && item.solutionSteps[0]) || item.hint || ""
+              }));
+              document.getElementById("chapterMeta").textContent = `${gObj.label} · ${cObj.title} · ${chObj.title} (${questions.length} questions)`;
+            }
+          }
+        } catch (_) {}
+      })();
+    })();
+  </script>
+</body>
+</html>

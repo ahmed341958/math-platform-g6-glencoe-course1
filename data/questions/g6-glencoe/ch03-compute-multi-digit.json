@@ -1,0 +1,374 @@
+{
+  "chapterId": "g6-ch03-compute-multi-digit",
+  "grade": 6,
+  "course": "Glencoe Math Course 1",
+  "title": "Chapter 3: Compute with Multi-Digit Numbers",
+  "lessons": [
+    {
+      "code": "3-1",
+      "title": "Add and Subtract Decimals",
+      "page": "61"
+    },
+    {
+      "code": "3-3",
+      "title": "Multiply Decimals by Whole Numbers",
+      "page": "66"
+    },
+    {
+      "code": "3-4",
+      "title": "Multiply Decimals by Decimals",
+      "page": "71"
+    },
+    {
+      "code": "3-5",
+      "title": "Divide Multi-Digit Numbers",
+      "page": "76"
+    },
+    {
+      "code": "3-7",
+      "title": "Divide Decimals by Whole Numbers",
+      "page": "81"
+    },
+    {
+      "code": "3-8",
+      "title": "Divide Decimals by Decimals",
+      "page": "86"
+    }
+  ],
+  "dataFile": "data/questions/g6-glencoe/ch03-compute-multi-digit.json",
+  "questions": [
+    {
+      "id": "g6-ch03-q01",
+      "prompt": "Compute: 7.1 + 4.2",
+      "choices": [
+        "11.3",
+        "11.0",
+        "12.3",
+        "2.9"
+      ],
+      "correctIndex": 0,
+      "hint": "Line up the decimal points.",
+      "solutionSteps": [
+        "7.1 + 4.2 = 11.3."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch03-q02",
+      "prompt": "Compute: 3.4 + 3.1",
+      "choices": [
+        "6.2",
+        "6.5",
+        "7.5",
+        "0.3"
+      ],
+      "correctIndex": 1,
+      "hint": "Line up the decimal points.",
+      "solutionSteps": [
+        "3.4 + 3.1 = 6.5."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch03-q03",
+      "prompt": "Compute: 7.9 + 4.4",
+      "choices": [
+        "13.3",
+        "3.5",
+        "12.3",
+        "12.0"
+      ],
+      "correctIndex": 2,
+      "hint": "Line up the decimal points.",
+      "solutionSteps": [
+        "7.9 + 4.4 = 12.3."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch03-q04",
+      "prompt": "Compute: 4.1 + 1.1",
+      "choices": [
+        "3.0",
+        "4.9",
+        "6.2",
+        "5.2"
+      ],
+      "correctIndex": 3,
+      "hint": "Line up the decimal points.",
+      "solutionSteps": [
+        "4.1 + 1.1 = 5.2."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch03-q05",
+      "prompt": "Compute: 6.4 + 4.5",
+      "choices": [
+        "10.6",
+        "1.9",
+        "10.9",
+        "11.9"
+      ],
+      "correctIndex": 2,
+      "hint": "Line up the decimal points.",
+      "solutionSteps": [
+        "6.4 + 4.5 = 10.9."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch03-q06",
+      "prompt": "Compute: 3.2 + 3.3",
+      "choices": [
+        "6.2",
+        "0.1",
+        "6.5",
+        "7.5"
+      ],
+      "correctIndex": 2,
+      "hint": "Line up the decimal points.",
+      "solutionSteps": [
+        "3.2 + 3.3 = 6.5."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch03-q07",
+      "prompt": "Compute: 8.3 + 2.4",
+      "choices": [
+        "10.7",
+        "11.7",
+        "5.9",
+        "10.4"
+      ],
+      "correctIndex": 0,
+      "hint": "Line up the decimal points.",
+      "solutionSteps": [
+        "8.3 + 2.4 = 10.7."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch03-q08",
+      "prompt": "Maya buys 2 notebooks at $8.30 each and a pen for $1.90. What is the total cost?",
+      "choices": [
+        "$20.00",
+        "$18.00",
+        "$10.20",
+        "$18.50"
+      ],
+      "correctIndex": 3,
+      "hint": "Multiply the notebook price by 2, then add the pen.",
+      "solutionSteps": [
+        "2 \u00d7 $8.30 = $16.60.",
+        "Total = $16.60 + $1.90 = $18.50."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch03-q09",
+      "prompt": "Maya buys 2 notebooks at $6.70 each and a pen for $2.10. What is the total cost?",
+      "choices": [
+        "$8.80",
+        "$15.00",
+        "$17.00",
+        "$15.50"
+      ],
+      "correctIndex": 3,
+      "hint": "Multiply the notebook price by 2, then add the pen.",
+      "solutionSteps": [
+        "2 \u00d7 $6.70 = $13.40.",
+        "Total = $13.40 + $2.10 = $15.50."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch03-q10",
+      "prompt": "Maya buys 2 notebooks at $5.70 each and a pen for $2.20. What is the total cost?",
+      "choices": [
+        "$13.10",
+        "$7.90",
+        "$15.10",
+        "$13.60"
+      ],
+      "correctIndex": 3,
+      "hint": "Multiply the notebook price by 2, then add the pen.",
+      "solutionSteps": [
+        "2 \u00d7 $5.70 = $11.40.",
+        "Total = $11.40 + $2.20 = $13.60."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch03-q11",
+      "prompt": "Maya buys 2 notebooks at $4.70 each and a pen for $1.50. What is the total cost?",
+      "choices": [
+        "$10.40",
+        "$10.90",
+        "$6.20",
+        "$12.40"
+      ],
+      "correctIndex": 1,
+      "hint": "Multiply the notebook price by 2, then add the pen.",
+      "solutionSteps": [
+        "2 \u00d7 $4.70 = $9.40.",
+        "Total = $9.40 + $1.50 = $10.90."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch03-q12",
+      "prompt": "Maya buys 2 notebooks at $4.50 each and a pen for $2.70. What is the total cost?",
+      "choices": [
+        "$13.20",
+        "$7.20",
+        "$11.20",
+        "$11.70"
+      ],
+      "correctIndex": 3,
+      "hint": "Multiply the notebook price by 2, then add the pen.",
+      "solutionSteps": [
+        "2 \u00d7 $4.50 = $9.00.",
+        "Total = $9.00 + $2.70 = $11.70."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch03-q13",
+      "prompt": "Maya buys 2 notebooks at $4.40 each and a pen for $3.70. What is the total cost?",
+      "choices": [
+        "$8.10",
+        "$14.00",
+        "$12.00",
+        "$12.50"
+      ],
+      "correctIndex": 3,
+      "hint": "Multiply the notebook price by 2, then add the pen.",
+      "solutionSteps": [
+        "2 \u00d7 $4.40 = $8.80.",
+        "Total = $8.80 + $3.70 = $12.50."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch03-q14",
+      "prompt": "Maya buys 2 notebooks at $4.20 each and a pen for $1.20. What is the total cost?",
+      "choices": [
+        "$5.40",
+        "$9.10",
+        "$9.60",
+        "$11.10"
+      ],
+      "correctIndex": 2,
+      "hint": "Multiply the notebook price by 2, then add the pen.",
+      "solutionSteps": [
+        "2 \u00d7 $4.20 = $8.40.",
+        "Total = $8.40 + $1.20 = $9.60."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch03-q15",
+      "prompt": "Maya buys 2 notebooks at $8.30 each and a pen for $3.30. What is the total cost?",
+      "choices": [
+        "$19.40",
+        "$19.90",
+        "$11.60",
+        "$21.40"
+      ],
+      "correctIndex": 1,
+      "hint": "Multiply the notebook price by 2, then add the pen.",
+      "solutionSteps": [
+        "2 \u00d7 $8.30 = $16.60.",
+        "Total = $16.60 + $3.30 = $19.90."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch03-q16",
+      "prompt": "Maya buys 2 notebooks at $6.30 each and a pen for $3.10. What is the total cost?",
+      "choices": [
+        "$15.70",
+        "$15.20",
+        "$17.20",
+        "$9.40"
+      ],
+      "correctIndex": 0,
+      "hint": "Multiply the notebook price by 2, then add the pen.",
+      "solutionSteps": [
+        "2 \u00d7 $6.30 = $12.60.",
+        "Total = $12.60 + $3.10 = $15.70."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch03-q17",
+      "prompt": "Maya buys 2 notebooks at $6.60 each and a pen for $1.80. What is the total cost?",
+      "choices": [
+        "$15.00",
+        "$8.40",
+        "$14.50",
+        "$16.50"
+      ],
+      "correctIndex": 0,
+      "hint": "Multiply the notebook price by 2, then add the pen.",
+      "solutionSteps": [
+        "2 \u00d7 $6.60 = $13.20.",
+        "Total = $13.20 + $1.80 = $15.00."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch03-q18",
+      "prompt": "Maya buys 2 notebooks at $6.10 each and a pen for $2.90. What is the total cost?",
+      "choices": [
+        "$14.60",
+        "$9.00",
+        "$15.10",
+        "$16.60"
+      ],
+      "correctIndex": 2,
+      "hint": "Multiply the notebook price by 2, then add the pen.",
+      "solutionSteps": [
+        "2 \u00d7 $6.10 = $12.20.",
+        "Total = $12.20 + $2.90 = $15.10."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch03-q19",
+      "prompt": "Maya buys 2 notebooks at $1.50 each and a pen for $2.90. What is the total cost?",
+      "choices": [
+        "$5.40",
+        "$5.90",
+        "$4.40",
+        "$7.40"
+      ],
+      "correctIndex": 1,
+      "hint": "Multiply the notebook price by 2, then add the pen.",
+      "solutionSteps": [
+        "2 \u00d7 $1.50 = $3.00.",
+        "Total = $3.00 + $2.90 = $5.90."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch03-q20",
+      "prompt": "Maya buys 2 notebooks at $5.00 each and a pen for $3.70. What is the total cost?",
+      "choices": [
+        "$8.70",
+        "$13.70",
+        "$13.20",
+        "$15.20"
+      ],
+      "correctIndex": 1,
+      "hint": "Multiply the notebook price by 2, then add the pen.",
+      "solutionSteps": [
+        "2 \u00d7 $5.00 = $10.00.",
+        "Total = $10.00 + $3.70 = $13.70."
+      ],
+      "difficulty": "hard"
+    }
+  ]
+}

@@ -1,0 +1,366 @@
+{
+  "chapterId": "g6-ch04-multiply-divide-fractions",
+  "grade": 6,
+  "course": "Glencoe Math Course 1",
+  "title": "Chapter 4: Multiply and Divide Fractions",
+  "lessons": [
+    {
+      "code": "4-2",
+      "title": "Multiply Fractions by Whole Numbers",
+      "page": "91"
+    },
+    {
+      "code": "4-3",
+      "title": "Multiply Fractions",
+      "page": "96"
+    },
+    {
+      "code": "4-4",
+      "title": "Multiply Mixed Numbers",
+      "page": "101"
+    },
+    {
+      "code": "4-5",
+      "title": "Convert Customary Units",
+      "page": "106"
+    },
+    {
+      "code": "4-6",
+      "title": "Divide Whole Numbers by Fractions",
+      "page": "111"
+    },
+    {
+      "code": "4-7",
+      "title": "Divide Fractions",
+      "page": "116"
+    },
+    {
+      "code": "4-8",
+      "title": "Divide Mixed Numbers",
+      "page": "121"
+    }
+  ],
+  "dataFile": "data/questions/g6-glencoe/ch04-multiply-divide-fractions.json",
+  "questions": [
+    {
+      "id": "g6-ch04-q01",
+      "prompt": "Multiply: 5/4 \u00d7 2/3",
+      "choices": [
+        "7/7",
+        "15/8",
+        "10/7",
+        "10/12"
+      ],
+      "correctIndex": 3,
+      "hint": "Multiply numerators and denominators straight across.",
+      "solutionSteps": [
+        "(5\u00d72) / (4\u00d73) = 10/12."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch04-q02",
+      "prompt": "Multiply: 1/2 \u00d7 2/5",
+      "choices": [
+        "2/7",
+        "3/7",
+        "2/10",
+        "5/4"
+      ],
+      "correctIndex": 2,
+      "hint": "Multiply numerators and denominators straight across.",
+      "solutionSteps": [
+        "(1\u00d72) / (2\u00d75) = 2/10."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch04-q03",
+      "prompt": "Multiply: 5/3 \u00d7 3/7",
+      "choices": [
+        "35/9",
+        "15/21",
+        "8/10",
+        "15/10"
+      ],
+      "correctIndex": 1,
+      "hint": "Multiply numerators and denominators straight across.",
+      "solutionSteps": [
+        "(5\u00d73) / (3\u00d77) = 15/21."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch04-q04",
+      "prompt": "Multiply: 4/3 \u00d7 2/4",
+      "choices": [
+        "8/7",
+        "6/7",
+        "16/6",
+        "8/12"
+      ],
+      "correctIndex": 3,
+      "hint": "Multiply numerators and denominators straight across.",
+      "solutionSteps": [
+        "(4\u00d72) / (3\u00d74) = 8/12."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch04-q05",
+      "prompt": "Multiply: 3/3 \u00d7 2/3",
+      "choices": [
+        "6/6",
+        "9/6",
+        "5/6",
+        "6/9"
+      ],
+      "correctIndex": 3,
+      "hint": "Multiply numerators and denominators straight across.",
+      "solutionSteps": [
+        "(3\u00d72) / (3\u00d73) = 6/9."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch04-q06",
+      "prompt": "Multiply: 4/4 \u00d7 3/4",
+      "choices": [
+        "7/8",
+        "16/12",
+        "12/8",
+        "12/16"
+      ],
+      "correctIndex": 3,
+      "hint": "Multiply numerators and denominators straight across.",
+      "solutionSteps": [
+        "(4\u00d73) / (4\u00d74) = 12/16."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch04-q07",
+      "prompt": "Multiply: 5/4 \u00d7 3/5",
+      "choices": [
+        "8/9",
+        "15/9",
+        "25/12",
+        "15/20"
+      ],
+      "correctIndex": 3,
+      "hint": "Multiply numerators and denominators straight across.",
+      "solutionSteps": [
+        "(5\u00d73) / (4\u00d75) = 15/20."
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "g6-ch04-q08",
+      "prompt": "Multiply: 2/5 \u00d7 1/4",
+      "choices": [
+        "2/20",
+        "2/9",
+        "8/5",
+        "3/9"
+      ],
+      "correctIndex": 0,
+      "hint": "Multiply numerators and denominators straight across.",
+      "solutionSteps": [
+        "(2\u00d71) / (5\u00d74) = 2/20."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch04-q09",
+      "prompt": "Multiply: 3/3 \u00d7 3/5",
+      "choices": [
+        "9/15",
+        "15/9",
+        "9/8",
+        "6/8"
+      ],
+      "correctIndex": 0,
+      "hint": "Multiply numerators and denominators straight across.",
+      "solutionSteps": [
+        "(3\u00d73) / (3\u00d75) = 9/15."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch04-q10",
+      "prompt": "Multiply: 4/5 \u00d7 4/5",
+      "choices": [
+        "20/20",
+        "16/10",
+        "16/25",
+        "8/10"
+      ],
+      "correctIndex": 2,
+      "hint": "Multiply numerators and denominators straight across.",
+      "solutionSteps": [
+        "(4\u00d74) / (5\u00d75) = 16/25."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch04-q11",
+      "prompt": "Multiply: 2/5 \u00d7 1/5",
+      "choices": [
+        "3/10",
+        "10/5",
+        "2/25",
+        "2/10"
+      ],
+      "correctIndex": 2,
+      "hint": "Multiply numerators and denominators straight across.",
+      "solutionSteps": [
+        "(2\u00d71) / (5\u00d75) = 2/25."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch04-q12",
+      "prompt": "Multiply: 1/4 \u00d7 3/5",
+      "choices": [
+        "3/9",
+        "3/20",
+        "5/12",
+        "4/9"
+      ],
+      "correctIndex": 1,
+      "hint": "Multiply numerators and denominators straight across.",
+      "solutionSteps": [
+        "(1\u00d73) / (4\u00d75) = 3/20."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch04-q13",
+      "prompt": "Multiply: 1/3 \u00d7 3/3",
+      "choices": [
+        "3/6",
+        "3/9",
+        "4/6",
+        "7"
+      ],
+      "correctIndex": 1,
+      "hint": "Multiply numerators and denominators straight across.",
+      "solutionSteps": [
+        "(1\u00d73) / (3\u00d73) = 3/9."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch04-q14",
+      "prompt": "Multiply: 5/2 \u00d7 1/4",
+      "choices": [
+        "5/8",
+        "20/2",
+        "6/6",
+        "5/6"
+      ],
+      "correctIndex": 0,
+      "hint": "Multiply numerators and denominators straight across.",
+      "solutionSteps": [
+        "(5\u00d71) / (2\u00d74) = 5/8."
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "g6-ch04-q15",
+      "prompt": "Multiply: 3/2 \u00d7 2/4",
+      "choices": [
+        "6/8",
+        "6/6",
+        "5/6",
+        "12/4"
+      ],
+      "correctIndex": 0,
+      "hint": "Multiply numerators and denominators straight across.",
+      "solutionSteps": [
+        "(3\u00d72) / (2\u00d74) = 6/8."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch04-q16",
+      "prompt": "Multiply: 3/3 \u00d7 4/4",
+      "choices": [
+        "7",
+        "7/7",
+        "12/7",
+        "12/12"
+      ],
+      "correctIndex": 3,
+      "hint": "Multiply numerators and denominators straight across.",
+      "solutionSteps": [
+        "(3\u00d74) / (3\u00d74) = 12/12."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch04-q17",
+      "prompt": "Multiply: 4/4 \u00d7 2/3",
+      "choices": [
+        "12/8",
+        "8/12",
+        "8/7",
+        "6/7"
+      ],
+      "correctIndex": 1,
+      "hint": "Multiply numerators and denominators straight across.",
+      "solutionSteps": [
+        "(4\u00d72) / (4\u00d73) = 8/12."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch04-q18",
+      "prompt": "Multiply: 2/2 \u00d7 1/3",
+      "choices": [
+        "2/5",
+        "3/5",
+        "2/6",
+        "6/2"
+      ],
+      "correctIndex": 2,
+      "hint": "Multiply numerators and denominators straight across.",
+      "solutionSteps": [
+        "(2\u00d71) / (2\u00d73) = 2/6."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch04-q19",
+      "prompt": "Multiply: 3/3 \u00d7 2/4",
+      "choices": [
+        "12/6",
+        "6/7",
+        "6/12",
+        "5/7"
+      ],
+      "correctIndex": 2,
+      "hint": "Multiply numerators and denominators straight across.",
+      "solutionSteps": [
+        "(3\u00d72) / (3\u00d74) = 6/12."
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "g6-ch04-q20",
+      "prompt": "Multiply: 4/2 \u00d7 1/7",
+      "choices": [
+        "4/14",
+        "5/9",
+        "4/9",
+        "28/2"
+      ],
+      "correctIndex": 0,
+      "hint": "Multiply numerators and denominators straight across.",
+      "solutionSteps": [
+        "(4\u00d71) / (2\u00d77) = 4/14."
+      ],
+      "difficulty": "hard"
+    }
+  ]
+}
